@@ -87,8 +87,8 @@ Authorization comes first. No permission, no testing.
 | Application | Account | Remark | Link |
 | :--- | :--- | :--- | :--- |
 | WeChat | dadatomo | Add as friend & Priority | - |
-| DingTalk | lbliubaofeng | Add as friend | [Add me](https://n.dingtalk.com/dingding/h5-profile/outside/index.html) |
-| Email | lbliubaofeng@dingtalk.com | Email communication | - |
+| DingTalk | lbfliubaofeng | Add as friend | [Add me](https://n.dingtalk.com/dingding/h5-profile/outside/index.html) |
+| Email | lbfliubaofeng@dingtalk.com | Email communication | - |
 
 <div align="center">
 
