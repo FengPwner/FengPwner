@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文件损坏器</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --primary-hover: #4f46e5;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --bg-gradient: linear-gradient(135deg, #4f46e5 0%, #ec4899 100%);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #0f172a;
+            color: var(--text-color);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.6;
+            animation: float 10s ease-in-out infinite alternate;
+        }
+        .glow-1 {
+            width: 300px;
+            height: 300px;
+            background: #4f46e5;
+            top: 10%;
+            left: 20%;
+        }
+        .glow-2 {
+            width: 400px;
+            height: 400px;
+            background: #ec4899;
+            bottom: 10%;
+            right: 15%;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(30px, 50px); }
+        }
+
+        .container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            text-align: center;
+        }
+
+        h2 {
+            margin: 0 0 0.5rem 0;
+            font-weight: 600;
+            font-size: 1.75rem;
+            letter-spacing: -0.025em;
+        }
+
+        p {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .file-input-wrapper label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+        }
+
+        .file-input-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            border: 1px dashed var(--glass-border);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.02);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .file-input-inner:hover {
+            border-color: var(--primary-color);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .file-name-display {
+            font-size: 0.875rem;
+            color: var(--text-color);
+            word-break: break-all;
+            margin-top: 0.5rem;
+            min-height: 1.25em;
+        }
+
+        button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-family: inherit;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.2s ease;
+            margin-bottom: 1rem;
+        }
+
+        button:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        #downloadBtn {
+            background: #10b981;
+            display: none;
+        }
+
+        #downloadBtn:hover {
+            background: #059669;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .status {
+            margin-top: 1rem;
+            font-size: 0.875rem;
+            min-height: 1.25em;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="container">
+        <h2>文件损坏器</h2>
+        <p>所有操作均在本地完成</p>
+        
+        <div class="file-input-wrapper">
+            <label for="fileInput">选择文件</label>
+            <label for="fileInput" class="file-input-inner">
+                <span>点击或拖拽文件到此处</span>
+            </label>
+            <input type="file" id="fileInput">
+            <div class="file-name-display" id="fileNameDisplay"></div>
+        </div>
+
+        <button onclick="corruptFile()">执行破坏程序</button>
+        <button id="downloadBtn">下载损坏文件</button>
+        <div class="status" id="status"></div>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const fileNameDisplay = document.getElementById('fileNameDisplay');
+        const status = document.getElementById('status');
+        const downloadBtn = document.getElementById('downloadBtn');
+        
+        let corruptedBlob = null;
+
+        fileInput.addEventListener('change', function() {
+            if (this.files && this.files.length > 0) {
+                fileNameDisplay.textContent = this.files[0].name;
+                status.textContent = "";
+                downloadBtn.style.display = 'none';
+                corruptedBlob = null;
+            } else {
+                fileNameDisplay.textContent = "";
+            }
+        });
+
+        function corruptFile() {
+            if (!fileInput.files.length) {
+                status.textContent = '请先选择一个文件！';
+                return;
+            }
+
+            const file = fileInput.files[0];
+            status.textContent = '正在处理...';
+            downloadBtn.style.display = 'none';
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const data = new Uint8Array(e.target.result);
+                const fileSize = data.length;
+
+                if (fileSize < 64) {
+                    for (let i = 0; i < fileSize; i++) {
+                        data[i] = Math.floor(Math.random() * 256);
+                    }
+                } else {
+                    for (let i = 0; i < 16; i++) {
+                        data[i] = Math.floor(Math.random() * 256);
+                    }
+                    for (let i = fileSize - 16; i < fileSize; i++) {
+                        data[i] = Math.floor(Math.random() * 256);
+                    }
+                    for (let k = 0; k < 3; k++) {
+                        const randomPos = Math.floor(Math.random() * (fileSize - 48)) + 16;
+                        for (let j = 0; j < 16; j++) {
+                            data[randomPos + j] = Math.floor(Math.random() * 256);
+                        }
+                    }
+                }
+
+                corruptedBlob = new Blob([data], { type: 'application/octet-stream' });
+                
+                status.textContent = '处理完成。';
+                downloadBtn.style.display = 'block';
+            };
+            reader.onerror = () => {
+                status.textContent = '文件读取失败。';
+            }
+            reader.readAsArrayBuffer(file);
+        }
+
+        downloadBtn.addEventListener('click', function() {
+            if (corruptedBlob) {
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(corruptedBlob);
+                link.download = `CORRUPTED_${fileInput.files[0].name}`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                status.textContent = '文件已下载。';
+            }
+        });
+    </script>
+</body>
+</html>

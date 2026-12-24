@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=1.5, minimum-scale=0.5">
+  <title>分贝仪</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;        
+      -webkit-user-select: none;  
+      -moz-user-select: none; 
+      -ms-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: linear-gradient(145deg, #0b0f1c 0%, #1a1f2f 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', 'Roboto', system-ui, -apple-system, sans-serif;
+      padding: 1.5rem;
+      margin: 0;
+    }
+
+    .meter-container {
+      background: rgba(20, 25, 38, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 4rem;
+      padding: 2.8rem 2.5rem;
+      box-shadow: 0 35px 70px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      width: 100%;
+      max-width: 550px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: all 0.2s ease;
+    }
+
+    .title-section {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .mic-icon {
+      font-size: 2.2rem;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5));
+    }
+
+    h2 {
+      font-weight: 500;
+      font-size: 1.8rem;
+      letter-spacing: 2px;
+      color: #cfd9f0;
+      text-transform: uppercase;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    }
+
+    .current-panel {
+      background: rgba(10, 14, 23, 0.7);
+      border-radius: 3.5rem;
+      padding: 1.8rem 2.5rem;
+      margin-bottom: 2.2rem;
+      width: 100%;
+      text-align: center;
+      box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.5), 0 10px 20px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .label-current {
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #8892b0;
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
+
+    .current-value {
+      font-size: 7rem;
+      font-weight: 700;
+      line-height: 1;
+      color: #ffffff;
+      text-shadow: 0 0 25px rgba(100, 180, 255, 0.7), 0 0 10px rgba(0, 160, 255, 0.5);
+      letter-spacing: 1px;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0.2rem;
+    }
+
+    .unit-decibel {
+      font-size: 2.2rem;
+      font-weight: 500;
+      color: #a0b9e0;
+      margin-left: 0.2rem;
+      text-shadow: 0 0 8px rgba(0,160,255,0.6);
+      align-self: center;
+    }
+
+    .history-card {
+      background: rgba(22, 28, 42, 0.7);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 2.5rem;
+      padding: 1.5rem 2rem;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 15px 25px rgba(0, 0, 0, 0.5);
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .history-label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #b9c8e6;
+      font-weight: 500;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+    }
+
+    .history-label span {
+      font-size: 1.4rem;
+    }
+
+    .history-value {
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: #ffd966;
+      text-shadow: 0 0 18px #ffb347, 0 0 8px #ff8c00;
+      display: flex;
+      align-items: baseline;
+      gap: 0.2rem;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 0.3rem 1.4rem;
+      border-radius: 3rem;
+      line-height: 1.2;
+    }
+
+    .history-unit {
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: #f1c40f;
+      opacity: 0.9;
+    }
+
+    .control-buttons {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+      margin-top: 0.4rem;
+    }
+
+    .btn {
+      background: rgba(30, 35, 50, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.9rem 2rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+      letter-spacing: 0.8px;
+      color: #eef3ff;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      background: rgba(45, 55, 75, 0.7);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      flex: 1 1 auto;
+      justify-content: center;
+      min-width: 120px;
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .btn:hover {
+      background: rgba(70, 90, 120, 0.8);
+      border-color: rgba(255, 255, 255, 0.35);
+      box-shadow: 0 10px 20px rgba(0, 160, 255, 0.2);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+
+    .btn.mic-active {
+      background: rgba(70, 40, 40, 0.8);
+      border-color: rgba(255, 100, 100, 0.4);
+    }
+
+    .btn.mic-active:hover {
+      background: rgba(120, 50, 50, 0.9);
+    }
+
+    .btn.clear-btn {
+      background: rgba(80, 60, 70, 0.7);
+      border-color: rgba(255, 180, 140, 0.3);
+    }
+
+    .btn.clear-btn:hover {
+      background: rgba(130, 70, 80, 0.8);
+    }
+
+    .fill-progress {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 0%;
+      background: rgba(180, 50, 50, 0.6);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .btn-text-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .error-message {
+      color: #ffaaaa;
+      font-size: 0.95rem;
+      margin-top: 0.8rem;
+      text-align: center;
+      background: rgba(255, 80, 80, 0.15);
+      padding: 0.5rem 1.2rem;
+      border-radius: 2rem;
+      backdrop-filter: blur(5px);
+      display: none;
+      width: 100%;
+    }
+
+    .permission-note {
+      color: #aab4d9;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 480px) {
+      .meter-container {
+        padding: 2rem 1.5rem;
+      }
+      .current-value {
+        font-size: 5.5rem;
+      }
+      .history-value {
+        font-size: 2.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="meter-container">
+    <div class="title-section">
+      <span class="mic-icon"></span>
+      <h2>分贝仪</h2>
+    </div>
+
+    <div class="current-panel">
+      <div class="label-current">实时音量</div>
+      <div class="current-value" id="currentDisplay">
+        --<span class="unit-decibel">dB</span>
+      </div>
+    </div>
+
+    <div class="history-card">
+      <div class="history-label">
+        <span></span>历史最高
+      </div>
+      <div class="history-value" id="maxDisplay">
+        <span id="maxValueText">--</span><span class="history-unit">dB</span>
+      </div>
+    </div>
+
+    <div class="control-buttons">
+      <button class="btn" id="requestMicBtn">
+        <span class="btn-text-content" id="micBtnContent">
+          <span>️</span>启动麦克风
+        </span>
+      </button>
+      <button class="btn clear-btn" id="clearMaxBtn">
+        <div class="fill-progress" id="fillProgress"></div>
+        <span class="btn-text-content">
+          <span>️</span>重置最高分贝(长按)
+        </span>
+      </button>
+    </div>
+
+    <div class="error-message" id="errorMessage"></div>
+    <div class="permission-note" id="permissionHint">
+      请允许使用麦克风以测量环境分贝
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const currentDisplay = document.getElementById('currentDisplay');
+      const maxValueText = document.getElementById('maxValueText');
+      const errorMessageDiv = document.getElementById('errorMessage');
+      const permissionHint = document.getElementById('permissionHint');
+      const requestMicBtn = document.getElementById('requestMicBtn');
+      const micBtnContent = document.getElementById('micBtnContent');
+      const clearMaxBtn = document.getElementById('clearMaxBtn');
+      const fillProgress = document.getElementById('fillProgress');
+
+      let audioContext = null;
+      let analyser = null;
+      let microphoneStream = null;
+      let mediaStreamSource = null;
+      let animationFrameId = null;
+      let isMeasuring = false;
+      let dataArray = null;
+      
+      const STORAGE_KEY = 'decibel_meter_max_record';
+
+      let longPressTimer = null;
+      let longPressStartTime = null;
+      const LONG_PRESS_DURATION = 800;
+      let isClearExecuted = false;
+
+      function updateMicButtonState() {
+        if (isMeasuring) {
+          requestMicBtn.classList.add('mic-active');
+          micBtnContent.innerHTML = '<span></span>关闭麦克风';
+        } else {
+          requestMicBtn.classList.remove('mic-active');
+          micBtnContent.innerHTML = '<span>️</span>启动麦克风';
+        }
+      }
+
+      function getStoredMaxDecibel() {
+        try {
+          const stored = localStorage.getItem(STORAGE_KEY);
+          if (stored === null) return null;
+          const num = parseFloat(stored);
+          return isNaN(num) ? null : num;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function saveMaxDecibel(value) {
+        try {
+          if (typeof value === 'number' && !isNaN(value)) {
+            localStorage.setItem(STORAGE_KEY, value.toString());
+          }
+        } catch (e) {}
+      }
+
+      function clearStoredMax() {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+      }
+
+      function updateMaxDisplay(value) {
+        if (value === null || value === undefined || isNaN(value)) {
+          maxValueText.textContent = '--';
+          return;
+        }
+        maxValueText.textContent = value.toFixed(1);
+      }
+
+      function loadAndDisplayMax() {
+        const storedMax = getStoredMaxDecibel();
+        updateMaxDisplay(storedMax);
+      }
+
+      function checkAndUpdateMax(newDecibel) {
+        if (newDecibel === null || isNaN(newDecibel)) return;
+        const currentMax = getStoredMaxDecibel();
+        if (currentMax === null || newDecibel > currentMax) {
+          saveMaxDecibel(newDecibel);
+          updateMaxDisplay(newDecibel);
+        }
+      }
+
+      function showError(text) {
+        errorMessageDiv.style.display = 'block';
+        errorMessageDiv.textContent = text;
+        if (permissionHint) {
+          permissionHint.style.display = 'none';
+        }
+      }
+
+      function hideError() {
+        errorMessageDiv.style.display = 'none';
+        if (permissionHint) {
+          permissionHint.style.display = 'block';
+        }
+      }
+
+      function updateCurrentDecibelDisplay(decibelValue) {
+        if (decibelValue === null || isNaN(decibelValue)) {
+          currentDisplay.innerHTML = `--<span class="unit-decibel">dB</span>`;
+          return;
+        }
+        const rounded = decibelValue.toFixed(1);
+        currentDisplay.innerHTML = `${rounded}<span class="unit-decibel">dB</span>`;
+      }
+
+      function calculateDecibelFromAnalyser() {
+        if (!analyser || !dataArray) return null;
+        analyser.getByteTimeDomainData(dataArray);
+        let sumSquares = 0;
+        for (let i = 0; i < dataArray.length; i++) {
+          const normalized = (dataArray[i] - 128) / 128;
+          sumSquares += normalized * normalized;
+        }
+        const rms = Math.sqrt(sumSquares / dataArray.length);
+        if (rms <= 0) return 0;
+        let decibel = 20 * Math.log10(rms) + 90;
+        if (decibel < 0) decibel = 0;
+        if (decibel > 130) decibel = 130;
+        return decibel;
+      }
+
+      function updateLoop() {
+        if (!isMeasuring) return;
+        const decibel = calculateDecibelFromAnalyser();
+        if (decibel !== null) {
+          updateCurrentDecibelDisplay(decibel);
+          checkAndUpdateMax(decibel);
+        } else {
+          updateCurrentDecibelDisplay(null);
+        }
+        animationFrameId = requestAnimationFrame(updateLoop);
+      }
+
+      function stopMeasurement() {
+        isMeasuring = false;
+        if (animationFrameId) {
+          cancelAnimationFrame(animationFrameId);
+          animationFrameId = null;
+        }
+        if (microphoneStream) {
+          microphoneStream.getTracks().forEach(track => track.stop());
+          microphoneStream = null;
+        }
+        if (mediaStreamSource) {
+          try { mediaStreamSource.disconnect(); } catch (e) {}
+          mediaStreamSource = null;
+        }
+        if (audioContext && audioContext.state !== 'closed') {
+          audioContext.close().catch(e => {});
+          audioContext = null;
+        }
+        analyser = null;
+        dataArray = null;
+        updateCurrentDecibelDisplay(null);
+        hideError();
+        updateMicButtonState();
+      }
+
+      async function startMicrophoneAndMeasure() {
+        if (isMeasuring) {
+          stopMeasurement();
+          return;
+        }
+        
+        hideError();
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+          microphoneStream = stream;
+          audioContext = new (window.AudioContext || window.webkitAudioContext)();
+          mediaStreamSource = audioContext.createMediaStreamSource(stream);
+          analyser = audioContext.createAnalyser();
+          analyser.fftSize = 2048;
+          const bufferLength = analyser.fftSize;
+          dataArray = new Uint8Array(bufferLength);
+          mediaStreamSource.connect(analyser);
+          isMeasuring = true;
+          updateLoop();
+          updateMicButtonState();
+          if (permissionHint) {
+            permissionHint.style.display = 'none';
+          }
+        } catch (err) {
+          isMeasuring = false;
+          updateMicButtonState();
+          let errorMsg = '无法访问麦克风';
+          if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
+            errorMsg = '麦克风权限被拒绝，请在浏览器设置中允许访问。';
+          } else if (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError') {
+            errorMsg = '未找到麦克风设备。';
+          } else if (err.name === 'NotReadableError' || err.name === 'TrackStartError') {
+            errorMsg = '麦克风被占用或无法读取。';
+          } else {
+            errorMsg = `麦克风错误: ${err.message}`;
+          }
+          showError(errorMsg);
+          stopMeasurement();
+        }
+      }
+
+      function toggleMicrophone() {
+        if (isMeasuring) {
+          stopMeasurement();
+        } else {
+          startMicrophoneAndMeasure();
+        }
+      }
+
+      function setFillProgress(percent) {
+        const roundedPercent = Math.min(Math.max(percent, 0), 100);
+        fillProgress.style.width = roundedPercent + '%';
+        fillProgress.style.borderRadius = roundedPercent >= 99 ? '3rem' : '3rem 0 0 3rem';
+      }
+
+      function executeClearMax() {
+        if (isClearExecuted) return;
+        isClearExecuted = true;
+        
+        setFillProgress(100);
+        
+        setTimeout(() => {
+          clearStoredMax();
+          updateMaxDisplay(null);
+          setFillProgress(0);
+          fillProgress.style.borderRadius = '3rem 0 0 3rem';
+          alert('历史最高分贝记录已清除');
+          isClearExecuted = false;
+        }, 100);
+      }
+
+      function cancelLongPress() {
+        if (longPressTimer) {
+          clearInterval(longPressTimer);
+          longPressTimer = null;
+        }
+        longPressStartTime = null;
+        if (!isClearExecuted) {
+          setFillProgress(0);
+          fillProgress.style.borderRadius = '3rem 0 0 3rem';
+        }
+      }
+
+      function startLongPress(e) {
+        e.preventDefault();
+        if (longPressTimer) cancelLongPress();
+        isClearExecuted = false;
+        longPressStartTime = Date.now();
+        setFillProgress(0);
+        fillProgress.style.borderRadius = '3rem 0 0 3rem';
+        
+        longPressTimer = setInterval(() => {
+          if (!longPressStartTime) return;
+          const elapsed = Date.now() - longPressStartTime;
+          const progress = Math.min((elapsed / LONG_PRESS_DURATION) * 100, 100);
+          setFillProgress(progress);
+          
+          if (elapsed >= LONG_PRESS_DURATION && !isClearExecuted) {
+            cancelLongPress();
+            executeClearMax();
+          }
+        }, 16);
+      }
+
+      function endLongPress(e) {
+        if (!longPressStartTime && !isClearExecuted) return;
+        const elapsed = longPressStartTime ? Date.now() - longPressStartTime : LONG_PRESS_DURATION;
+        if (elapsed < LONG_PRESS_DURATION && !isClearExecuted) {
+          cancelLongPress();
+        }
+      }
+
+      clearMaxBtn.addEventListener('mousedown', startLongPress);
+      clearMaxBtn.addEventListener('touchstart', startLongPress, { passive: false });
+      
+      window.addEventListener('mouseup', (e) => {
+        if ((longPressStartTime || isClearExecuted) && e.target !== clearMaxBtn) {
+          endLongPress(e);
+        }
+      });
+      
+      window.addEventListener('touchend', (e) => {
+        if ((longPressStartTime || isClearExecuted) && e.target !== clearMaxBtn) {
+          endLongPress(e);
+        }
+      });
+      
+      clearMaxBtn.addEventListener('mouseup', endLongPress);
+      clearMaxBtn.addEventListener('touchend', endLongPress);
+      clearMaxBtn.addEventListener('mouseleave', endLongPress);
+      clearMaxBtn.addEventListener('touchcancel', endLongPress);
+
+      requestMicBtn.addEventListener('click', toggleMicrophone);
+
+      window.addEventListener('beforeunload', () => {
+        stopMeasurement();
+        cancelLongPress();
+      });
+
+      loadAndDisplayMax();
+      updateMicButtonState();
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showError('您的浏览器不支持麦克风访问，请使用现代浏览器。');
+        requestMicBtn.disabled = true;
+        requestMicBtn.style.opacity = '0.6';
+        requestMicBtn.style.pointerEvents = 'none';
+      }
+    })();
+  </script>
+</body>
+</html>
