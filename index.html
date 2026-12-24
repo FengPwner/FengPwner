@@ -3,118 +3,131 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FengPwner · profile</title>
+<title>FengPwner</title>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
     <div class="container">
         <div class="lang-switch" id="langSwitch"></div>
-
-        <div class="terminal-bar">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-
-        <img src="https://avatars.githubusercontent.com/u/136976888?v=4" alt="FengPwner Avatar" class="avatar">
-
+        <div class="terminal-bar"><span></span><span></span><span></span></div>
+        <img id="avatar" src="https://avatars.githubusercontent.com/u/136976888?v=4" alt="" class="avatar">
         <h1>FengPwner</h1>
-        <p class="bio">Open Source Enthusiast &amp; Developer</p>
-
-        <div class="section">
-            <div class="section-title">Connect</div>
-            <div class="links">
-                <a href="https://github.com/FengPwner" target="_blank" class="btn">
-                    <i class="ico ico-github"></i>
-                    GitHub
-                </a>
-                <a href="https://atomgit.com/FengPwner" target="_blank" class="btn">
-                    <i class="ico ico-atomgit"></i>
-                    AtomGit
-                </a>
-            </div>
-        </div>
-
-        <div class="section">
-            <div class="section-title">Microsoft Edge Addons</div>
-            <div class="links" id="extList"></div>
-            <a href="https://github.com/FengPwner/MyExtensionFile" target="_blank" class="ext-source">
-                <i class="ico ico-github"></i>
-                <span>Extension Source Code</span>
-                <span class="arrow">→</span>
-            </a>
-        </div>
-
-        <div class="section">
-            <div class="section-title">Contact</div>
-            <div class="links">
-                <a href="mailto:lbfliubaofeng@dingtalk.com" class="btn">
-                    <i class="ico ico-mail"></i>
-                    DingTalk Email
-                </a>
-                <a href="mailto:lbfliubaofeng@outlook.com" class="btn">
-                    <i class="ico ico-mail"></i>
-                    Outlook Email
-                </a>
-            </div>
-        </div>
-
-        <div class="section">
-            <div class="section-title">Organization</div>
-            <div class="org-card">
-                <span class="org-name">MWFoL</span>
-                <p class="org-desc">Make the World Full of Localization</p>
-                <div class="links">
-                    <a href="https://github.com/MWFoL" target="_blank" class="btn">
-                        <i class="ico ico-github"></i>
-                        Org GitHub
-                    </a>
-                    <a href="https://mwfol.dpdns.org" target="_blank" class="btn">
-                        <i class="ico ico-globe"></i>
-                        Official Site
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <div class="footer">
-            &copy; 2026 FengPwner
-        </div>
+        <p class="bio" id="bio"></p>
+        <div id="sectionsRoot"></div>
+        <div class="footer" id="footer"></div>
     </div>
 
     <script>
     (function () {
-      var current = 'index.html';
-      fetch('data/languages.json', { cache: 'no-store' })
-        .then(function (r) { return r.json(); })
-        .then(function (langs) {
-          var box = document.getElementById('langSwitch');
-          var sel = document.createElement('select');
-          sel.setAttribute('aria-label', 'Language');
-          sel.innerHTML = langs.map(function (l) {
-            var selected = l.file === current ? ' selected' : '';
-            return '<option value="' + l.file + '"' + selected + '>' + l.label + '</option>';
-          }).join('');
-          sel.addEventListener('change', function () {
-            location.href = sel.value;
-          });
-          box.appendChild(sel);
-        })
-        .catch(function (e) { console.warn('languages load failed', e); });
-    })();
-    </script>
+      var DEFAULT = 'en';
+      var state = { lang: DEFAULT, langs: [], ui: {}, sections: [], extensions: [] };
 
-    <script>
-    (function () {
-      fetch('data/extensions.json', { cache: 'no-store' })
-        .then(function (r) { return r.json(); })
-        .then(function (list) {
-          var box = document.getElementById('extList');
-          box.innerHTML = list.map(function (item) {
-            return '<a href="' + item.url + '" target="_blank" class="btn">' + (item.name) + '</a>';
-          }).join('');
-        })
-        .catch(function (e) { console.warn('extensions load failed', e); });
+      function pick(obj, lang) {
+        if (obj == null) return '';
+        if (typeof obj === 'string') return obj;
+        return obj[lang] || obj[DEFAULT] || '';
+      }
+
+      function loadJson(path) {
+        return fetch(path, { cache: 'no-store' }).then(function (r) {
+          if (!r.ok) throw new Error(path + ' ' + r.status);
+          return r.json();
+        });
+      }
+
+      function renderLangSelect() {
+        var box = document.getElementById('langSwitch');
+        box.innerHTML = '';
+        var sel = document.createElement('select');
+        sel.setAttribute('aria-label', 'Language');
+        sel.innerHTML = state.langs.map(function (l) {
+          return '<option value="' + l.code + '"' + (l.code === state.lang ? ' selected' : '') + '>' + l.label + '</option>';
+        }).join('');
+        sel.addEventListener('change', function () {
+          setLang(sel.value);
+        });
+        box.appendChild(sel);
+      }
+
+      function renderHeader() {
+        var ui = state.ui[state.lang] || state.ui[DEFAULT] || {};
+        document.title = ui.title || 'FengPwner';
+        document.documentElement.lang = state.lang;
+        document.getElementById('bio').textContent = ui.bio || '';
+        document.getElementById('avatar').alt = ui.avatarAlt || '';
+        document.getElementById('footer').textContent = ui.footer || '';
+      }
+
+      function buildLinks(links) {
+        return (links || []).map(function (l) {
+          var label = pick(l.label, state.lang);
+          return '<a href="' + l.url + '" target="_blank" class="btn"><i class="ico ico-' + l.icon + '"></i>' + label + '</a>';
+        }).join('');
+      }
+
+      function renderSections() {
+        var root = document.getElementById('sectionsRoot');
+        var html = '';
+        state.sections.forEach(function (sec) {
+          var title = pick(sec.title, state.lang);
+          html += '<div class="section">';
+          html += '<div class="section-title">' + title + '</div>';
+          if (sec.extensions) {
+            html += '<div class="links">';
+            html += state.extensions.map(function (e) {
+              var key = 'name_' + state.lang.replace('-', '_');
+              var name = e[key] || e.name;
+              return '<a href="' + e.url + '" target="_blank" class="btn">' + name + '</a>';
+            }).join('');
+            html += '</div>';
+            if (sec.sourceLink) {
+              html += '<a href="' + sec.sourceLink.url + '" target="_blank" class="ext-source"><i class="ico ico-' + sec.sourceLink.icon + '"></i><span>' + pick(sec.sourceLink.label, state.lang) + '</span><span class="arrow">→</span></a>';
+            }
+          } else if (sec.org) {
+            html += '<div class="org-card"><span class="org-name">' + sec.org.name + '</span><p class="org-desc">' + pick(sec.org.desc, state.lang) + '</p><div class="links">' + buildLinks(sec.org.links) + '</div></div>';
+          } else {
+            html += '<div class="links">' + buildLinks(sec.links) + '</div>';
+          }
+          html += '</div>';
+        });
+        root.innerHTML = html;
+      }
+
+      function render() {
+        renderLangSelect();
+        renderHeader();
+        renderSections();
+      }
+
+      function setLang(lang) {
+        if (!state.langs.some(function (l) { return l.code === lang; })) lang = DEFAULT;
+        state.lang = lang;
+        try { localStorage.setItem('lang', lang); } catch (e) {}
+        render();
+      }
+
+      function initLang() {
+        var saved = null;
+        try { saved = localStorage.getItem('lang'); } catch (e) {}
+        if (saved && state.langs.some(function (l) { return l.code === saved; })) return saved;
+        return DEFAULT;
+      }
+
+      Promise.all([
+        loadJson('data/languages.json'),
+        loadJson('data/ui.json'),
+        loadJson('data/sections.json'),
+        loadJson('data/extensions.json')
+      ]).then(function (res) {
+        state.langs = res[0];
+        state.ui = res[1];
+        state.sections = res[2];
+        state.extensions = res[3];
+        state.lang = initLang();
+        render();
+      }).catch(function (e) {
+        console.warn('i18n init failed', e);
+      });
     })();
     </script>
 </body>
