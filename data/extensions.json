@@ -2,16 +2,19 @@
   {
     "name": "Eruda.M",
     "name_zh": "Eruda.M",
+    "name_ja": "Eruda.M",
     "url": "https://microsoftedge.microsoft.com/addons/detail/mmokbldjkojonbejhmmhmponieaicbje"
   },
   {
     "name": "File Corruption",
-    "name_zh": "文件损坏工具",
+    "name_zh": "文件损坏器",
+    "name_ja": "ファイル破損シミュレーター",
     "url": "https://microsoftedge.microsoft.com/addons/detail/nihmfcmmmkgmgjdmagikcdpmmkncfjhe"
   },
   {
     "name": "Text Converter",
     "name_zh": "文本加密转换器",
+    "name_ja": "テキストコンバーター",
     "url": "https://microsoftedge.microsoft.com/addons/detail/fhicdddmkcahfdhdindjjppajonpobej"
   }
 ]
