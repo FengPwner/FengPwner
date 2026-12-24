@@ -1,5 +1,17 @@
 [
   { "code": "en", "label": "EN", "file": "index.html" },
   { "code": "zh-CN", "label": "中文", "file": "index-zh.html" },
-  { "code": "ja", "label": "日本語", "file": "index-ja.html" }
+  { "code": "hi", "label": "हिन्दी", "file": "index-hi.html" },
+  { "code": "es", "label": "Español", "file": "index-es.html" },
+  { "code": "ar", "label": "العربية", "file": "index-ar.html" },
+  { "code": "fr", "label": "Français", "file": "index-fr.html" },
+  { "code": "bn", "label": "বাংলা", "file": "index-bn.html" },
+  { "code": "pt", "label": "Português", "file": "index-pt.html" },
+  { "code": "id", "label": "Bahasa Indonesia", "file": "index-id.html" },
+  { "code": "ur", "label": "اردو", "file": "index-ur.html" },
+  { "code": "ru", "label": "Русский", "file": "index-ru.html" },
+  { "code": "ja", "label": "日本語", "file": "index-ja.html" },
+  { "code": "de", "label": "Deutsch", "file": "index-de.html" },
+  { "code": "ko", "label": "한국어", "file": "index-ko.html" },
+  { "code": "vi", "label": "Tiếng Việt", "file": "index-vi.html" }
 ]
