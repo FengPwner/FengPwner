@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FengPwner · پروفائل</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="lang-switch" id="langSwitch"></div>
+        <div class="terminal-bar"><span></span><span></span><span></span></div>
+        <img src="https://avatars.githubusercontent.com/u/136976888?v=4" alt="FengPwner کا اوتار" class="avatar">
+        <h1>FengPwner</h1>
+        <p class="bio">اوپن سورس کا شوقین &amp; ڈویلپر</p>
+        <div class="section">
+            <div class="section-title">رابطہ</div>
+            <div class="links">
+                <a href="https://github.com/FengPwner" target="_blank" class="btn"><i class="ico ico-github"></i>GitHub</a>
+                <a href="https://atomgit.com/FengPwner" target="_blank" class="btn"><i class="ico ico-atomgit"></i>AtomGit</a>
+            </div>
+        </div>
+        <div class="section">
+            <div class="section-title">Microsoft Edge ایڈ آنز</div>
+            <div class="links" id="extList"></div>
+            <a href="https://github.com/FengPwner/MyExtensionFile" target="_blank" class="ext-source"><i class="ico ico-github"></i><span>ایکسٹینشن سورس کوڈ</span><span class="arrow">→</span></a>
+        </div>
+        <div class="section">
+            <div class="section-title">رابطہ کریں</div>
+            <div class="links">
+                <a href="mailto:lbfliubaofeng@dingtalk.com" class="btn"><i class="ico ico-mail"></i>DingTalk ای میل</a>
+                <a href="mailto:lbfliubaofeng@outlook.com" class="btn"><i class="ico ico-mail"></i>Outlook ای میل</a>
+            </div>
+        </div>
+        <div class="section">
+            <div class="section-title">تنظیم</div>
+            <div class="org-card">
+                <span class="org-name">MWFoL</span>
+                <p class="org-desc">دنیا کو لوکلائزیشن سے بھریں</p>
+                <div class="links">
+                    <a href="https://github.com/MWFoL" target="_blank" class="btn"><i class="ico ico-github"></i>تنظیم کا GitHub</a>
+                    <a href="https://mwfol.dpdns.org" target="_blank" class="btn"><i class="ico ico-globe"></i>سرکاری سائٹ</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer">&copy; 2026 FengPwner</div>
+    </div>
+    <script>
+    (function(){var c='index-ur.html';fetch('data/languages.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(l){var b=document.getElementById('langSwitch'),s=document.createElement('select');s.setAttribute('aria-label','زبان');s.innerHTML=l.map(function(x){return '<option value="'+x.file+'"'+(x.file===c?' selected':'')+'>'+x.label+'</option>'}).join('');s.addEventListener('change',function(){location.href=s.value});b.appendChild(s)}).catch(function(e){console.warn('languages load failed',e)})})();
+    </script>
+    <script>
+    (function(){fetch('data/extensions.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(l){document.getElementById('extList').innerHTML=l.map(function(i){return '<a href="'+i.url+'" target="_blank" class="btn">'+(i.name_ur||i.name)+'</a>'}).join('')}).catch(function(e){console.warn('extensions load failed',e)})})();
+    </script>
+</body>
+</html>
