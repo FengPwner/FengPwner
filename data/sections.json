@@ -1,0 +1,48 @@
+[
+  {
+    "id": "connect",
+    "title": { "en": "Connect", "zh-CN": "联系我", "ja": "つながる", "hi": "जुड़ें", "es": "Conectar", "ar": "تواصل", "fr": "Connexion", "bn": "সংযোগ", "pt": "Conectar", "id": "Terhubung", "ur": "رابطہ", "ru": "Связь", "de": "Verbinden", "ko": "연결", "vi": "Kết nối" },
+    "links": [
+      { "label": "GitHub", "url": "https://github.com/FengPwner", "icon": "github" },
+      { "label": "AtomGit", "url": "https://atomgit.com/FengPwner", "icon": "atomgit" }
+    ]
+  },
+  {
+    "id": "extensions",
+    "title": { "en": "Microsoft Edge Addons", "zh-CN": "Microsoft Edge 扩展", "ja": "Microsoft Edge アドオン", "hi": "Microsoft Edge ऐड-ऑन", "es": "Complementos de Microsoft Edge", "ar": "إضافات Microsoft Edge", "fr": "Extensions Microsoft Edge", "bn": "Microsoft Edge অ্যাড-অন", "pt": "Complementos do Microsoft Edge", "id": "Add-on Microsoft Edge", "ur": "Microsoft Edge ایڈ آنز", "ru": "Расширения Microsoft Edge", "de": "Microsoft Edge Add-ons", "ko": "Microsoft Edge 추가 기능", "vi": "Tiện ích Microsoft Edge" },
+    "extensions": true,
+    "sourceLink": {
+      "label": { "en": "Extension Source Code", "zh-CN": "扩展源码", "ja": "拡張機能のソースコード", "hi": "एक्सटेंशन सोर्स कोड", "es": "Código fuente de extensiones", "ar": "شفرة مصدر الإضافة", "fr": "Code source de l'extension", "bn": "এক্সটেনশন সোর্স কোড", "pt": "Código-fonte da extensão", "id": "Kode Sumber Ekstensi", "ur": "ایکسٹینشن سورس کوڈ", "ru": "Исходный код расширения", "de": "Quellcode der Erweiterung", "ko": "확장 프로그램 소스 코드", "vi": "Mã nguồn tiện ích" },
+      "url": "https://github.com/FengPwner/MyExtensionFile",
+      "icon": "github"
+    }
+  },
+  {
+    "id": "tools",
+    "title": { "en": "Tools", "zh-CN": "工具", "ja": "ツール", "hi": "उपकरण", "es": "Herramientas", "ar": "الأدوات", "fr": "Outils", "bn": "টুলস", "pt": "Ferramentas", "id": "Alat", "ur": "ٹولز", "ru": "Инструменты", "de": "Werkzeuge", "ko": "도구", "vi": "Công cụ" },
+    "links": [
+      { "label": "Tool 1", "url": "https://example.com/tool1", "icon": "globe" },
+      { "label": "Tool 2", "url": "https://example.com/tool2", "icon": "globe" }
+    ]
+  },
+  {
+    "id": "contact",
+    "title": { "en": "Contact", "zh-CN": "联系方式", "ja": "お問い合わせ", "hi": "संपर्क", "es": "Contacto", "ar": "اتصال", "fr": "Contact", "bn": "যোগাযোগ", "pt": "Contato", "id": "Kontak", "ur": "رابطہ کریں", "ru": "Контакты", "de": "Kontakt", "ko": "연락처", "vi": "Liên hệ" },
+    "links": [
+      { "label": { "en": "DingTalk Email", "zh-CN": "钉钉邮箱", "ja": "DingTalk メール", "hi": "DingTalk ईमेल", "es": "Correo DingTalk", "ar": "بريد DingTalk", "fr": "E-mail DingTalk", "bn": "DingTalk ইমেল", "pt": "E-mail DingTalk", "id": "Email DingTalk", "ur": "DingTalk ای میل", "ru": "Почта DingTalk", "de": "DingTalk-E-Mail", "ko": "DingTalk 이메일", "vi": "Email DingTalk" }, "url": "mailto:lbfliubaofeng@dingtalk.com", "icon": "mail" },
+      { "label": { "en": "Outlook Email", "zh-CN": "Outlook 邮箱", "ja": "Outlook メール", "hi": "Outlook ईमेल", "es": "Correo Outlook", "ar": "بريد Outlook", "fr": "E-mail Outlook", "bn": "Outlook ইমেল", "pt": "E-mail Outlook", "id": "Email Outlook", "ur": "Outlook ای میل", "ru": "Почта Outlook", "de": "Outlook-E-Mail", "ko": "Outlook 이메일", "vi": "Email Outlook" }, "url": "mailto:lbfliubaofeng@outlook.com", "icon": "mail" }
+    ]
+  },
+  {
+    "id": "org",
+    "title": { "en": "Organization", "zh-CN": "组织", "ja": "組織", "hi": "संगठन", "es": "Organización", "ar": "المنظمة", "fr": "Organisation", "bn": "সংগঠন", "pt": "Organização", "id": "Organisasi", "ur": "تنظیم", "ru": "Организация", "de": "Organisation", "ko": "조직", "vi": "Tổ chức" },
+    "org": {
+      "name": "MWFoL",
+      "desc": { "en": "Make the World Full of Localization", "zh-CN": "让世界充满本地化", "ja": "世界をローカライズで満たす", "hi": "दुनिया को लोकलाइज़ेशन से भरें", "es": "Hacer el mundo lleno de localización", "ar": "اجعل العالم مليئًا بالتعريب", "fr": "Rendre le monde plein de localisation", "bn": "বিশ্বকে লোকালাইজেশন দিয়ে ভরুন", "pt": "Tornar o mundo cheio de localização", "id": "Menjadikan dunia penuh lokalisasi", "ur": "دنیا کو لوکلائزیشن سے بھریں", "ru": "Наполнить мир локализацией", "de": "Die Welt mit Lokalisierung füllen", "ko": "세상을 현지화로 채우다", "vi": "Làm cho thế giới tràn đầy bản địa hóa" },
+      "links": [
+        { "label": { "en": "Org GitHub", "zh-CN": "组织 GitHub", "ja": "組織の GitHub", "hi": "संगठन GitHub", "es": "GitHub de la organización", "ar": "GitHub المنظمة", "fr": "GitHub de l'organisation", "bn": "সংগঠনের GitHub", "pt": "GitHub da organização", "id": "GitHub Organisasi", "ur": "تنظیم کا GitHub", "ru": "GitHub организации", "de": "Organisations-GitHub", "ko": "조직 GitHub", "vi": "GitHub tổ chức" }, "url": "https://github.com/MWFoL", "icon": "github" },
+        { "label": { "en": "Official Site", "zh-CN": "官方网站", "ja": "公式サイト", "hi": "आधिकारिक साइट", "es": "Sitio oficial", "ar": "الموقع الرسمي", "fr": "Site officiel", "bn": "অফিসিয়াল সাইট", "pt": "Site oficial", "id": "Situs Resmi", "ur": "سرکاری سائٹ", "ru": "Официальный сайт", "de": "Offizielle Website", "ko": "공식 사이트", "vi": "Trang web chính thức" }, "url": "https://mwfol.dpdns.org", "icon": "globe" }
+      ]
+    }
+  }
+]
