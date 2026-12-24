@@ -1,0 +1,5 @@
+[
+  { "code": "en", "label": "EN", "file": "index.html" },
+  { "code": "zh-CN", "label": "中文", "file": "index-zh.html" },
+  { "code": "ja", "label": "日本語", "file": "index-ja.html" }
+]
