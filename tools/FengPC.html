@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
+<title>ISO VM · v86 with Log</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#000;font-family:monospace;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:8px;color:#ccc}
+.vm{max-width:1100px;width:100%;background:#111;border:1px solid #333;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;max-height:96vh}
+.hdr{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#181818;border-bottom:1px solid #2a2a2a;flex-shrink:0}
+.led{width:10px;height:10px;border-radius:50%;background:#333}
+.led.on{background:#4ade80}
+.led.ld{background:#e6c88a}
+.hdr h1{font-size:.9rem;font-weight:500;color:#ddd}
+.main{display:flex;flex:1;min-height:0;flex-direction:row}
+@media(max-width:800px){.main{flex-direction:column}}
+.scr{background:#000;position:relative;flex:1;min-height:200px;display:flex;align-items:center;justify-content:center;aspect-ratio:16/9}
+#screen_container{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#000}
+#screen_container>div{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+#screen_container canvas,#screen_container textarea{width:100%;height:100%;object-fit:contain}
+#screen_container textarea{background:#000;color:#0f0;border:none;outline:none;font-family:monospace;resize:none}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0a0c10;z-index:5;pointer-events:none;padding:20px}
+.overlay.hide{display:none}
+.overlay .t1{font-size:1.2rem;color:#94a3b8;margin-bottom:8px;text-align:center}
+.overlay .t2{font-size:.8rem;color:#e6c88a;margin-bottom:12px;text-align:center}
+.overlay .nm{font-size:.7rem;color:#5f6b7c;margin-bottom:12px;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pwrap{width:100%;max-width:480px}
+.pbar{width:100%;height:8px;background:#1e232c;border-radius:4px;overflow:hidden}
+.pfill{height:100%;width:0;background:linear-gradient(90deg,#e6c88a,#e6a85a);transition:width .1s linear}
+.pinfo{font-size:.7rem;color:#e6c88a;margin-top:6px;text-align:center}
+.sinfo{font-size:.6rem;color:#5f6b7c;margin-top:4px;text-align:center}
+.log-panel{width:340px;flex-shrink:0;background:#0a0a0a;border-left:1px solid #2a2a2a;display:flex;flex-direction:column}
+@media(max-width:800px){.log-panel{width:100%;border-left:none;border-top:1px solid #2a2a2a;max-height:160px}}
+.log-hdr{padding:6px 10px;background:#121212;border-bottom:1px solid #222;font-size:.7rem;color:#5f6b7c;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.log-hdr span{color:#888}
+.log-clear{background:none;border:1px solid #333;color:#666;padding:2px 8px;border-radius:10px;font-size:.6rem;cursor:pointer}
+.log-clear:active{background:#222}
+#log{flex:1;overflow-y:auto;padding:6px 8px;font-size:.65rem;line-height:1.5;color:#6a9;font-family:monospace;white-space:pre-wrap;word-break:break-all;min-height:80px}
+#log .err{color:#e68a8a}
+#log .info{color:#5f6b7c}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:#181818;border-top:1px solid #2a2a2a;font-size:.8rem;color:#888;gap:8px;flex-wrap:wrap;flex-shrink:0}
+.fl{display:flex;align-items:center;gap:8px;background:#222;padding:6px 12px;border-radius:20px;border:1px solid #333;cursor:pointer}
+.fl input{display:none}
+.fl span{color:#ddd;font-weight:500}
+.fl.hidden{display:none}
+.st{display:flex;align-items:center;gap:12px}
+.bd{padding:3px 10px;border-radius:20px;background:#222;font-size:.7rem;font-weight:500;color:#888;border:1px solid #333}
+.bd.run{background:#163322;color:#8ae6b0;border-color:#2a5a3a}
+.bd.ld{background:#332a16;color:#e6c88a;border-color:#5a4a2a}
+.bd.err{background:#331616;color:#e68a8a;border-color:#5a2a2a}
+.rb{background:none;border:1px solid #333;color:#888;padding:5px 12px;border-radius:20px;font-size:.7rem;cursor:pointer}
+.rb:active{background:#222}
+</style>
+</head>
+<body>
+<div class="vm">
+<div class="hdr"><div class="led" id="led"></div><h1>ISO Virtual Machine · v86 + Log</h1></div>
+<div class="main">
+<div class="scr">
+<div id="screen_container"><div><div style="white-space:pre;font:14px monospace;color:#aaa"></div></div></div>
+<div class="overlay" id="ov">
+<div class="t1" id="ovTitle">ISO Virtual Machine</div>
+<div class="t2" id="ovSub">Select an ISO file to begin</div>
+<div class="nm" id="nm"></div>
+<div class="pwrap" id="pwrap" style="display:none">
+<div class="pbar"><div class="pfill" id="pf"></div></div>
+<div class="pinfo" id="pi">0%</div>
+<div class="sinfo" id="si"></div>
+</div>
+</div>
+</div>
+<div class="log-panel">
+<div class="log-hdr"><span>Serial Log</span><button class="log-clear" id="logClear">clear</button></div>
+<div id="log"><div class="info">[log] waiting for emulator...</div></div>
+</div>
+</div>
+<div class="bar">
+<label class="fl" id="flLabel"><svg width="16" height="16" viewBox="0 0 24 24" stroke="#888" fill="none" stroke-width="2"><path d="M12 16V4M8 12L12 16L16 12"/><path d="M20 16V20H4V16"/></svg><span>Select ISO File</span><input type="file" id="iso" accept=".iso,application/x-iso9660-image,application/octet-stream"></label>
+<div class="st"><div class="bd" id="bd">Idle</div><button class="rb" id="rst">Reset</button></div>
+</div>
+</div>
+
+<script src="https://copy.sh/v86/build/libv86.js"></script>
+<script>
+(function(){
+var isoInput=document.getElementById('iso');
+var badge=document.getElementById('bd');
+var led=document.getElementById('led');
+var resetBtn=document.getElementById('rst');
+var overlay=document.getElementById('ov');
+var ovTitle=document.getElementById('ovTitle');
+var ovSub=document.getElementById('ovSub');
+var nmEl=document.getElementById('nm');
+var pfEl=document.getElementById('pf');
+var piEl=document.getElementById('pi');
+var siEl=document.getElementById('si');
+var pwrap=document.getElementById('pwrap');
+var flLabel=document.getElementById('flLabel');
+var screenContainer=document.getElementById('screen_container');
+var logEl=document.getElementById('log');
+var logClear=document.getElementById('logClear');
+
+var emulator=null;
+var currentFile=null;
+var readSession=null;
+var cores=navigator.hardwareConcurrency||4;
+var CONCURRENCY=Math.max(8,Math.min(64,cores*4));
+var CHUNK=4*1024*1024;
+
+function setBadge(t,c){badge.textContent=t;badge.className='bd'+(c?' '+c:'')}
+function setLed(c){led.className='led'+(c?' '+c:'')}
+function fmt(b){if(b===0)return'0 B';var u=['B','KB','MB','GB'];var i=Math.floor(Math.log(b)/Math.log(1024));return(b/Math.pow(1024,i)).toFixed(i===0?0:1)+' '+u[i]}
+function showOverlay(){overlay.classList.remove('hide')}
+function hideOverlay(){overlay.classList.add('hide')}
+function log(msg,cls){
+var d=document.createElement('div');
+if(cls)d.className=cls;
+d.textContent='['+new Date().toLocaleTimeString()+'] '+msg;
+logEl.appendChild(d);
+logEl.scrollTop=logEl.scrollHeight;
+}
+function showIdleState(){
+showOverlay();
+pwrap.style.display='none';
+ovTitle.textContent='ISO Virtual Machine';
+ovSub.textContent='Select an ISO file to begin';
+nmEl.textContent='';
+}
+function updateProgress(loaded,total,active){
+var r=total>0?Math.min(loaded/total,1):0;
+pfEl.style.width=(r*100)+'%';
+piEl.textContent=Math.floor(r*100)+'%  ·  '+fmt(loaded)+' / '+fmt(total);
+siEl.textContent='Streams: '+active+' / '+CONCURRENCY;
+}
+function showFileLabel(show){
+if(show){flLabel.classList.remove('hidden')}
+else{flLabel.classList.add('hidden')}
+}
+function abortRead(){
+if(readSession){
+readSession.aborted=true;
+var rs=readSession.readers;
+for(var i=0;i<rs.length;i++){try{rs[i].abort()}catch(e){}}
+rs.length=0;
+readSession=null;
+}
+}
+function destroyVM(){
+if(emulator){
+try{emulator.destroy()}catch(e){}
+emulator=null;
+}
+screenContainer.innerHTML='<div><div style="white-space:pre;font:14px monospace;color:#aaa"></div></div>';
+}
+function resetVM(){
+destroyVM();
+abortRead();
+currentFile=null;
+setLed(null);setBadge('Idle',null);
+isoInput.value='';
+showFileLabel(true);
+showIdleState();
+logEl.innerHTML='<div class="info">[log] waiting for emulator...</div>';
+}
+
+function loadIsoIntoVM(file, arrayBuffer){
+try{
+setBadge('Booting','run');setLed('on');
+showOverlay();
+pwrap.style.display='none';
+ovTitle.textContent='◈ Starting Emulator ◈';
+ovSub.textContent='Loading v86...';
+nmEl.textContent=file.name;
+log('Starting v86 with '+fmt(file.size)+' ISO','info');
+log('Memory: 256MB, VGA: 16MB','info');
+log('CD-ROM attached, autostart enabled','info');
+
+setTimeout(function(){
+try{
+var opts={
+wasm_path:'https://copy.sh/v86/build/v86.wasm',
+memory_size:256*1024*1024,
+vga_memory_size:16*1024*1024,
+screen_container:screenContainer,
+bios:{url:'https://copy.sh/v86/bios/seabios.bin'},
+vga_bios:{url:'https://copy.sh/v86/bios/vgabios.bin'},
+cdrom:{buffer:new Uint8Array(arrayBuffer)},
+autostart:true,
+disable_keyboard:false,
+disable_mouse:false
+};
+emulator=new V86(opts);
+
+emulator.add_listener('emulator-ready',function(){
+log('emulator-ready fired','info');
+hideOverlay();
+setBadge('Running','run');setLed('on');
+});
+emulator.add_listener('emulator-started',function(){
+log('emulator-started fired','info');
+hideOverlay();
+});
+emulator.add_listener('serial0-output-byte',function(byte){
+var ch=String.fromCharCode(byte);
+if(ch==='\r')return;
+if(ch==='\n'){
+logEl.appendChild(document.createElement('br'));
+}else{
+logEl.lastChild?logEl.lastChild.textContent+=ch:null;
+}
+logEl.scrollTop=logEl.scrollHeight;
+});
+emulator.add_listener('emulator-stopped',function(){
+log('emulator-stopped','err');
+setBadge('Stopped','err');setLed(null);
+});
+
+setTimeout(function(){
+if(emulator&&badge.textContent==='Booting'){
+log('No ready/started event after 8s. Possible incompatible ISO or missing BIOS.','err');
+ovSub.textContent='Emulator may be stuck. Check log.';
+}
+},8000);
+}catch(err){
+log('Emulator error: '+err.message,'err');
+ovSub.textContent='Error: '+err.message;
+setBadge('Error','err');setLed(null);
+}
+},80);
+}catch(e){
+log('Outer error: '+e.message,'err');
+setBadge('Error','err');setLed(null);
+}
+}
+
+function startRead(file){
+var total=file.size;
+var conc=CONCURRENCY;
+var chunkSize=Math.max(CHUNK,Math.ceil(total/conc));
+var totalChunks=Math.ceil(total/chunkSize);
+var nextChunk=0;
+var loaded=0;
+var active=0;
+var done=false;
+var readers=[];
+var buffers=new Array(totalChunks);
+readSession={aborted:false,readers:readers,file:file,name:file.name};
+currentFile=file;
+showFileLabel(false);
+showOverlay();
+pwrap.style.display='block';
+ovTitle.textContent='◈ Reading ISO ◈';
+ovSub.textContent='Loading...';
+nmEl.textContent=file.name;
+setBadge('Loading','ld');setLed('ld');
+updateProgress(0,total,0);
+log('Reading ISO: '+file.name+' ('+fmt(total)+')','info');
+log('Chunks: '+totalChunks+' x '+fmt(chunkSize)+', concurrency: '+conc,'info');
+
+function finishLoad(){
+if(done||readSession?.aborted)return;
+done=true;
+for(var i=0;i<readers.length;i++){try{readers[i].abort()}catch(e){}}
+readers.length=0;
+readSession=null;
+var full=new Uint8Array(total);
+var off=0;
+for(var i=0;i<buffers.length;i++){
+var b=buffers[i];
+if(!b)continue;
+full.set(b,off);
+off+=b.byteLength;
+}
+buffers=null;
+log('ISO read complete: '+fmt(total)+' loaded','info');
+loadIsoIntoVM(file,full.buffer);
+}
+
+function launchNext(){
+if(readSession?.aborted||done)return;
+if(nextChunk>=totalChunks)return;
+var idx=nextChunk++;
+var start=idx*chunkSize;
+var end=Math.min(start+chunkSize,total);
+var slice=file.slice(start,end);
+var reader=new FileReader();
+active++;
+readers.push(reader);
+reader.onload=function(ev){
+active--;
+if(readSession?.aborted||done)return;
+var result=ev.target.result;
+buffers[idx]=new Uint8Array(result);
+loaded+=result.byteLength;
+updateProgress(loaded,total,active);
+if(nextChunk<totalChunks){
+launchNext();
+}else if(loaded>=total){
+finishLoad();
+}
+};
+reader.onerror=function(){
+active--;
+if(readSession?.aborted||done)return;
+log('Read error at chunk '+idx,'err');
+ovSub.textContent='Read error. File may be too large.';
+setBadge('Error','err');setLed(null);
+abortRead();
+showFileLabel(true);
+};
+reader.onabort=function(){active--};
+try{
+reader.readAsArrayBuffer(slice);
+}catch(e){
+active--;
+log('Slice error: '+e.message,'err');
+ovSub.textContent='Read error: '+e.message;
+setBadge('Error','err');setLed(null);
+abortRead();
+showFileLabel(true);
+return;
+}
+if(nextChunk<totalChunks)launchNext();
+}
+var initial=Math.min(conc,totalChunks);
+for(var i=0;i<initial;i++)launchNext();
+}
+
+isoInput.addEventListener('change',function(e){
+var file=e.target.files[0];
+if(!file)return;
+if(emulator)resetVM();
+if(file.size===0){
+showOverlay();
+pwrap.style.display='none';
+ovSub.textContent='ISO file is empty.';
+setBadge('Error','err');setLed(null);
+showFileLabel(true);
+log('ISO file is empty','err');
+return;
+}
+startRead(file);
+});
+resetBtn.addEventListener('click',resetVM);
+logClear.addEventListener('click',function(){
+logEl.innerHTML='<div class="info">[log] cleared</div>';
+});
+window.addEventListener('beforeunload',function(){
+abortRead();
+destroyVM();
+});
+showIdleState();
+})();
+</script>
+</body>
+</html>

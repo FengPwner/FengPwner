@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markdown to PPT</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #f1f5f9;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px;
+            background: #0f172a;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .topbar h1 { font-size: 1.3rem; font-weight: 500; }
+        .topbar h1 span { color: #a5b4fc; font-weight: 600; }
+
+        .btn-download {
+            background: #6366f1;
+            color: white;
+            border: none;
+            padding: 8px 22px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.15s;
+            box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-download:hover { background: #4f46e5; transform: scale(1.02); }
+        .btn-download:active { transform: scale(0.98); }
+        .btn-download:disabled { background: #94a3b8; cursor: wait; transform: none; }
+
+        .main {
+            display: flex;
+            flex: 1;
+            min-height: 0;
+            padding: 16px;
+            gap: 16px;
+        }
+
+        .editor, .preview {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: white;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .panel-title {
+            padding: 10px 18px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #1e293b;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .panel-title .badge {
+            background: #e2e8f0;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: #334155;
+        }
+
+        textarea {
+            flex: 1;
+            width: 100%;
+            padding: 16px 18px;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            border: none;
+            outline: none;
+            resize: none;
+            background: white;
+            color: #0f172a;
+        }
+
+        .preview-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 18px;
+        }
+
+        .slide-card {
+            background: white;
+            border: 1px solid #eef2f6;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+        }
+
+        .slide-card:last-child { margin-bottom: 0; }
+
+        .preview-scroll h1 { font-size: 1.7rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.2em; margin-bottom: 0.4em; }
+        .preview-scroll h2 { font-size: 1.4rem; margin-bottom: 0.4em; }
+        .preview-scroll h3 { font-size: 1.15rem; margin-bottom: 0.4em; }
+        .preview-scroll p { margin-bottom: 0.6em; line-height: 1.6; color: #334155; }
+        .preview-scroll ul, .preview-scroll ol { margin: 0.4em 0 0.6em 1.5em; color: #334155; }
+        .preview-scroll li { margin-bottom: 0.2em; }
+        .preview-scroll code { background: #f1f5f9; padding: 0.2em 0.4em; border-radius: 6px; font-family: monospace; font-size: 0.85em; border: 1px solid #e2e8f0; }
+        .preview-scroll pre { background: #1e293b; padding: 14px; border-radius: 10px; overflow-x: auto; margin-bottom: 0.8em; color: #e2e8f0; font-family: monospace; font-size: 0.85rem; }
+        .preview-scroll pre code { background: transparent; border: none; padding: 0; color: inherit; }
+        .preview-scroll blockquote { border-left: 4px solid #818cf8; margin: 0.6em 0; padding: 8px 16px; background: #f8fafc; border-radius: 0 8px 8px 0; color: #475569; }
+        .preview-scroll hr { border: none; border-top: 2px dashed #e2e8f0; margin: 1em 0; }
+
+        .empty-hint { color: #94a3b8; text-align: center; padding: 40px 20px; font-style: italic; }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <h1><span>Markdown</span> to PPT</h1>
+        <button class="btn-download" id="downloadBtn">Download PPTX</button>
+    </div>
+
+    <div class="main">
+        <div class="editor">
+            <div class="panel-title">
+                <span>Markdown Editor</span>
+                <span class="badge">Use --- to split slides</span>
+            </div>
+            <textarea id="markdownInput" placeholder="Enter Markdown, use --- to separate slides..."></textarea>
+        </div>
+
+        <div class="preview">
+            <div class="panel-title">
+                <span>Slide Preview</span>
+                <span class="badge" id="slideCount">0 slides</span>
+            </div>
+            <div class="preview-scroll" id="previewArea">
+                <div class="empty-hint">Preview will appear here</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const input = document.getElementById('markdownInput');
+            const previewArea = document.getElementById('previewArea');
+            const slideCountSpan = document.getElementById('slideCount');
+            const downloadBtn = document.getElementById('downloadBtn');
+
+            const DEFAULT_MD = `# Welcome to Markdown to PPT
+
+---
+
+## Page 2: Lists
+
+- Supports **bold**, *italic*, \`code\`
+- Lists, headings, quotes
+- Use --- to split slides
+
+---
+
+## Page 3: Quotes
+
+> This is a blockquote
+
+---
+
+## Start Editing
+
+Type on the left, preview on the right
+Click the download button to get a real PPTX file`;
+
+            function escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+
+            function inlineMd(text) {
+                let r = escapeHtml(text);
+                r = r.replace(/`([^`]+)`/g, '<code>$1</code>');
+                r = r.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+                r = r.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+                return r;
+            }
+
+            function parseSlides(md) {
+                if (!md.trim()) return [];
+                return md.split(/^---\s*$/m).map(s => s.trim()).filter(s => s !== '');
+            }
+
+            function renderSlide(text) {
+                const lines = text.split('\n');
+                const out = [];
+                let inCode = false, codeLines = [];
+                let inList = false, listTag = 'ul';
+                let inQuote = false, quoteLines = [];
+
+                function closeList() {
+                    if (inList) { out.push(`</${listTag}>`); inList = false; }
+                }
+                function closeQuote() {
+                    if (inQuote) {
+                        out.push(`<blockquote>${inlineMd(quoteLines.join(' '))}</blockquote>`);
+                        inQuote = false; quoteLines = [];
+                    }
+                }
+
+                for (let line of lines) {
+                    const t = line.trim();
+
+                    if (t.startsWith('```')) {
+                        closeList(); closeQuote();
+                        if (inCode) {
+                            out.push(`<pre><code>${escapeHtml(codeLines.join('\n'))}</code></pre>`);
+                            codeLines = []; inCode = false;
+                        } else { inCode = true; }
+                        continue;
+                    }
+                    if (inCode) { codeLines.push(line); continue; }
+                    if (t === '') { closeList(); closeQuote(); continue; }
+
+                    if (t.startsWith('>')) {
+                        closeList();
+                        if (!inQuote) inQuote = true;
+                        quoteLines.push(t.substring(1).trim());
+                        continue;
+                    } else { closeQuote(); }
+
+                    const hMatch = t.match(/^(#{1,6})\s+(.+)$/);
+                    if (hMatch) {
+                        closeList(); closeQuote();
+                        const lv = hMatch[1].length;
+                        out.push(`<h${lv}>${inlineMd(hMatch[2])}</h${lv}>`);
+                        continue;
+                    }
+
+                    if (/^[-*_]{3,}$/.test(t)) {
+                        closeList(); closeQuote();
+                        out.push('<hr>');
+                        continue;
+                    }
+
+                    const olMatch = t.match(/^(\d+)\.\s+(.+)$/);
+                    if (olMatch) {
+                        closeQuote();
+                        if (!inList || listTag !== 'ol') {
+                            closeList(); inList = true; listTag = 'ol';
+                            out.push('<ol>');
+                        }
+                        out.push(`<li>${inlineMd(olMatch[2])}</li>`);
+                        continue;
+                    }
+
+                    const ulMatch = t.match(/^[-*+]\s+(.+)$/);
+                    if (ulMatch) {
+                        closeQuote();
+                        if (!inList || listTag !== 'ul') {
+                            closeList(); inList = true; listTag = 'ul';
+                            out.push('<ul>');
+                        }
+                        out.push(`<li>${inlineMd(ulMatch[1])}</li>`);
+                        continue;
+                    }
+
+                    closeList(); closeQuote();
+                    out.push(`<p>${inlineMd(t)}</p>`);
+                }
+
+                closeList(); closeQuote();
+                if (inCode && codeLines.length) {
+                    out.push(`<pre><code>${escapeHtml(codeLines.join('\n'))}</code></pre>`);
+                }
+                return out.join('\n');
+            }
+
+            function updatePreview() {
+                const md = input.value;
+                const slides = parseSlides(md);
+                slideCountSpan.textContent = slides.length + ' slides';
+
+                if (slides.length === 0) {
+                    previewArea.innerHTML = '<div class="empty-hint">Preview will appear here</div>';
+                    return;
+                }
+
+                previewArea.innerHTML = slides.map(s =>
+                    `<div class="slide-card">${renderSlide(s)}</div>`
+                ).join('');
+            }
+
+            function stripInline(text) {
+                return text
+                    .replace(/\*\*([^*]+)\*\*/g, '$1')
+                    .replace(/\*([^*]+)\*/g, '$1')
+                    .replace(/`([^`]+)`/g, '$1');
+            }
+
+            function xmlEscape(text) {
+                return text
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&apos;');
+            }
+
+            function makeSlideXml(paragraphs) {
+                let body = '';
+                paragraphs.forEach(p => {
+                    const fontSize = Math.round(p.fontSize * 100);
+                    const bold = p.bold ? ' b="1"' : '';
+                    const color = p.color || '333333';
+                    const indent = p.indent || 0;
+                    const prefix = p.prefix || '';
+                    const text = xmlEscape(prefix + p.text);
+
+                    body += `<a:p>
+                        <a:pPr lvl="${indent}" algn="l">
+                            <a:defRPr sz="${fontSize}"${bold} b="0">
+                                <a:solidFill><a:srgbClr val="${color}"/></a:solidFill>
+                                <a:latin typeface="Microsoft YaHei"/>
+                            </a:defRPr>
+                        </a:pPr>
+                        <a:r>
+                            <a:rPr lang="en-US" sz="${fontSize}"${bold}>
+                                <a:solidFill><a:srgbClr val="${color}"/></a:solidFill>
+                                <a:latin typeface="Microsoft YaHei"/>
+                            </a:rPr>
+                            <a:t>${text}</a:t>
+                        </a:r>
+                    </a:p>`;
+                });
+
+                return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+    <p:cSld>
+        <p:spTree>
+            <p:nvGrpSpPr>
+                <p:cNvPr id="1" name=""/>
+                <p:cNvGrpSpPr/>
+                <p:nvPr/>
+            </p:nvGrpSpPr>
+            <p:grpSpPr/>
+            <p:sp>
+                <p:nvSpPr>
+                    <p:cNvPr id="2" name="Content"/>
+                    <p:cNvSpPr/>
+                    <p:nvPr/>
+                </p:nvSpPr>
+                <p:spPr>
+                    <a:xfrm>
+                        <a:off x="457200" y="457200"/>
+                        <a:ext cx="8229600" cy="5943600"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                </p:spPr>
+                <p:txBody>
+                    <a:bodyPr wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720">
+                        <a:normAutofit/>
+                    </a:bodyPr>
+                    <a:lstStyle/>
+                    ${body}
+                </p:txBody>
+            </p:sp>
+        </p:spTree>
+    </p:cSld>
+    <p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr>
+</p:sld>`;
+            }
+
+            function buildSlidesData(md) {
+                const rawSlides = parseSlides(md);
+                return rawSlides.map(slideText => {
+                    const lines = slideText.split('\n');
+                    const paragraphs = [];
+
+                    lines.forEach(rawLine => {
+                        const line = rawLine.trim();
+                        if (line === '' || line.startsWith('```')) return;
+
+                        const hMatch = line.match(/^(#{1,6})\s+(.+)$/);
+                        if (hMatch) {
+                            const level = hMatch[1].length;
+                            let fontSize = 32;
+                            if (level === 1) fontSize = 36;
+                            else if (level === 2) fontSize = 28;
+                            else if (level === 3) fontSize = 22;
+                            else fontSize = 18;
+                            paragraphs.push({
+                                text: stripInline(hMatch[2]),
+                                fontSize: fontSize,
+                                bold: true,
+                                color: '1E293B'
+                            });
+                            return;
+                        }
+
+                        if (/^[-*_]{3,}$/.test(line)) {
+                            paragraphs.push({ text: '──────────', fontSize: 14, color: 'CBD5E1' });
+                            return;
+                        }
+
+                        if (line.startsWith('>')) {
+                            paragraphs.push({
+                                text: stripInline(line.substring(1).trim()),
+                                fontSize: 16, color: '475569'
+                            });
+                            return;
+                        }
+
+                        const ulMatch = line.match(/^[-*+]\s+(.+)$/);
+                        if (ulMatch) {
+                            paragraphs.push({
+                                text: stripInline(ulMatch[1]),
+                                fontSize: 16, color: '334155',
+                                indent: 1, prefix: '• '
+                            });
+                            return;
+                        }
+
+                        const olMatch = line.match(/^(\d+)\.\s+(.+)$/);
+                        if (olMatch) {
+                            paragraphs.push({
+                                text: stripInline(olMatch[2]),
+                                fontSize: 16, color: '334155',
+                                indent: 1, prefix: olMatch[1] + '. '
+                            });
+                            return;
+                        }
+
+                        paragraphs.push({
+                            text: stripInline(line),
+                            fontSize: 16, color: '334155'
+                        });
+                    });
+
+                    return paragraphs;
+                });
+            }
+
+            function createZip(files) {
+                const encoder = new TextEncoder();
+                const localParts = [];
+                const centralParts = [];
+                let offset = 0;
+
+                files.forEach(file => {
+                    const nameBytes = encoder.encode(file.name);
+                    const dataBytes = encoder.encode(file.content);
+                    const crc = crc32(dataBytes);
+
+                    const localHeader = new Uint8Array(30 + nameBytes.length);
+                    const lv = new DataView(localHeader.buffer);
+                    lv.setUint32(0, 0x04034b50, true);
+                    lv.setUint16(4, 20, true);
+                    lv.setUint16(6, 0, true);
+                    lv.setUint16(8, 0, true);
+                    lv.setUint16(10, 0, true);
+                    lv.setUint16(12, 0, true);
+                    lv.setUint32(14, crc, true);
+                    lv.setUint32(18, dataBytes.length, true);
+                    lv.setUint32(22, dataBytes.length, true);
+                    lv.setUint16(26, nameBytes.length, true);
+                    lv.setUint16(28, 0, true);
+                    localHeader.set(nameBytes, 30);
+
+                    const localPart = new Uint8Array(localHeader.length + dataBytes.length);
+                    localPart.set(localHeader, 0);
+                    localPart.set(dataBytes, localHeader.length);
+                    localParts.push(localPart);
+
+                    const centralHeader = new Uint8Array(46 + nameBytes.length);
+                    const cv = new DataView(centralHeader.buffer);
+                    cv.setUint32(0, 0x02014b50, true);
+                    cv.setUint16(4, 20, true);
+                    cv.setUint16(6, 20, true);
+                    cv.setUint16(8, 0, true);
+                    cv.setUint16(10, 0, true);
+                    cv.setUint16(12, 0, true);
+                    cv.setUint16(14, 0, true);
+                    cv.setUint32(16, crc, true);
+                    cv.setUint32(20, dataBytes.length, true);
+                    cv.setUint32(24, dataBytes.length, true);
+                    cv.setUint16(28, nameBytes.length, true);
+                    cv.setUint16(30, 0, true);
+                    cv.setUint16(32, 0, true);
+                    cv.setUint16(34, 0, true);
+                    cv.setUint16(36, 0, true);
+                    cv.setUint32(38, 0, true);
+                    cv.setUint32(42, offset, true);
+                    centralHeader.set(nameBytes, 46);
+                    centralParts.push(centralHeader);
+
+                    offset += localPart.length;
+                });
+
+                const centralSize = centralParts.reduce((s, p) => s + p.length, 0);
+                const endRecord = new Uint8Array(22);
+                const ev = new DataView(endRecord.buffer);
+                ev.setUint32(0, 0x06054b50, true);
+                ev.setUint16(4, 0, true);
+                ev.setUint16(6, 0, true);
+                ev.setUint16(8, files.length, true);
+                ev.setUint16(10, files.length, true);
+                ev.setUint32(12, centralSize, true);
+                ev.setUint32(16, offset, true);
+                ev.setUint16(20, 0, true);
+
+                const totalSize = offset + centralSize + endRecord.length;
+                const result = new Uint8Array(totalSize);
+                let pos = 0;
+                localParts.forEach(p => { result.set(p, pos); pos += p.length; });
+                centralParts.forEach(p => { result.set(p, pos); pos += p.length; });
+                result.set(endRecord, pos);
+                return result;
+            }
+
+            let crcTable = null;
+            function crc32(bytes) {
+                if (!crcTable) {
+                    crcTable = new Uint32Array(256);
+                    for (let n = 0; n < 256; n++) {
+                        let c = n;
+                        for (let k = 0; k < 8; k++) {
+                            c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+                        }
+                        crcTable[n] = c >>> 0;
+                    }
+                }
+                let crc = 0xFFFFFFFF;
+                for (let i = 0; i < bytes.length; i++) {
+                    crc = (crc >>> 8) ^ crcTable[(crc ^ bytes[i]) & 0xFF];
+                }
+                return (crc ^ 0xFFFFFFFF) >>> 0;
+            }
+
+            function buildPptxBlob() {
+                const md = input.value;
+                const slidesData = buildSlidesData(md);
+                if (slidesData.length === 0) return null;
+
+                const files = [];
+
+                const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+    <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+    <Default Extension="xml" ContentType="application/xml"/>
+    <Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>
+    ${slidesData.map((_, i) => `<Override PartName="/ppt/slides/slide${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>`).join('\n    ')}
+    <Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/>
+    <Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>
+    <Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>
+</Types>`;
+
+                files.push({ name: '[Content_Types].xml', content: contentTypes });
+
+                files.push({
+                    name: '_rels/.rels',
+                    content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+    <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/>
+</Relationships>`
+                });
+
+                const sldIds = slidesData.map((_, i) => `<p:sldId id="${256 + i}" r:id="rId${i + 2}"/>`).join('\n        ');
+                const slideRels = slidesData.map((_, i) => `<Relationship Id="rId${i + 2}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide${i + 1}.xml"/>`).join('\n    ');
+
+                files.push({
+                    name: 'ppt/presentation.xml',
+                    content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+    <p:sldMasterIdLst>
+        <p:sldMasterId id="2147483648" r:id="rId1"/>
+    </p:sldMasterIdLst>
+    <p:sldIdLst>
+        ${sldIds}
+    </p:sldIdLst>
+    <p:sldSz cx="9144000" cy="6858000" type="screen4x3"/>
+    <p:notesSz cx="6858000" cy="9144000"/>
+</p:presentation>`
+                });
+
+                files.push({
+                    name: 'ppt/_rels/presentation.xml.rels',
+                    content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+    <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="slideMasters/slideMaster1.xml"/>
+    ${slideRels}
+    <Relationship Id="rIdTheme" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="theme/theme1.xml"/>
+</Relationships>`
+                });
+
+                files.push({
+                    name: 'ppt/slideMasters/slideMaster1.xml',
+                    content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:sldMaster xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+    <p:cSld>
+        <p:bg><p:bgRef idx="1001"><a:schemeClr val="bg1"/></p:bgRef></p:bg>
+        <p:spTree>
+            <p:nvGrpSpPr>
+                <p:cNvPr id="1" name=""/>
+                <p:cNvGrpSpPr/>
+                <p:nvPr/>
+            </p:nvGrpSpPr>
+            <p:grpSpPr/>
+        </p:spTree>
+    </p:cSld>
+    <p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>
+    <p:sldLayoutIdLst>
+        <p:sldLayoutId id="2147483649" r:id="rId1"/>
+    </p:sldLayoutIdLst>
+</p:sldMaster>`
+                });
+
+                files.push({
+                    name: 'ppt/slideMasters/_rels/slideMaster1.xml.rels',
+                    content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+    <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>
+    <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="../theme/theme1.xml"/>
+</Relationships>`
+                });
+
+                files.push({
+                    name: 'ppt/slideLayouts/slideLayout1.xml',
+                    content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="blank" preserve="1">
+    <p:cSld name="Blank">
+        <p:spTree>
+            <p:nvGrpSpPr>
+                <p:cNvPr id="1" name=""/>
+                <p:cNvGrpSpPr/>
+                <p:nvPr/>
+            </p:nvGrpSpPr>
+            <p:grpSpPr/>
+        </p:spTree>
+    </p:cSld>
+    <p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr>
+</p:sldLayout>`
+                });
+
+                files.push({
+                    name: 'ppt/slideLayouts/_rels/slideLayout1.xml.rels',
+                    content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+    <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="../slideMasters/slideMaster1.xml"/>
+</Relationships>`
+                });
+
+                files.push({
+                    name: 'ppt/theme/theme1.xml',
+                    content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Office">
+    <a:themeElements>
+        <a:clrScheme name="Office">
+            <a:dk1><a:srgbClr val="000000"/></a:dk1>
+            <a:lt1><a:srgbClr val="FFFFFF"/></a:lt1>
+            <a:dk2><a:srgbClr val="44546A"/></a:dk2>
+            <a:lt2><a:srgbClr val="E7E6E6"/></a:lt2>
+            <a:accent1><a:srgbClr val="4472C4"/></a:accent1>
+            <a:accent2><a:srgbClr val="ED7D31"/></a:accent2>
+            <a:accent3><a:srgbClr val="A5A5A5"/></a:accent3>
+            <a:accent4><a:srgbClr val="FFC000"/></a:accent4>
+            <a:accent5><a:srgbClr val="5B9BD5"/></a:accent5>
+            <a:accent6><a:srgbClr val="70AD47"/></a:accent6>
+            <a:hlink><a:srgbClr val="0563C1"/></a:hlink>
+            <a:folHlink><a:srgbClr val="954F72"/></a:folHlink>
+        </a:clrScheme>
+        <a:fontScheme name="Office">
+            <a:majorFont>
+                <a:latin typeface="Calibri Light"/>
+                <a:ea typeface=""/>
+                <a:cs typeface=""/>
+            </a:majorFont>
+            <a:minorFont>
+                <a:latin typeface="Calibri"/>
+                <a:ea typeface=""/>
+                <a:cs typeface=""/>
+            </a:minorFont>
+        </a:fontScheme>
+        <a:fmtScheme name="Office">
+            <a:fillStyleLst>
+                <a:solidFill><a:schemeClr val="phClr"/></a:solidFill>
+                <a:solidFill><a:schemeClr val="phClr"/></a:solidFill>
+                <a:solidFill><a:schemeClr val="phClr"/></a:solidFill>
+            </a:fillStyleLst>
+            <a:lnStyleLst>
+                <a:ln w="6350"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln>
+                <a:ln w="12700"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln>
+                <a:ln w="19050"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln>
+            </a:lnStyleLst>
+            <a:effectStyleLst>
+                <a:effectStyle><a:effectLst/></a:effectStyle>
+                <a:effectStyle><a:effectLst/></a:effectStyle>
+                <a:effectStyle><a:effectLst/></a:effectStyle>
+            </a:effectStyleLst>
+            <a:bgFillStyleLst>
+                <a:solidFill><a:schemeClr val="phClr"/></a:solidFill>
+                <a:solidFill><a:schemeClr val="phClr"/></a:solidFill>
+                <a:solidFill><a:schemeClr val="phClr"/></a:solidFill>
+            </a:bgFillStyleLst>
+        </a:fmtScheme>
+    </a:themeElements>
+</a:theme>`
+                });
+
+                slidesData.forEach((paragraphs, i) => {
+                    files.push({
+                        name: `ppt/slides/slide${i + 1}.xml`,
+                        content: makeSlideXml(paragraphs)
+                    });
+                    files.push({
+                        name: `ppt/slides/_rels/slide${i + 1}.xml.rels`,
+                        content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+    <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>
+</Relationships>`
+                    });
+                });
+
+                const zipBytes = createZip(files);
+                return new Blob([zipBytes], { type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' });
+            }
+
+            async function downloadPPTX() {
+                const blob = buildPptxBlob();
+                if (!blob) {
+                    alert('No content to export');
+                    return;
+                }
+
+                downloadBtn.disabled = true;
+                downloadBtn.textContent = 'Generating...';
+
+                try {
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'markdown-ppt.pptx';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                } catch (err) {
+                    console.error(err);
+                    alert('Export failed: ' + err.message);
+                } finally {
+                    downloadBtn.disabled = false;
+                    downloadBtn.textContent = 'Download PPTX';
+                }
+            }
+
+            input.addEventListener('input', updatePreview);
+            downloadBtn.addEventListener('click', downloadPPTX);
+
+            input.value = DEFAULT_MD;
+            updatePreview();
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feng-Animation Code Studio(FengACS)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',sans-serif;background:#000;color:#e0e0e0;height:100vh;overflow:hidden;border:3px solid #1a1a3e}
+.top-bar{position:fixed;top:0;left:0;right:0;z-index:99;display:flex;align-items:center;gap:8px;padding:6px 10px;background:#111128;border-bottom:2px solid #e94560;flex-wrap:wrap}
+.brand{font-size:14px;font-weight:700;color:#e94560;margin-right:8px;white-space:nowrap}
+.sec{display:flex;align-items:center;gap:5px;padding:2px 6px;background:#0d0d22;border:1px solid #1a1a3e}
+.lbl{font-size:9px;color:#555;text-transform:uppercase;letter-spacing:.5px}
+.sp{flex:1}
+.ms{display:flex;gap:3px}
+.ms input{display:none}
+.ms label{padding:3px 8px;cursor:pointer;background:#1a1a3e;border:1px solid #2a2a5e;font-size:10px}
+.ms input:checked+label{background:#e94560;border-color:#e94560;color:#fff}
+.b{padding:5px 10px;border:none;cursor:pointer;font-size:11px;font-weight:600;white-space:nowrap}
+.b:hover{filter:brightness(1.2)}
+.b:disabled{opacity:.4;cursor:not-allowed;filter:none}
+.run{background:#e94560;color:#fff;font-size:13px;padding:7px 20px;font-weight:700}
+.rec{background:#0f3460;color:#fff}
+.rec.recording{background:#c0392b}
+.dl{background:#533483;color:#fff}
+.cl{background:#2d3436;color:#fff}
+.ss{background:#00b894;color:#fff}
+.ld{background:#0984e3;color:#fff}
+.sv{background:#00a8cc;color:#fff}
+.ex{background:#8e44ad;color:#fff}
+.pz{background:#e67e22;color:#fff}
+.pz.paused{background:#27ae60}
+.st{background:#34495e;color:#fff}
+.xt{background:#16a085;color:#fff}
+.ab{background:#2c3e50;color:#fff}
+.wrap{display:flex;flex-direction:column;height:100vh;padding-top:40px;overflow:hidden}
+.main{display:flex;flex:1;overflow:hidden;min-height:0}
+.ed{width:33.33%;display:flex;flex-direction:column;border-right:2px solid #16213e;min-width:0}
+#codeEditor{flex:1;min-height:0;background:#000;color:#c8d6e5;border:none;padding:16px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;resize:none;outline:none;tab-size:2;overflow:auto}
+#codeEditor:focus{background:#0a0a15}
+#codeEditor.locked{opacity:.6}
+.pv{flex:1;display:flex;flex-direction:column;background:#000;min-width:0}
+.ph{padding:8px 14px;background:#111128;border-bottom:1px solid #1a1a3e;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.pt{font-size:12px;font-weight:600;color:#e94560;display:flex;align-items:center;gap:8px}
+.pt::before{content:'';width:8px;height:8px;background:#e94560;border-radius:50%}
+#previewArea{flex:1;display:flex;justify-content:center;align-items:center;background:#000;position:relative;overflow:hidden}
+#previewCanvas{display:block;background:#000;max-width:100%;max-height:100%;object-fit:contain}
+#imageDisplay{display:none;max-width:100%;max-height:100%;object-fit:contain}
+.sb{padding:5px 14px;background:#0a0a15;border-top:1px solid #1a1a3e;font-size:10px;color:#666;display:flex;justify-content:space-between;flex-shrink:0}
+.sb .l,.sb .r{display:flex;align-items:center;gap:10px}
+.dot{display:inline-block;width:8px;height:8px;background:#00b894;border-radius:50%;margin-right:4px}
+.dot.recording{background:#e74c3c;animation:bk 1s infinite}
+.dot.paused{background:#e67e22}
+@keyframes bk{0%,100%{opacity:1}50%{opacity:.3}}
+#toast{position:fixed;top:60px;right:20px;padding:12px 20px;background:#1a1a3e;border-left:4px solid #e94560;font-size:13px;z-index:100;transform:translateX(120%);transition:transform .3s;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+#toast.show{transform:translateX(0)}
+#toast.success{border-left-color:#00b894}
+#toast.error{border-left-color:#e74c3c}
+#recOverlay{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.7);padding:6px 12px;font-size:12px;color:#e74c3c;display:none}
+#recOverlay.active{display:flex}
+.rd{width:10px;height:10px;background:#e74c3c;border-radius:50%;animation:bk 1s infinite}
+#fps{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.6);padding:4px 10px;font-size:11px;color:#00b894;font-family:monospace}
+.tip{position:absolute;bottom:12px;left:12px;background:rgba(0,0,0,.6);padding:4px 10px;font-size:10px;color:#666;font-family:monospace;pointer-events:none}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:101;display:none;align-items:center;justify-content:center}
+.mo.active{display:flex}
+.m{background:#111128;border:2px solid #e94560;padding:20px;min-width:420px;max-width:90vw;max-height:85vh;overflow-y:auto}
+.m h3{color:#e94560;font-size:14px;margin-bottom:14px}
+.mr{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:12px;color:#ccc}
+.mr label{min-width:110px;color:#888}
+.mr input,.mr select{flex:1;background:#1a1a3e;border:1px solid #2a2a5e;color:#e0e0e0;padding:5px 8px;font-size:12px;outline:none}
+.mr input:focus,.mr select:focus{border-color:#e94560}
+.ma{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.msc{margin-top:16px;padding-top:12px;border-top:1px solid #2a2a5e}
+.mst{font-size:11px;color:#555;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+.ac{font-size:13px;line-height:1.9;color:#ccc}
+.an{font-size:16px;color:#e94560;font-weight:700;margin-bottom:4px}
+.av{font-size:12px;color:#888;margin-bottom:14px}
+.ac a{color:#00b894;text-decoration:none;word-break:break-all}
+.ac a:hover{text-decoration:underline}
+.ad{margin-top:10px}
+.al{color:#888;margin-right:6px}
+.ec{font-size:12px;line-height:1.8;color:#888;text-align:center;padding:8px 0}
+.ext-item{padding:8px;border-bottom:1px solid #2a2a5e;text-align:left;cursor:pointer;color:#00b894;transition:background .2s;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ext-item:hover{background:#1a1a3e}
+.ext-item b{color:#e0e0e0}
+.ext-item .tag{color:#666;font-size:11px;margin-left:4px}
+.ext-item .uninstall{background:#c0392b;color:#fff;border:none;padding:2px 8px;cursor:pointer;font-size:11px;border-radius:2px}
+.ext-item .uninstall:hover{filter:brightness(1.2)}
+.tl{height:28px;background:#0a0a15;border-top:1px solid #1a1a3e;flex-shrink:0;cursor:pointer;display:flex;align-items:center}
+.tt{position:relative;flex:1;height:6px;background:#1a1a3e;margin:0 12px;overflow:hidden}
+.tp{position:absolute;top:0;left:0;height:100%;background:#e94560;width:0;transition:width .05s linear}
+.tlb{font-size:10px;color:#555;padding:0 8px;font-family:monospace;min-width:70px;text-align:center}
+.hf{display:none!important}
+@media(max-width:768px){.main{flex-direction:column}.ed{width:100%;height:50%;border-right:none;border-bottom:2px solid #16213e}}
+</style>
+</head>
+<body>
+<div class="top-bar">
+<span class="brand" data-i18n="brand">Feng-Animation Code Studio(FengACS)</span>
+<div class="sec"><div class="ms">
+<input type="radio" name="rm" id="mAni" value="animation" checked><label for="mAni" data-i18n="modeAnimation">Animation</label>
+<input type="radio" name="rm" id="mImg" value="image"><label for="mImg" data-i18n="modeImage">Image</label>
+</div></div>
+<div class="sec"><span class="lbl" data-i18n="sectionActions">Actions</span>
+<button class="b ld" id="loadBtn" data-i18n="load">Load</button>
+<button class="b sv" id="saveBtn" data-i18n="save">Save</button>
+<button class="b cl" id="clearBtn" data-i18n="clear">Clear</button>
+<button class="b ex" id="exportBtn" data-i18n="export">Export HTML</button>
+</div>
+<div class="sec" id="outSec"><span class="lbl" data-i18n="sectionOutput">Output</span>
+<button class="b pz" id="pauseBtn" data-i18n="pause">Pause</button>
+<button class="b ss" id="screenshotBtn" data-i18n="screenshot">Screenshot</button>
+<button class="b rec" id="recordBtn" data-i18n="record">Record</button>
+</div>
+<div class="sec">
+<button class="b dl" id="downloadBtn" data-i18n="download" disabled>Download</button>
+</div>
+<div class="sp"></div>
+<button class="b run" id="runBtn" data-i18n="run">Run</button>
+<button class="b st" id="settingsBtn" data-i18n="settings">Settings</button>
+<button class="b xt" id="extensionsBtn" data-i18n="extensions">Extensions</button>
+<button class="b ab" id="aboutBtn" data-i18n="about">About</button>
+</div>
+<div class="wrap"><div class="main">
+<div class="ed">
+<div class="ph"><div class="pt" data-i18n="editor">Editor</div><div style="font-size:10px;color:#555" id="edStat" data-i18n="clickToEdit">Click to edit</div></div>
+<textarea id="codeEditor" class="locked" spellcheck="false" placeholder="function animate() {
+  // Available: canvas, ctx, width, height, t, dt, frame, bg
+  // Helpers: random(), lerp(), noise(), hsl()
+}"></textarea>
+</div>
+<div class="pv">
+<div class="ph"><div class="pt" data-i18n="preview">Preview</div><div style="font-size:10px;color:#555" id="sizeLbl">3840 x 2160</div></div>
+<div id="previewArea">
+<div id="canvasWrapper"><canvas id="previewCanvas"></canvas></div>
+<img id="imageDisplay" alt="Rendered output">
+<div id="fps">-- FPS</div>
+<div id="recOverlay"><div class="rd"></div><span id="recTimer">00:00</span></div>
+<div class="tip" data-i18n="tip">Space: Pause | Ctrl+Enter: Run | Ctrl+S: Save | F: Fullscreen</div>
+</div>
+<div class="tl" id="timeline"><span class="tlb" id="timeLbl">0.00s</span><div class="tt" id="tlTrack"><div class="tp" id="tlProg"></div></div></div>
+<div class="sb"><div class="l"><span class="dot" id="statusDot"></span><span id="statusText" data-i18n="ready">Ready</span></div>
+<div class="r"><span id="frameInfo" data-i18n="frame">Frame: 0</span><span id="timeInfo" data-i18n="time">Time: 0.00s</span><span id="memInfo"></span></div></div>
+</div></div></div>
+<div id="toast"></div>
+<input type="file" id="fileInput" accept=".js" style="display:none">
+
+<div class="mo" id="exportModal"><div class="m">
+<h3 data-i18n="exportTitle">Export Standalone HTML</h3>
+<div class="mr"><label data-i18n="canvasWidth">Canvas Width</label><input type="number" id="expW" value="1920" min="100"></div>
+<div class="mr"><label data-i18n="canvasHeight">Canvas Height</label><input type="number" id="expH" value="1080" min="100"></div>
+<div class="mr"><label data-i18n="loop">Loop</label><select id="expLoop"><option value="true" data-i18n="yes">Yes</option><option value="false" data-i18n="no">No</option></select></div>
+<div class="ma"><button class="b cl" id="expCancel" data-i18n="cancel">Cancel</button><button class="b ex" id="expConfirm" data-i18n="export">Export</button></div>
+</div></div>
+
+<div class="mo" id="settingsModal"><div class="m">
+<h3 data-i18n="settings">Settings</h3>
+<div class="mr"><label data-i18n="language">Language</label><select id="setLang"></select></div>
+<div class="msc"><div class="mst" data-i18n="canvas">Canvas</div>
+<div class="mr"><label data-i18n="canvasWidth">Canvas Width</label><input type="number" id="setW" value="3840" min="100" max="3840"></div>
+<div class="mr"><label data-i18n="canvasHeight">Canvas Height</label><input type="number" id="setH" value="2160" min="100" max="2160"></div>
+<div class="mr"><label data-i18n="zoom">Zoom</label><select id="setZoom"><option value="fit" data-i18n="fit">Fit</option><option value="0.25">25%</option><option value="0.5">50%</option><option value="1">100%</option></select></div>
+</div>
+<div class="msc"><div class="mst" data-i18n="recordSection">Record</div>
+<div class="mr"><label data-i18n="fps">FPS</label><input type="number" id="setFps" value="30" min="1" max="60"></div>
+<div class="mr"><label data-i18n="quality">Quality</label><select id="setQ"><option value="2000000" data-i18n="low">Low</option><option value="4000000" data-i18n="medium">Medium</option><option value="6000000" data-i18n="high">High</option><option value="10000000" data-i18n="ultra">Ultra</option><option value="custom" data-i18n="custom">Custom</option></select></div>
+<div class="mr" id="setBrRow" style="display:none"><label data-i18n="bitrate">Bitrate</label><input type="number" id="setBr" value="4000000" min="100000" step="100000"></div>
+<div class="mr"><label data-i18n="recordRange">Record Range</label><select id="setRangeMode"><option value="infinite" data-i18n="infinite">Infinite</option><option value="custom" data-i18n="customRange">Custom</option></select></div>
+<div class="mr" id="setRangeStartRow" style="display:none"><label data-i18n="startTime">Start Time (s)</label><input type="number" id="setRangeStart" value="0" min="0" step="0.1"></div>
+<div class="mr" id="setRangeEndRow" style="display:none"><label data-i18n="endTime">End Time (s)</label><input type="number" id="setRangeEnd" value="10" min="0.1" step="0.1"></div>
+</div>
+<div class="msc"><div class="mst" data-i18n="maintenance">Maintenance</div>
+<div class="mr" style="gap:8px">
+<button class="b cl" id="clearCacheBtn" style="flex:1" data-i18n="clearCache">Clear Cache</button>
+<button class="b cl" id="resetBtn" style="flex:1" data-i18n="resetSettings">Reset Settings</button>
+</div>
+</div>
+<div class="msc" id="extSettingsSection" style="display:none">
+<div class="mst" data-i18n="extSettings">Extension Settings</div>
+<div id="extSettingsList"></div>
+</div>
+<div class="ma"><button class="b cl" id="setCancel" data-i18n="cancel">Cancel</button><button class="b run" id="setApply" data-i18n="apply">Apply</button></div>
+</div></div>
+
+<div class="mo" id="extensionsModal"><div class="m">
+<h3 data-i18n="extensions">Extensions</h3>
+<div id="extInstalledList" class="ec"></div>
+<div id="extAvailableList" class="ec"></div>
+<div class="ma"><button class="b cl" id="extClose" data-i18n="close">Close</button></div>
+</div></div>
+
+<div class="mo" id="aboutModal"><div class="m">
+<h3 data-i18n="aboutTitle">About</h3>
+<div class="ac">
+<div class="an" data-i18n="brand">Feng-Animation Code Studio(FengACS)</div>
+<div class="av"><span data-i18n="version">Version</span>: S3</div>
+<div class="ad"><span class="al" data-i18n="developer">Developer</span>: <a href="https://github.com/FengPwner" target="_blank" rel="noopener">FengPwner</a></div>
+<div class="ad"><span class="al" data-i18n="link">Link</span>: <a href="https://github.com/FengPwner/FengACS" target="_blank" rel="noopener">https://github.com/FengPwner/FengACS</a></div>
+</div>
+<div class="ma"><button class="b cl" id="abClose" data-i18n="close">Close</button></div>
+</div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const C=$('previewCanvas'),X=C.getContext('2d'),E=$('codeEditor'),I=$('imageDisplay');
+const DEF={fps:30,br:4000000,w:3840,h:2160,z:'fit',rangeMode:'infinite',rangeStart:0,rangeEnd:10};
+let rafId=null,start=0,last=0,fpsC=0,fpsS=0,fpsV=0,running=false,frame=0;
+let recorder=null,chunks=[],recUrl=null,recording=false,recTimer=null,offC=null,offX=null;
+let paused=false,pauseT=0,simT=0,mode='animation';
+let fps=DEF.fps,br=DEF.br,cw=DEF.w,ch=DEF.h,zoom=DEF.z;
+let rangeMode=DEF.rangeMode,rangeStart=DEF.rangeStart,rangeEnd=DEF.rangeEnd;
+
+const FengACS=(function(){
+const exts=new Map(),langs={},store={},listeners={extensions:[],language:[],settings:[]};
+const hooks={onRun:[],onStop:[],onFrame:[],onRecordStart:[],onRecordStop:[]};
+let cur='en';
+const emit=(evt,data)=>(listeners[evt]||[]).forEach(fn=>{try{fn(data)}catch(e){console.error(e)}});
+function registerExtension(meta){
+if(!meta||!meta.id||!meta.type)throw new Error('Extension requires id and type');
+if(exts.has(meta.id))throw new Error('Already registered: '+meta.id);
+if(Array.isArray(meta.settings)){for(const s of meta.settings){if(store[s.key]===undefined)store[s.key]=s.default}}
+if(meta.type==='language'&&Array.isArray(meta.dicts)){
+const codes=[];
+for(const l of meta.dicts){
+if(!l.code||!l.dict)throw new Error('Invalid language entry in '+meta.id);
+if(langs[l.code])continue;
+langs[l.code]={name:l.name||l.code,dict:l.dict};
+codes.push(l.code);
+}
+exts.set(meta.id,Object.assign({},meta,{codes}));
+emit('language');emit('extensions');
+return meta.id;
+}
+if(meta.type==='language'&&meta.dict){
+const code=meta.code||meta.id;
+if(!langs[code]){langs[code]={name:meta.name||code,dict:meta.dict};emit('language')}
+}
+exts.set(meta.id,meta);
+if(meta.type==='hook'){for(const k in hooks){if(typeof meta[k]==='function')hooks[k].push(meta[k])}}
+emit('extensions');
+if(Array.isArray(meta.settings))emit('settings');
+return meta.id;
+}
+function unregisterExtension(id){
+const ext=exts.get(id);
+if(!ext||id==='builtin-en')return false;
+exts.delete(id);
+if(ext.type==='language'){
+if(ext.codes){for(const c of ext.codes){if(c!==FengACS.getLanguage())delete langs[c]}}
+else if(ext.code){delete langs[ext.code]}
+emit('language');
+}
+if(Array.isArray(ext.settings)){for(const s of ext.settings)delete store[s.key]}
+emit('extensions');emit('settings');
+return true;
+}
+return{
+registerExtension,
+unregisterExtension,
+getExtensions:()=>Array.from(exts.values()),
+getExtension:id=>exts.get(id),
+getLanguages:()=>langs,
+setLanguage:code=>{if(langs[code]||code==='en'){cur=code;emit('language',code)}},
+getLanguage:()=>cur,
+getSetting:k=>store[k],
+setSetting:(k,v)=>{store[k]=v;emit('settings',{key:k,value:v})},
+getAllSettings:()=>({...store}),
+on:(evt,fn)=>{listeners[evt]=listeners[evt]||[];listeners[evt].push(fn)},
+runHooks:(name,arg)=>(hooks[name]||[]).forEach(fn=>{try{fn(arg)}catch(e){console.error(e)}})
+};
+})();
+window.FengACS=FengACS;
+
+const EN={brand:'Feng-Animation Code Studio(FengACS)',modeAnimation:'Animation',modeImage:'Image',sectionActions:'Actions',sectionOutput:'Output',load:'Load',save:'Save',clear:'Clear',export:'Export HTML',pause:'Pause',resume:'Resume',screenshot:'Screenshot',record:'Record',stop:'Stop',download:'Download',run:'Run',settings:'Settings',extensions:'Extensions',about:'About',aboutTitle:'About',version:'Version',developer:'Developer',link:'Link',close:'Close',editor:'Editor',preview:'Preview',clickToEdit:'Click to edit',editing:'Editing...',tip:'Space: Pause | Ctrl+Enter: Run | Ctrl+S: Save | F: Fullscreen',ready:'Ready',running:'Running',paused:'Paused',recording:'Recording...',recordingFinished:'Recording finished',frame:'Frame: ',time:'Time: ',exportTitle:'Export Standalone HTML',canvasWidth:'Canvas Width',canvasHeight:'Canvas Height',loop:'Loop',yes:'Yes',no:'No',cancel:'Cancel',language:'Language',canvas:'Canvas',zoom:'Zoom',fit:'Fit',recordSection:'Record',fps:'FPS',quality:'Quality',low:'Low',medium:'Medium',high:'High',ultra:'Ultra',custom:'Custom',bitrate:'Bitrate',recordRange:'Record Range',infinite:'Infinite',customRange:'Custom',startTime:'Start Time (s)',endTime:'End Time (s)',maintenance:'Maintenance',clearCache:'Clear Cache',resetSettings:'Reset Settings',apply:'Apply',cacheCleared:'Cache cleared',settingsReset:'Settings reset',settingsApplied:'Settings applied',jsSaved:'JS saved',fileLoaded:'File loaded: ',noAnimate:'No animate() function found',selectJs:'Please select a .js file',imageRendered:'Image rendered',screenshotSaved:'Screenshot saved',screenshotFailed:'Screenshot failed',recordingSaved:'Recording saved',captureFailed:'captureStream failed: ',recorderFailed:'MediaRecorder failed: ',recorderError:'Recorder error: ',cleared:'Cleared',runningToast:'Running',error:'Error: ',emptyEditor:'Editor is empty',htmlExported:'HTML exported',seek:'Seek: ',visualOnly:' (visual only)',switchAnimToRecord:'Switch to Animation mode to record',animateNotFound:'animate() not found',imageDownloaded:'Image downloaded',noImage:'No image available',extLoading:'Loading...',extEmpty:'No extensions found',extLoadFailed:'Failed to load: ',extDownloading:'Downloading ',extLangInstalled:'Language pack installed. Switch in Settings.',extScriptLoaded:'Script loaded: ',extInstalled:'Installed',extAvailable:'Available',extAlreadyInstalled:'Already installed',extUninstall:'Remove',extSettings:'Extension Settings',rangeInvalid:'Invalid range: end must be greater than start'};
+FengACS.registerExtension({id:'builtin-en',type:'language',code:'en',name:'English',dict:EN});
+
+function t(k){const L=FengACS.getLanguages();const c=L[FengACS.getLanguage()];return(c&&c.dict[k])||(L.en&&L.en.dict[k])||k}
+function applyLanguage(){
+document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.getAttribute('data-i18n'))});
+$('pauseBtn').textContent=paused?t('resume'):t('pause');
+$('recordBtn').textContent=recording?t('stop'):t('record');
+$('frameInfo').textContent=t('frame')+frame;
+$('timeInfo').textContent=t('time')+(running?simT+(performance.now()-start)/1000:0).toFixed(2)+'s';
+$('edStat').textContent=E.classList.contains('locked')?t('clickToEdit'):t('editing');
+}
+
+const toast=(m,ty='')=>{const n=$('toast');n.textContent=m;n.className='toast show '+ty;setTimeout(()=>n.className='toast',2500)};
+const status=(m,r=false,p=false)=>{$('statusText').textContent=m;$('statusDot').className='dot'+(r?' recording':p?' paused':'')};
+const mem=()=>{if(performance.memory){const u=performance.memory.usedJSHeapSize,l=performance.memory.jsHeapSizeLimit;$('memInfo').textContent='Mem: '+((u/l)*100).toFixed(1)+'%'}};
+const applyZoom=()=>{if(zoom==='fit'){C.style.cssText='max-width:100%;max-height:100%'}else{const z=parseFloat(zoom);C.style.cssText='max-width:none;max-height:none;width:'+(C.width*z)+'px;height:'+(C.height*z)+'px'}};
+const resize=()=>{C.width=cw;C.height=ch;$('sizeLbl').textContent=cw+' x '+ch;applyZoom();if(!running){X.fillStyle='#000';X.fillRect(0,0,cw,ch)}};
+const stop=()=>{if(rafId){cancelAnimationFrame(rafId);rafId=null}running=false;paused=false;const pb=$('pauseBtn');pb.classList.remove('paused');pb.textContent=t('pause');FengACS.runHooks('onStop')};
+const revoke=()=>{if(recUrl){URL.revokeObjectURL(recUrl);recUrl=null}};
+
+$('mAni').onchange=()=>{mode='animation';C.style.display='block';I.style.display='none';$('fps').style.display='block';$('outSec').classList.remove('hf');$('downloadBtn').disabled=!recUrl;$('downloadBtn').textContent=t('download')};
+$('mImg').onchange=()=>{mode='image';C.style.display='none';I.style.display='block';$('fps').style.display='none';$('outSec').classList.add('hf');$('downloadBtn').disabled=!I.src;$('downloadBtn').textContent=I.src?t('download')+' Image':t('download')};
+
+E.onfocus=()=>{E.classList.remove('locked');$('edStat').textContent=t('editing')};
+E.onblur=()=>{E.classList.add('locked');$('edStat').textContent=t('clickToEdit')};
+E.onkeydown=e=>{
+if(e.key==='Tab'){e.preventDefault();const s=E.selectionStart,en=E.selectionEnd;E.value=E.value.slice(0,s)+'  '+E.value.slice(en);E.selectionStart=E.selectionEnd=s+2}
+if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run()}
+if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();saveJS()}
+};
+
+const hsl=(h,s,l,a=1)=>'hsla('+h+','+s+'%,'+l+'%,'+a+')';
+const lerp=(a,b,f)=>a+(b-a)*f;
+const random=(a=1,b)=>{if(b===undefined){b=a;a=0}return a+Math.random()*(b-a)};
+const noise=x=>Math.sin(x*12.9898)*43758.5453%1;
+
+function saveJS(){const blob=new Blob([E.value],{type:'text/javascript'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='animation_'+Date.now()+'.js';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast(t('jsSaved'),'success')}
+$('saveBtn').onclick=saveJS;
+$('loadBtn').onclick=()=>$('fileInput').click();
+$('fileInput').onchange=e=>{
+const f=e.target.files[0];if(!f)return;
+if(!f.name.endsWith('.js')){toast(t('selectJs'),'error');return}
+const r=new FileReader();
+r.onload=ev=>{const c=ev.target.result;const m=c.match(/function\s+animate\s*\([^)]*\)\s*\{[\s\S]*\}(?:\s*;)?/);if(m){E.value=m[0];toast(t('fileLoaded')+f.name,'success')}else toast(t('noAnimate'),'error')};
+r.readAsText(f);e.target.value='';
+};
+
+function makeAnim(src){
+const bg=FengACS.getSetting('bgColor')||'#000000';
+const sb={canvas:C,ctx:X,width:C.width,height:C.height,t:0,dt:0,frame:0,bg,random,lerp,noise,hsl};
+const fn=new Function('_sb','with(_sb){'+src+'\nreturn typeof animate==="function"?animate:null;}');
+return{animate:fn(sb),sb}
+}
+
+function run(){
+stop();
+const src=E.value;
+frame=0;simT=0;start=performance.now();last=start;fpsC=0;fpsS=start;fpsV=0;
+X.fillStyle=FengACS.getSetting('bgColor')||'#000';X.fillRect(0,0,C.width,C.height);
+if(mode==='image'){
+try{const{animate}=makeAnim(src);if(typeof animate!=='function'){toast(t('animateNotFound'),'error');status(t('error'));return}animate();I.src=C.toDataURL('image/png');$('downloadBtn').disabled=false;$('downloadBtn').textContent=t('download')+' Image';status(t('imageRendered'));toast(t('imageRendered'),'success')}
+catch(e){status(t('error'));toast(t('error')+e.message,'error');console.error(e)}
+return;
+}
+let animate,sb;
+try{({animate,sb}=makeAnim(src));if(typeof animate!=='function'){toast(t('animateNotFound'),'error');status(t('error'));return}}catch(e){status(t('error'));toast(t('error')+e.message,'error');console.error(e);return}
+const fms=1000/fps;let sch=start;running=true;
+FengACS.runHooks('onRun',{width:C.width,height:C.height});
+const loop=ts=>{
+rafId=requestAnimationFrame(loop);
+if(paused){last=ts;sch=ts;return}
+if(ts<sch)return;
+sch+=fms;
+if(sch<ts-fms*2)sch=ts;
+const el=simT+(ts-start)/1000,dt=(ts-last)/1000;
+last=ts;frame++;fpsC++;
+if(ts-fpsS>=1000){fpsV=fpsC;fpsC=0;fpsS=ts;$('fps').textContent=fpsV+' FPS'}
+sb.t=el;sb.dt=dt;sb.frame=frame;sb.bg=FengACS.getSetting('bgColor')||'#000000';
+FengACS.runHooks('onFrame',{canvas:C,ctx:X,t:el,dt,frame,fps:fpsV});
+animate();
+if(recording&&offX)offX.drawImage(C,0,0,offC.width,offC.height);
+$('frameInfo').textContent=t('frame')+frame;
+$('timeInfo').textContent=t('time')+el.toFixed(2)+'s';
+$('timeLbl').textContent=el.toFixed(2)+'s';
+if(recording){
+if(rangeMode==='custom'){
+if(el>=rangeEnd){stopRec();}
+}else{
+if(rangeMode==='infinite'&&false){}
+}
+}
+$('tlProg').style.width=Math.min(100,(rangeMode==='custom'?el/rangeEnd:0)*100)+'%';
+};
+rafId=requestAnimationFrame(loop);
+status(t('running'));toast(t('runningToast'),'success');
+}
+$('runBtn').onclick=run;
+
+function togglePause(){
+if(!running)return;
+paused=!paused;
+const pb=$('pauseBtn');
+if(paused){pb.classList.add('paused');pb.textContent=t('resume');status(t('paused'),false,true);pauseT=performance.now()}
+else{pb.classList.remove('paused');pb.textContent=t('pause');simT+=(performance.now()-pauseT)/1000;status(t('running'))}
+}
+$('pauseBtn').onclick=togglePause;
+
+function screenshot(){
+try{const url=C.toDataURL('image/png');const a=document.createElement('a');a.href=url;a.download='screenshot_'+Date.now()+'.png';document.body.appendChild(a);a.click();a.remove();toast(t('screenshotSaved'),'success')}
+catch(e){toast(t('screenshotFailed'),'error');console.error(e)}
+}
+$('screenshotBtn').onclick=screenshot;
+
+function startRec(){
+if(recording)return;
+revoke();$('downloadBtn').disabled=true;$('downloadBtn').textContent=t('download');
+if(!running)run();
+let sc=1;const md=1920;
+if(C.width>md||C.height>md)sc=Math.min(md/C.width,md/C.height);
+offC=document.createElement('canvas');offC.width=Math.round(C.width*sc);offC.height=Math.round(C.height*sc);
+offX=offC.getContext('2d');offX.fillStyle=FengACS.getSetting('bgColor')||'#000';offX.fillRect(0,0,offC.width,offC.height);offX.drawImage(C,0,0,offC.width,offC.height);
+let st;
+try{st=offC.captureStream(fps)}catch(e){toast(t('captureFailed')+e.message,'error');return}
+let mime='video/webm;codecs=vp9';
+if(!MediaRecorder.isTypeSupported(mime)){mime='video/webm;codecs=vp8';if(!MediaRecorder.isTypeSupported(mime))mime='video/webm'}
+try{recorder=new MediaRecorder(st,{mimeType:mime,videoBitsPerSecond:br})}catch(e){toast(t('recorderFailed')+e.message,'error');return}
+chunks=[];
+recorder.ondataavailable=e=>{if(e.data&&e.data.size>0)chunks.push(e.data)};
+recorder.onerror=e=>{toast(t('recorderError')+e.error,'error');stopRec()};
+recorder.onstop=()=>{
+const blob=new Blob(chunks,{type:mime});
+recUrl=URL.createObjectURL(blob);chunks=[];
+$('downloadBtn').disabled=false;$('downloadBtn').textContent=t('download');
+recording=false;
+const rb=$('recordBtn');rb.classList.remove('recording');rb.textContent=t('record');
+$('recOverlay').classList.remove('active');
+if(recTimer){clearInterval(recTimer);recTimer=null}
+status(t('recordingFinished'));toast(t('recordingSaved'),'success');
+FengACS.runHooks('onRecordStop');
+offC=null;offX=null;
+};
+recorder.start(1000);
+recording=true;
+FengACS.runHooks('onRecordStart');
+const rb=$('recordBtn');rb.classList.add('recording');rb.textContent=t('stop');
+$('recOverlay').classList.add('active');
+const rs=Date.now();
+recTimer=setInterval(()=>{const el=Math.floor((Date.now()-rs)/1000);$('recTimer').textContent=String(Math.floor(el/60)).padStart(2,'0')+':'+String(el%60).padStart(2,'0')},1000);
+status(t('recording'),true);
+}
+function stopRec(){if(recorder&&recorder.state!=='inactive'){try{recorder.stop()}catch(e){console.error(e)}}}
+$('recordBtn').onclick=()=>recording?stopRec():startRec();
+
+$('clearBtn').onclick=()=>{
+stop();
+X.fillStyle=FengACS.getSetting('bgColor')||'#000';X.fillRect(0,0,C.width,C.height);
+frame=0;simT=0;start=0;last=0;fpsC=0;fpsS=0;fpsV=0;
+$('fps').textContent='-- FPS';$('frameInfo').textContent=t('frame')+'0';$('timeInfo').textContent=t('time')+'0.00s';$('timeLbl').textContent='0.00s';$('tlProg').style.width='0%';
+status(t('ready'));toast(t('cleared'));
+};
+
+$('downloadBtn').onclick=()=>{
+if(mode==='image'){
+if(I.src){const a=document.createElement('a');a.href=I.src;a.download='image_'+Date.now()+'.png';document.body.appendChild(a);a.click();a.remove();toast(t('imageDownloaded'),'success')}
+else toast(t('noImage'),'error');
+return;
+}
+if(recUrl){const a=document.createElement('a');a.href=recUrl;a.download='recording_'+Date.now()+'.webm';document.body.appendChild(a);a.click();a.remove()}
+};
+
+$('exportBtn').onclick=()=>{if(!E.value.trim()){toast(t('emptyEditor'),'error');return}$('expW').value=C.width;$('expH').value=C.height;$('exportModal').classList.add('active')};
+$('expCancel').onclick=()=>$('exportModal').classList.remove('active');
+$('exportModal').onclick=e=>{if(e.target===$('exportModal'))$('exportModal').classList.remove('active')};
+$('expConfirm').onclick=()=>{
+const w=Math.max(100,parseInt($('expW').value)||1920),h=Math.max(100,parseInt($('expH').value)||1080),lp=$('expLoop').value==='true';
+const bgColor=FengACS.getSetting('bgColor')||'#000000';
+const code=E.value;
+const helpers='function hsl(h,s,l,a){if(a===undefined)a=1;return "hsla("+h+","+s+"%,"+l+"%,"+a+")"}\nfunction lerp(a,b,f){return a+(b-a)*f}\nfunction random(a,b){if(a===undefined)a=1;if(b===undefined){b=a;a=0}return a+Math.random()*(b-a)}\nfunction noise(x){return Math.sin(x*12.9898)*43758.5453%1}\n';
+const html='<!DOCTYPE html>\n<html><head><meta charset="UTF-8"><title>Animation Export</title><style>*{margin:0;padding:0;box-sizing:border-box}html,body{background:'+bgColor+';height:100%;overflow:hidden;display:flex;justify-content:center;align-items:center}canvas{display:block;max-width:100vw;max-height:100vh;object-fit:contain}</style></head><body><canvas id="c" width="'+w+'" height="'+h+'"></canvas><script>\nconst canvas=document.getElementById("c"),ctx=canvas.getContext("2d"),width='+w+',height='+h+';\nconst bg="'+bgColor+'";\nlet frame=0,t=0,dt=0,lastTs=0,startTs=0,running=true;\n'+helpers+'\nctx.fillStyle=bg;ctx.fillRect(0,0,width,height);\n'+code+'\nfunction loop(ts){if(!running)return;if(!startTs){startTs=ts;lastTs=ts}t=(ts-startTs)/1000;dt=(ts-lastTs)/1000;lastTs=ts;frame++;if(typeof animate==="function")animate();'+(lp?'requestAnimationFrame(loop);':'if(frame>=1){running=false}else{requestAnimationFrame(loop);}')+'}\nrequestAnimationFrame(loop);\n<\/script></body></html>';
+const blob=new Blob([html],{type:'text/html'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='animation_export_'+Date.now()+'.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+$('exportModal').classList.remove('active');toast(t('htmlExported'),'success');
+};
+
+function refreshLangSelect(){
+const sel=$('setLang');
+const ls=FengACS.getLanguages();
+const cur=FengACS.getLanguage();
+sel.innerHTML='';
+Object.keys(ls).forEach(code=>{const o=document.createElement('option');o.value=code;o.textContent=ls[code].name;sel.appendChild(o)});
+sel.value=cur;
+}
+
+function renderExtSettings(){
+const list=$('extSettingsList');
+list.innerHTML='';
+let any=false;
+FengACS.getExtensions().forEach(ext=>{
+if(!Array.isArray(ext.settings)||!ext.settings.length)return;
+any=true;
+const title=document.createElement('div');
+title.className='mst';
+title.style.marginTop='8px';
+title.textContent=ext.name||ext.id;
+list.appendChild(title);
+ext.settings.forEach(s=>{
+const row=document.createElement('div');
+row.className='mr';
+const label=document.createElement('label');
+label.textContent=s.label||s.key;
+row.appendChild(label);
+let input;
+if(s.type==='color'){
+input=document.createElement('input');
+input.type='color';
+input.value=FengACS.getSetting(s.key)||s.default||'#000000';
+input.style.cssText='width:60px;flex:none';
+input.oninput=()=>FengACS.setSetting(s.key,input.value);
+}else if(s.type==='number'){
+input=document.createElement('input');
+input.type='number';
+input.value=FengACS.getSetting(s.key)??s.default??0;
+if(s.min!==undefined)input.min=s.min;
+if(s.max!==undefined)input.max=s.max;
+if(s.step!==undefined)input.step=s.step;
+input.onchange=()=>FengACS.setSetting(s.key,parseFloat(input.value)||0);
+}else if(s.type==='select'){
+input=document.createElement('select');
+(s.options||[]).forEach(o=>{const opt=document.createElement('option');opt.value=o.value;opt.textContent=o.label;input.appendChild(opt)});
+input.value=FengACS.getSetting(s.key)??s.default;
+input.onchange=()=>FengACS.setSetting(s.key,input.value);
+}else{
+input=document.createElement('input');
+input.type='text';
+input.value=FengACS.getSetting(s.key)??s.default??'';
+input.onchange=()=>FengACS.setSetting(s.key,input.value);
+}
+row.appendChild(input);
+list.appendChild(row);
+});
+});
+$('extSettingsSection').style.display=any?'block':'none';
+}
+
+function openSettings(){
+refreshLangSelect();
+renderExtSettings();
+$('setW').value=cw;$('setH').value=ch;$('setZoom').value=zoom;$('setFps').value=fps;
+const q=['2000000','4000000','6000000','10000000'].includes(String(br))?String(br):'custom';
+$('setQ').value=q;$('setBrRow').style.display=q==='custom'?'flex':'none';$('setBr').value=br;
+$('setRangeMode').value=rangeMode;
+const isCustom=rangeMode==='custom';
+$('setRangeStartRow').style.display=isCustom?'flex':'none';
+$('setRangeEndRow').style.display=isCustom?'flex':'none';
+$('setRangeStart').value=rangeStart;
+$('setRangeEnd').value=rangeEnd;
+$('settingsModal').classList.add('active');
+}
+$('settingsBtn').onclick=openSettings;
+$('setCancel').onclick=()=>$('settingsModal').classList.remove('active');
+$('settingsModal').onclick=e=>{if(e.target===$('settingsModal'))$('settingsModal').classList.remove('active')};
+$('setQ').onchange=()=>{if($('setQ').value==='custom'){$('setBrRow').style.display='flex'}else{$('setBrRow').style.display='none';$('setBr').value=$('setQ').value}};
+$('setRangeMode').onchange=()=>{const isCustom=$('setRangeMode').value==='custom';$('setRangeStartRow').style.display=isCustom?'flex':'none';$('setRangeEndRow').style.display=isCustom?'flex':'none'};
+$('setFps').onchange=()=>$('setFps').value=Math.max(1,Math.min(60,parseInt($('setFps').value)||30));
+$('setBr').onchange=()=>$('setBr').value=Math.max(100000,parseInt($('setBr').value)||4000000);
+$('setApply').onclick=()=>{
+cw=Math.max(100,Math.min(3840,parseInt($('setW').value)||3840));
+ch=Math.max(100,Math.min(2160,parseInt($('setH').value)||2160));
+zoom=$('setZoom').value;
+fps=Math.max(1,Math.min(60,parseInt($('setFps').value)||30));
+br=$('setQ').value==='custom'?Math.max(100000,parseInt($('setBr').value)||4000000):parseInt($('setQ').value);
+rangeMode=$('setRangeMode').value;
+if(rangeMode==='custom'){
+rangeStart=Math.max(0,parseFloat($('setRangeStart').value)||0);
+rangeEnd=Math.max(0.1,parseFloat($('setRangeEnd').value)||10);
+if(rangeEnd<=rangeStart){toast(t('rangeInvalid'),'error');return}
+}else{
+rangeStart=0;rangeEnd=Infinity;
+}
+const sel=$('setLang').value;
+resize();
+$('settingsModal').classList.remove('active');
+if(sel!==FengACS.getLanguage())FengACS.setLanguage(sel);
+toast(t('settingsApplied'),'success');
+};
+$('clearCacheBtn').onclick=()=>{try{if(window.caches)caches.keys().then(k=>k.forEach(x=>caches.delete(x)));localStorage.clear()}catch(e){}toast(t('cacheCleared'),'success')};
+$('resetBtn').onclick=()=>{cw=DEF.w;ch=DEF.h;zoom=DEF.z;fps=DEF.fps;br=DEF.br;rangeMode=DEF.rangeMode;rangeStart=DEF.rangeStart;rangeEnd=DEF.rangeEnd;resize();openSettings();toast(t('settingsReset'),'success')};
+
+function renderInstalled(){
+const installed=FengACS.getExtensions().filter(e=>e.id!=='builtin-en');
+const box=$('extInstalledList');
+box.innerHTML='';
+if(!installed.length)return;
+const title=document.createElement('div');
+title.className='mst';
+title.style.marginTop='0';
+title.textContent=t('extInstalled');
+box.appendChild(title);
+installed.forEach(e=>{
+const div=document.createElement('div');
+div.className='ext-item';
+const span=document.createElement('span');
+span.innerHTML='<b>'+(e.name||e.id)+'</b><span class="tag">['+e.type+']</span>';
+div.appendChild(span);
+const btn=document.createElement('button');
+btn.className='uninstall';
+btn.textContent=t('extUninstall');
+btn.onclick=ev=>{
+ev.stopPropagation();
+if(FengACS.unregisterExtension(e.id)){
+if(!FengACS.getLanguages()[FengACS.getLanguage()]){FengACS.setLanguage('en')}
+renderInstalled();
+refreshLangSelect();
+applyLanguage();
+const av=$('extAvailableList');
+if(av.querySelector('.mst')&&!av.querySelector('.ext-item')){
+av.innerHTML='<div class="mst" style="margin-top:16px">'+t('extAvailable')+'</div>';
+}
+toast((e.name||e.id)+' removed','success');
+}
+};
+div.appendChild(btn);
+box.appendChild(div);
+});
+}
+
+async function loadExt(apiUrl,name){
+try{
+$('extAvailableList').innerHTML='<div class="ec">'+t('extDownloading')+name+'...</div>';
+renderInstalled();
+const r=await fetch(apiUrl,{headers:{'Accept':'application/vnd.github.raw+json'}});
+if(!r.ok)throw new Error('HTTP '+r.status);
+const code=await r.text();
+let registered=null,regError=null;
+const sandbox={FengACS:{registerExtension:meta=>{try{registered=FengACS.registerExtension(meta)}catch(e){regError=e}}}};
+try{new Function('FengACS',code)(sandbox.FengACS)}catch(_){}
+if(registered){
+const ext=FengACS.getExtension(registered);
+renderInstalled();
+if(ext.type==='language'){
+refreshLangSelect();
+if(ext.codes&&ext.codes.length)FengACS.setLanguage(ext.codes[0]);
+const n=ext.codes?ext.codes.length:1;
+toast(t('extLangInstalled')+' ('+n+')','success');
+}else toast(t('extScriptLoaded')+(ext.name||name)+' ['+ext.type+']','success');
+await refreshAvailable();
+return;
+}
+if(regError){
+renderInstalled();
+await refreshAvailable();
+toast(t('extAlreadyInstalled')+': '+name,'error');
+return;
+}
+E.value=code;
+$('extensionsModal').classList.remove('active');
+toast(t('extScriptLoaded')+name,'success');
+}catch(e){
+$('extAvailableList').innerHTML='<div class="ec" style="color:#e74c3c">'+t('extLoadFailed')+e.message+'</div>';
+toast(t('extLoadFailed')+e.message,'error');
+}
+}
+
+async function refreshAvailable(){
+const box=$('extAvailableList');
+box.innerHTML='<div class="ec">'+t('extLoading')+'</div>';
+try{
+const installedFiles=new Set(FengACS.getExtensions().filter(e=>e.id!=='builtin-en').map(e=>e.file||(e.id+'.js')));
+const r=await fetch('https://api.github.com/repos/FengPwner/FengACS/contents/more');
+if(!r.ok)throw new Error('HTTP '+r.status);
+const files=await r.json();
+const js=files.filter(f=>f.type==='file'&&f.name.endsWith('.js')&&!installedFiles.has(f.name));
+box.innerHTML='';
+if(!js.length){box.innerHTML='<div class="ec">'+t('extEmpty')+'</div>';return}
+const title=document.createElement('div');
+title.className='mst';
+title.style.marginTop='16px';
+title.textContent=t('extAvailable');
+box.appendChild(title);
+js.forEach(f=>{
+const div=document.createElement('div');
+div.className='ext-item';
+div.textContent=f.name;
+div.onclick=()=>loadExt(f.url,f.name);
+box.appendChild(div);
+});
+}catch(e){
+box.innerHTML='<div class="ec" style="color:#e74c3c">'+t('extLoadFailed')+e.message+'</div>';
+}
+}
+
+$('extensionsBtn').onclick=async()=>{
+$('extensionsModal').classList.add('active');
+renderInstalled();
+await refreshAvailable();
+};
+$('extClose').onclick=()=>$('extensionsModal').classList.remove('active');
+$('extensionsModal').onclick=e=>{if(e.target===$('extensionsModal'))$('extensionsModal').classList.remove('active')};
+
+$('aboutBtn').onclick=()=>$('aboutModal').classList.add('active');
+$('abClose').onclick=()=>$('aboutModal').classList.remove('active');
+$('aboutModal').onclick=e=>{if(e.target===$('aboutModal'))$('aboutModal').classList.remove('active')};
+
+$('timeline').onclick=e=>{const r=$('tlTrack').getBoundingClientRect();const p=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));const total=rangeMode==='custom'?rangeEnd:10;$('tlProg').style.width=(p*100)+'%';toast(t('seek')+(p*total).toFixed(1)+'s'+t('visualOnly'))};
+
+document.onkeydown=e=>{
+if(e.target===E)return;
+if(e.key==='Escape'){['exportModal','settingsModal','extensionsModal','aboutModal'].forEach(id=>$(id).classList.remove('active'))}
+if(e.code==='Space'){e.preventDefault();togglePause()}
+if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen()}
+if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run()}
+};
+
+FengACS.on('language',()=>{applyLanguage();refreshLangSelect()});
+FengACS.on('settings',({key,value})=>{
+if(key==='bgColor'&&!running){
+X.fillStyle=value||'#000';
+X.fillRect(0,0,C.width,C.height);
+}
+});
+
+resize();
+refreshLangSelect();
+applyLanguage();
+setInterval(mem,2000);
+</script>
+</body>
+</html>
