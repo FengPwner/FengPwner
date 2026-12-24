@@ -12,6 +12,7 @@ body{background:var(--bg);font-family:'Fira Code','JetBrains Mono','SF Mono','Ca
 .container::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--primary),transparent);opacity:0.6;}
 .lang-select{position:absolute;top:0.75rem;right:0.9rem;background:rgba(17,24,31,0.9);color:var(--muted);border:1px solid var(--border);border-radius:2px;font-family:inherit;font-size:0.7rem;letter-spacing:0.5px;padding:0.25rem 0.45rem;cursor:pointer;outline:none;transition:var(--transition);appearance:none;-webkit-appearance:none;padding-right:1.4rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%237f8c9b'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 0.25rem center;background-size:14px;}
 .lang-select:hover,.lang-select:focus{border-color:var(--primary);color:var(--primary);box-shadow:0 0 10px rgba(0,229,255,0.25);}
+.lang-select:disabled{opacity:0.5;cursor:wait;}
 .lang-select option{background:var(--surface);color:var(--text);}
 .terminal-bar{display:flex;gap:8px;margin-bottom:24px;padding-bottom:12px;border-bottom:1px solid var(--border);font-size:0.8rem;color:var(--muted);}
 .terminal-bar span{display:inline-block;width:10px;height:10px;background:var(--border);border-radius:50%;}
@@ -149,38 +150,61 @@ h1{font-size:2rem;font-weight:600;letter-spacing:-0.5px;color:var(--primary);tex
       var LANGS = ['en', 'zh-CN'];
       var DEFAULT = 'en';
       var select = document.getElementById('langSelect');
+      var cache = {};
 
-      function detectLang() {
-        var q = new URLSearchParams(location.search).get('lang');
-        if (q && LANGS.indexOf(q) !== -1) return q;
-        var saved = localStorage.getItem('lang');
-        if (saved && LANGS.indexOf(saved) !== -1) return saved;
-        var nav = navigator.language || DEFAULT;
-        if (LANGS.indexOf(nav) !== -1) return nav;
-        if (nav.indexOf('zh') === 0) return 'zh-CN';
-        return DEFAULT;
-      }
-
-      function applyLang(lang) {
-        fetch('langs/' + lang + '.json')
+      function fetchPack(lang) {
+        if (cache[lang]) return Promise.resolve(cache[lang]);
+        return fetch('langs/' + lang + '.json', { cache: 'no-store' })
           .then(function (res) {
-            if (!res.ok) throw new Error(res.status);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
             return res.json();
           })
           .then(function (dict) {
-            document.querySelectorAll('[data-i18n]').forEach(function (el) {
-              var key = el.getAttribute('data-i18n');
-              if (Object.prototype.hasOwnProperty.call(dict, key)) {
-                el.textContent = dict[key];
-              }
-            });
-            document.documentElement.lang = lang;
-            localStorage.setItem('lang', lang);
-            if (select) select.value = lang;
+            cache[lang] = dict;
+            return dict;
+          });
+      }
+
+      function applyDict(lang, dict) {
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (Object.prototype.hasOwnProperty.call(dict, key)) {
+            el.textContent = dict[key];
+          }
+        });
+        document.documentElement.lang = lang;
+        if (select) select.value = lang;
+      }
+
+      function applyLang(lang) {
+        if (LANGS.indexOf(lang) === -1) lang = DEFAULT;
+        if (select) select.disabled = true;
+        return fetchPack(lang)
+          .then(function (dict) {
+            applyDict(lang, dict);
+            try { localStorage.setItem('lang', lang); } catch (e) {}
           })
           .catch(function (e) {
-            console.warn('[i18n] failed to load', lang, e);
+            console.warn('[i18n] load failed:', lang, e);
+            if (lang !== DEFAULT) {
+              return fetchPack(DEFAULT).then(function (dict) {
+                applyDict(DEFAULT, dict);
+                try { localStorage.setItem('lang', DEFAULT); } catch (e2) {}
+              }).catch(function () {});
+            }
+          })
+          .then(function () {
+            if (select) select.disabled = false;
           });
+      }
+
+      function initLang() {
+        var q = new URLSearchParams(location.search).get('lang');
+        if (q && LANGS.indexOf(q) !== -1) return q;
+        var saved = null;
+        try { saved = localStorage.getItem('lang'); } catch (e) {}
+        if (saved && LANGS.indexOf(saved) !== -1) return saved;
+        return DEFAULT;
       }
 
       if (select) {
@@ -189,7 +213,7 @@ h1{font-size:2rem;font-weight:600;letter-spacing:-0.5px;color:var(--primary);tex
         });
       }
 
-      applyLang(detectLang());
+      applyLang(initLang());
     })();
     </script>
 </body>
