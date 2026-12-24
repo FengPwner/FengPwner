@@ -1,0 +1,17 @@
+{
+  "en": { "title": "FengPwner · profile", "bio": "Open Source Enthusiast & Developer", "avatarAlt": "FengPwner Avatar", "footer": "© 2026 FengPwner" },
+  "zh-CN": { "title": "FengPwner · 主页", "bio": "开源爱好者 & 开发者", "avatarAlt": "FengPwner 头像", "footer": "© 2026 FengPwner" },
+  "ja": { "title": "FengPwner · プロフィール", "bio": "オープンソース愛好家 & 開発者", "avatarAlt": "FengPwner のアバター", "footer": "© 2026 FengPwner" },
+  "hi": { "title": "FengPwner · प्रोफ़ाइल", "bio": "ओपन सोर्स प्रेमी & डेवलपर", "avatarAlt": "FengPwner अवतार", "footer": "© 2026 FengPwner" },
+  "es": { "title": "FengPwner · perfil", "bio": "Entusiasta del código abierto & Desarrollador", "avatarAlt": "Avatar de FengPwner", "footer": "© 2026 FengPwner" },
+  "ar": { "title": "FengPwner · الملف الشخصي", "bio": "عاشق المصادر المفتوحة & مطور", "avatarAlt": "صورة FengPwner", "footer": "© 2026 FengPwner" },
+  "fr": { "title": "FengPwner · profil", "bio": "Passionné de l'open source & Développeur", "avatarAlt": "Avatar de FengPwner", "footer": "© 2026 FengPwner" },
+  "bn": { "title": "FengPwner · প্রোফাইল", "bio": "ওপেন সোর্স উত্সাহী & ডেভেলপার", "avatarAlt": "FengPwner অ্যাভাটার", "footer": "© 2026 FengPwner" },
+  "pt": { "title": "FengPwner · perfil", "bio": "Entusiasta de código aberto & Desenvolvedor", "avatarAlt": "Avatar do FengPwner", "footer": "© 2026 FengPwner" },
+  "id": { "title": "FengPwner · profil", "bio": "Penggemar Sumber Terbuka & Pengembang", "avatarAlt": "Avatar FengPwner", "footer": "© 2026 FengPwner" },
+  "ur": { "title": "FengPwner · پروفائل", "bio": "اوپن سورس کا شوقین & ڈویلپر", "avatarAlt": "FengPwner کا اوتار", "footer": "© 2026 FengPwner" },
+  "ru": { "title": "FengPwner · профиль", "bio": "Энтузиаст открытого кода & Разработчик", "avatarAlt": "Аватар FengPwner", "footer": "© 2026 FengPwner" },
+  "de": { "title": "FengPwner · Profil", "bio": "Open-Source-Enthusiast & Entwickler", "avatarAlt": "FengPwner Avatar", "footer": "© 2026 FengPwner" },
+  "ko": { "title": "FengPwner · 프로필", "bio": "오픈 소스 애호가 & 개발자", "avatarAlt": "FengPwner 아바타", "footer": "© 2026 FengPwner" },
+  "vi": { "title": "FengPwner · hồ sơ", "bio": "Người đam mê mã nguồn mở & Nhà phát triển", "avatarAlt": "Ảnh đại diện FengPwner", "footer": "© 2026 FengPwner" }
+}
