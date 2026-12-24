@@ -89,10 +89,16 @@
         .then(function (r) { return r.json(); })
         .then(function (langs) {
           var box = document.getElementById('langSwitch');
-          box.innerHTML = langs.map(function (l) {
-            var active = l.file === current ? ' class="active"' : '';
-            return '<a href="' + l.file + '"' + active + '>' + l.label + '</a>';
+          var sel = document.createElement('select');
+          sel.setAttribute('aria-label', '言語');
+          sel.innerHTML = langs.map(function (l) {
+            var selected = l.file === current ? ' selected' : '';
+            return '<option value="' + l.file + '"' + selected + '>' + l.label + '</option>';
           }).join('');
+          sel.addEventListener('change', function () {
+            location.href = sel.value;
+          });
+          box.appendChild(sel);
         })
         .catch(function (e) { console.warn('languages load failed', e); });
     })();
