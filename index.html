@@ -10,12 +10,15 @@
 body{background:var(--bg);font-family:'Fira Code','JetBrains Mono','SF Mono','Cascadia Code','Consolas','Monaco','Roboto Mono',monospace;color:var(--text);line-height:1.5;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:1.5rem;background-image:linear-gradient(rgba(0,229,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,0.02) 1px,transparent 1px);background-size:32px 32px;}
 .container{width:100%;max-width:640px;background:var(--surface);border:1px solid var(--border);border-radius:2px;box-shadow:0 0 25px rgba(0,0,0,0.8),0 0 0 1px rgba(0,229,255,0.08),0 0 30px var(--glow);padding:2rem 2rem 1.5rem;backdrop-filter:blur(2px);position:relative;}
 .container::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--primary),transparent);opacity:0.6;}
+.lang-select{position:absolute;top:0.75rem;right:0.9rem;background:rgba(17,24,31,0.9);color:var(--muted);border:1px solid var(--border);border-radius:2px;font-family:inherit;font-size:0.7rem;letter-spacing:0.5px;padding:0.25rem 0.45rem;cursor:pointer;outline:none;transition:var(--transition);appearance:none;-webkit-appearance:none;padding-right:1.4rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%237f8c9b'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 0.25rem center;background-size:14px;}
+.lang-select:hover,.lang-select:focus{border-color:var(--primary);color:var(--primary);box-shadow:0 0 10px rgba(0,229,255,0.25);}
+.lang-select option{background:var(--surface);color:var(--text);}
 .terminal-bar{display:flex;gap:8px;margin-bottom:24px;padding-bottom:12px;border-bottom:1px solid var(--border);font-size:0.8rem;color:var(--muted);}
 .terminal-bar span{display:inline-block;width:10px;height:10px;background:var(--border);border-radius:50%;}
 .terminal-bar span:first-child{background:#ff5f56;box-shadow:0 0 6px #ff5f56;}
 .terminal-bar span:nth-child(2){background:#ffbd2e;box-shadow:0 0 6px #ffbd2e;}
 .terminal-bar span:nth-child(3){background:#27c93f;box-shadow:0 0 6px #27c93f;}
-.terminal-bar::after{content:'user@fengpwner: ~/profile';margin-left:auto;font-size:0.75rem;color:var(--muted);letter-spacing:0.5px;opacity:0.7;}
+.terminal-bar::after{content:'user@fengpwner: ~/profile';margin-left:auto;font-size:0.75rem;color:var(--muted);letter-spacing:0.5px;opacity:0.7;padding-right:5.2rem;}
 .avatar{width:110px;height:110px;border-radius:50%;object-fit:cover;border:2px solid var(--primary);box-shadow:0 0 0 2px var(--bg),0 0 18px var(--glow);margin-bottom:1.2rem;filter:grayscale(0.2) contrast(1.2);transition:var(--transition);}
 .avatar:hover{filter:grayscale(0) contrast(1.4);box-shadow:0 0 0 2px var(--bg),0 0 30px var(--primary);}
 h1{font-size:2rem;font-weight:600;letter-spacing:-0.5px;color:var(--primary);text-shadow:0 0 12px var(--glow);margin-bottom:0.25rem;font-family:'Fira Code',monospace;}
@@ -50,12 +53,17 @@ h1{font-size:2rem;font-weight:600;letter-spacing:-0.5px;color:var(--primary);tex
 .footer{margin-top:2.5rem;font-size:0.7rem;color:var(--muted);text-align:center;border-top:1px solid var(--border);padding-top:1.2rem;letter-spacing:1px;opacity:0.6;font-family:monospace;}
 .footer::before{content:'/* ';opacity:0.4;}
 .footer::after{content:' */';opacity:0.4;}
-@media (max-width:520px){.container{padding:1.5rem;}h1{font-size:1.7rem;}.terminal-bar::after{display:none;}.btn{padding:0.7rem 1rem;font-size:0.85rem;}.btn::after{display:none;}}
+@media (max-width:520px){.container{padding:1.5rem;}h1{font-size:1.7rem;}.terminal-bar::after{display:none;}.btn{padding:0.7rem 1rem;font-size:0.85rem;}.btn::after{display:none;}.lang-select{top:0.6rem;right:0.6rem;}}
 ::selection{background:var(--primary);color:#000;}
 </style>
 </head>
 <body>
     <div class="container">
+        <select class="lang-select" id="langSelect" aria-label="Language">
+            <option value="en">EN</option>
+            <option value="zh-CN">中文</option>
+        </select>
+
         <div class="terminal-bar">
             <span></span>
             <span></span>
@@ -64,78 +72,125 @@ h1{font-size:2rem;font-weight:600;letter-spacing:-0.5px;color:var(--primary);tex
 
         <img src="https://avatars.githubusercontent.com/u/136976888?v=4" alt="FengPwner Avatar" class="avatar">
 
-        <h1>FengPwner</h1>
-        <p class="bio">Open Source Enthusiast & Developer</p>
+        <h1 data-i18n="name">FengPwner</h1>
+        <p class="bio" data-i18n="bio">Open Source Enthusiast &amp; Developer</p>
 
         <div class="section">
-            <div class="section-title">Connect</div>
+            <div class="section-title" data-i18n="sec.connect">Connect</div>
             <div class="links">
                 <a href="https://github.com/FengPwner" target="_blank" class="btn">
                     <i class="ico ico-github"></i>
-                    GitHub
+                    <span data-i18n="link.github">GitHub</span>
                 </a>
                 <a href="https://atomgit.com/FengPwner" target="_blank" class="btn">
                     <i class="ico ico-atomgit"></i>
-                    AtomGit
+                    <span data-i18n="link.atomgit">AtomGit</span>
                 </a>
             </div>
         </div>
 
         <div class="section">
-            <div class="section-title">Microsoft Edge Addons</div>
+            <div class="section-title" data-i18n="sec.edge">Microsoft Edge Addons</div>
             <div class="links">
                 <a href="https://microsoftedge.microsoft.com/addons/detail/mmokbldjkojonbejhmmhmponieaicbje" target="_blank" class="btn">
-                    Eruda.M
+                    <span data-i18n="ext.eruda">Eruda.M</span>
                 </a>
                 <a href="https://microsoftedge.microsoft.com/addons/detail/nihmfcmmmkgmgjdmagikcdpmmkncfjhe" target="_blank" class="btn">
-                    File Corruption
+                    <span data-i18n="ext.corruption">File Corruption</span>
                 </a>
                 <a href="https://microsoftedge.microsoft.com/addons/detail/fhicdddmkcahfdhdindjjppajonpobej" target="_blank" class="btn">
-                    Text Converter
+                    <span data-i18n="ext.converter">Text Converter</span>
                 </a>
             </div>
             <a href="https://github.com/FengPwner/MyExtensionFile" target="_blank" class="ext-source">
                 <i class="ico ico-github"></i>
-                <span>Extension Source Code</span>
+                <span data-i18n="ext.source">Extension Source Code</span>
                 <span class="arrow">→</span>
             </a>
         </div>
 
         <div class="section">
-            <div class="section-title">Contact</div>
+            <div class="section-title" data-i18n="sec.contact">Contact</div>
             <div class="links">
                 <a href="mailto:lbfliubaofeng@dingtalk.com" class="btn">
                     <i class="ico ico-mail"></i>
-                    DingTalk Email
+                    <span data-i18n="link.dingtalk">DingTalk Email</span>
                 </a>
                 <a href="mailto:lbfliubaofeng@outlook.com" class="btn">
                     <i class="ico ico-mail"></i>
-                    Outlook Email
+                    <span data-i18n="link.outlook">Outlook Email</span>
                 </a>
             </div>
         </div>
 
         <div class="section">
-            <div class="section-title">Organization</div>
+            <div class="section-title" data-i18n="sec.org">Organization</div>
             <div class="org-card">
-                <span class="org-name">MWFoL</span>
-                <p class="org-desc">Make the World Full of Localization</p>
+                <span class="org-name" data-i18n="org.name">MWFoL</span>
+                <p class="org-desc" data-i18n="org.desc">Make the World Full of Localization</p>
                 <div class="links">
                     <a href="https://github.com/MWFoL" target="_blank" class="btn">
                         <i class="ico ico-github"></i>
-                        Org GitHub
+                        <span data-i18n="org.github">Org GitHub</span>
                     </a>
                     <a href="https://mwfol.dpdns.org" target="_blank" class="btn">
                         <i class="ico ico-globe"></i>
-                        Official Site
+                        <span data-i18n="org.site">Official Site</span>
                     </a>
                 </div>
             </div>
         </div>
 
-        <div class="footer">
-            &copy; 2026 FengPwner
-        </div>
+        <div class="footer" data-i18n="footer">© 2026 FengPwner</div>
     </div>
+
+    <script>
+    (function () {
+      var LANGS = ['en', 'zh-CN'];
+      var DEFAULT = 'en';
+      var select = document.getElementById('langSelect');
+
+      function detectLang() {
+        var q = new URLSearchParams(location.search).get('lang');
+        if (q && LANGS.indexOf(q) !== -1) return q;
+        var saved = localStorage.getItem('lang');
+        if (saved && LANGS.indexOf(saved) !== -1) return saved;
+        var nav = navigator.language || DEFAULT;
+        if (LANGS.indexOf(nav) !== -1) return nav;
+        if (nav.indexOf('zh') === 0) return 'zh-CN';
+        return DEFAULT;
+      }
+
+      function applyLang(lang) {
+        fetch('langs/' + lang + '.json')
+          .then(function (res) {
+            if (!res.ok) throw new Error(res.status);
+            return res.json();
+          })
+          .then(function (dict) {
+            document.querySelectorAll('[data-i18n]').forEach(function (el) {
+              var key = el.getAttribute('data-i18n');
+              if (Object.prototype.hasOwnProperty.call(dict, key)) {
+                el.textContent = dict[key];
+              }
+            });
+            document.documentElement.lang = lang;
+            localStorage.setItem('lang', lang);
+            if (select) select.value = lang;
+          })
+          .catch(function (e) {
+            console.warn('[i18n] failed to load', lang, e);
+          });
+      }
+
+      if (select) {
+        select.addEventListener('change', function () {
+          applyLang(select.value);
+        });
+      }
+
+      applyLang(detectLang());
+    })();
+    </script>
 </body>
 </html>
