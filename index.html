@@ -1,387 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FengPwner · profile</title>
-    <style>
-        :root {
-            --bg: #0b0f14;
-            --surface: #11181f;
-            --border: #263238;
-            --primary: #00e5ff;
-            --accent: #7cf7d4;
-            --text: #d7e1e8;
-            --muted: #7f8c9b;
-            --glow: rgba(0, 229, 255, 0.2);
-            --transition: 0.2s cubic-bezier(0.2, 0.9, 0.4, 1);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            background: var(--bg);
-            font-family: 'Fira Code', 'JetBrains Mono', 'SF Mono', 'Cascadia Code', 'Consolas', 'Monaco', 'Roboto Mono', monospace;
-            color: var(--text);
-            line-height: 1.5;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 1.5rem;
-            background-image: 
-                linear-gradient(rgba(0, 229, 255, 0.02) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 229, 255, 0.02) 1px, transparent 1px);
-            background-size: 32px 32px;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 640px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 2px;
-            box-shadow: 0 0 25px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(0, 229, 255, 0.08), 0 0 30px var(--glow);
-            padding: 2rem 2rem 1.5rem;
-            backdrop-filter: blur(2px);
-            position: relative;
-        }
-
-        .container::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--primary), transparent);
-            opacity: 0.6;
-        }
-
-        .terminal-bar {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 24px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid var(--border);
-            font-size: 0.8rem;
-            color: var(--muted);
-        }
-
-        .terminal-bar span {
-            display: inline-block;
-            width: 10px;
-            height: 10px;
-            background: var(--border);
-            border-radius: 50%;
-        }
-
-        .terminal-bar span:first-child {
-            background: #ff5f56;
-            box-shadow: 0 0 6px #ff5f56;
-        }
-
-        .terminal-bar span:nth-child(2) {
-            background: #ffbd2e;
-            box-shadow: 0 0 6px #ffbd2e;
-        }
-
-        .terminal-bar span:nth-child(3) {
-            background: #27c93f;
-            box-shadow: 0 0 6px #27c93f;
-        }
-
-        .terminal-bar::after {
-            content: 'user@fengpwner: ~/profile';
-            margin-left: auto;
-            font-size: 0.75rem;
-            color: var(--muted);
-            letter-spacing: 0.5px;
-            opacity: 0.7;
-        }
-
-        .avatar {
-            width: 110px;
-            height: 110px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--primary);
-            box-shadow: 0 0 0 2px var(--bg), 0 0 18px var(--glow);
-            margin-bottom: 1.2rem;
-            filter: grayscale(0.2) contrast(1.2);
-            transition: var(--transition);
-        }
-
-        .avatar:hover {
-            filter: grayscale(0) contrast(1.4);
-            box-shadow: 0 0 0 2px var(--bg), 0 0 30px var(--primary);
-        }
-
-        h1 {
-            font-size: 2rem;
-            font-weight: 600;
-            letter-spacing: -0.5px;
-            color: var(--primary);
-            text-shadow: 0 0 12px var(--glow);
-            margin-bottom: 0.25rem;
-            font-family: 'Fira Code', monospace;
-        }
-
-        .bio {
-            color: var(--muted);
-            font-size: 0.9rem;
-            margin-bottom: 2rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            justify-content: center;
-        }
-
-        .bio::before {
-            content: '>';
-            color: var(--primary);
-            font-weight: bold;
-            font-size: 1.2rem;
-        }
-
-        .section {
-            margin-bottom: 2rem;
-            text-align: left;
-        }
-
-        .section-title {
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            color: var(--primary);
-            margin-bottom: 1rem;
-            font-weight: 600;
-            border-bottom: 1px dashed var(--border);
-            padding-bottom: 0.4rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .section-title::before {
-            content: '//';
-            color: var(--accent);
-            font-weight: 400;
-            opacity: 0.8;
-        }
-
-        .links {
-            display: flex;
-            flex-direction: column;
-            gap: 0.7rem;
-        }
-
-        .btn {
-            display: flex;
-            align-items: center;
-            justify-content: flex-start;
-            padding: 0.8rem 1.2rem;
-            background: transparent;
-            color: var(--text);
-            text-decoration: none;
-            border-radius: 2px;
-            font-weight: 400;
-            font-size: 0.9rem;
-            transition: var(--transition);
-            border: 1px solid var(--border);
-            position: relative;
-            overflow: hidden;
-            letter-spacing: 0.3px;
-            background: rgba(17, 24, 31, 0.8);
-            backdrop-filter: blur(4px);
-        }
-
-        .btn:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-            background: rgba(0, 229, 255, 0.05);
-            transform: translateX(6px);
-            box-shadow: 0 0 16px rgba(0, 229, 255, 0.25), inset 0 0 8px rgba(0, 229, 255, 0.1);
-        }
-
-        .btn svg {
-            margin-right: 12px;
-            width: 18px;
-            height: 18px;
-            fill: currentColor;
-            flex-shrink: 0;
-            transition: var(--transition);
-        }
-
-        .btn:hover svg {
-            filter: drop-shadow(0 0 6px var(--primary));
-        }
-
-        .btn::after {
-            content: '';
-            position: absolute;
-            right: 12px;
-            opacity: 0;
-            color: var(--primary);
-            transition: var(--transition);
-            font-size: 1.1rem;
-        }
-
-        .btn:hover::after {
-            content: '⏎';
-            opacity: 0.8;
-            right: 12px;
-        }
-
-        .ext-source {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 0.55rem 0.9rem;
-            margin-top: 0.9rem;
-            border-left: 2px solid var(--accent);
-            background: rgba(0, 229, 255, 0.025);
-            font-size: 0.78rem;
-            color: var(--muted);
-            text-decoration: none;
-            transition: var(--transition);
-            border-radius: 0 2px 2px 0;
-            letter-spacing: 0.2px;
-        }
-
-        .ext-source:hover {
-            color: var(--accent);
-            background: rgba(0, 229, 255, 0.06);
-            border-left-color: var(--primary);
-            box-shadow: 0 0 12px rgba(0, 229, 255, 0.12);
-        }
-
-        .ext-source svg {
-            width: 14px;
-            height: 14px;
-            fill: currentColor;
-            flex-shrink: 0;
-            opacity: 0.8;
-            transition: var(--transition);
-        }
-
-        .ext-source:hover svg {
-            opacity: 1;
-            filter: drop-shadow(0 0 4px var(--accent));
-        }
-
-        .ext-source .arrow {
-            margin-left: auto;
-            opacity: 0.4;
-            transition: var(--transition);
-            font-size: 0.9rem;
-        }
-
-        .ext-source:hover .arrow {
-            opacity: 0.9;
-            transform: translateX(3px);
-        }
-
-        .org-card {
-            background: rgba(0, 0, 0, 0.3);
-            padding: 1.2rem;
-            border-radius: 2px;
-            border: 1px solid var(--border);
-            position: relative;
-        }
-
-        .org-card::before {
-            content: '└─';
-            position: absolute;
-            left: -10px;
-            top: 0;
-            color: var(--primary);
-            font-family: monospace;
-            font-size: 0.9rem;
-            opacity: 0.5;
-        }
-
-        .org-name {
-            font-weight: 700;
-            color: var(--accent);
-            margin-bottom: 0.2rem;
-            display: block;
-            font-size: 1.1rem;
-            letter-spacing: 0.5px;
-        }
-
-        .org-desc {
-            font-size: 0.8rem;
-            color: var(--muted);
-            margin-bottom: 1rem;
-            border-left: 2px solid var(--primary);
-            padding-left: 10px;
-            font-style: italic;
-        }
-
-        .org-card .links {
-            gap: 0.6rem;
-        }
-
-        .org-card .btn {
-            padding: 0.6rem 1rem;
-            font-size: 0.8rem;
-        }
-
-        .footer {
-            margin-top: 2.5rem;
-            font-size: 0.7rem;
-            color: var(--muted);
-            text-align: center;
-            border-top: 1px solid var(--border);
-            padding-top: 1.2rem;
-            letter-spacing: 1px;
-            opacity: 0.6;
-            font-family: monospace;
-        }
-
-        .footer::before {
-            content: '/* ';
-            opacity: 0.4;
-        }
-
-        .footer::after {
-            content: ' */';
-            opacity: 0.4;
-        }
-
-        @media (max-width: 520px) {
-            .container {
-                padding: 1.5rem;
-            }
-
-            h1 {
-                font-size: 1.7rem;
-            }
-
-            .terminal-bar::after {
-                display: none;
-            }
-
-            .btn {
-                padding: 0.7rem 1rem;
-                font-size: 0.85rem;
-            }
-
-            .btn::after {
-                display: none;
-            }
-        }
-
-        ::selection {
-            background: var(--primary);
-            color: #000;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FengPwner · profile</title>
+<style>
+:root{--bg:#0b0f14;--surface:#11181f;--border:#263238;--primary:#00e5ff;--accent:#7cf7d4;--text:#d7e1e8;--muted:#7f8c9b;--glow:rgba(0,229,255,0.2);--transition:0.2s cubic-bezier(0.2,0.9,0.4,1);--icon-github:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z'/%3E%3C/svg%3E");--icon-atomgit:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.4,16.6L4.8,12l4.6-4.6L8,6l-6,6l6,6L9.4,16.6z M14.6,16.6l4.6-4.6l-4.6-4.6L16,6l6,6l-6,6L14.6,16.6z'/%3E%3C/svg%3E");--icon-mail:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z'/%3E%3C/svg%3E");--icon-globe:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z'/%3E%3C/svg%3E");}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);font-family:'Fira Code','JetBrains Mono','SF Mono','Cascadia Code','Consolas','Monaco','Roboto Mono',monospace;color:var(--text);line-height:1.5;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:1.5rem;background-image:linear-gradient(rgba(0,229,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,0.02) 1px,transparent 1px);background-size:32px 32px;}
+.container{width:100%;max-width:640px;background:var(--surface);border:1px solid var(--border);border-radius:2px;box-shadow:0 0 25px rgba(0,0,0,0.8),0 0 0 1px rgba(0,229,255,0.08),0 0 30px var(--glow);padding:2rem 2rem 1.5rem;backdrop-filter:blur(2px);position:relative;}
+.container::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--primary),transparent);opacity:0.6;}
+.terminal-bar{display:flex;gap:8px;margin-bottom:24px;padding-bottom:12px;border-bottom:1px solid var(--border);font-size:0.8rem;color:var(--muted);}
+.terminal-bar span{display:inline-block;width:10px;height:10px;background:var(--border);border-radius:50%;}
+.terminal-bar span:first-child{background:#ff5f56;box-shadow:0 0 6px #ff5f56;}
+.terminal-bar span:nth-child(2){background:#ffbd2e;box-shadow:0 0 6px #ffbd2e;}
+.terminal-bar span:nth-child(3){background:#27c93f;box-shadow:0 0 6px #27c93f;}
+.terminal-bar::after{content:'user@fengpwner: ~/profile';margin-left:auto;font-size:0.75rem;color:var(--muted);letter-spacing:0.5px;opacity:0.7;}
+.avatar{width:110px;height:110px;border-radius:50%;object-fit:cover;border:2px solid var(--primary);box-shadow:0 0 0 2px var(--bg),0 0 18px var(--glow);margin-bottom:1.2rem;filter:grayscale(0.2) contrast(1.2);transition:var(--transition);}
+.avatar:hover{filter:grayscale(0) contrast(1.4);box-shadow:0 0 0 2px var(--bg),0 0 30px var(--primary);}
+h1{font-size:2rem;font-weight:600;letter-spacing:-0.5px;color:var(--primary);text-shadow:0 0 12px var(--glow);margin-bottom:0.25rem;font-family:'Fira Code',monospace;}
+.bio{color:var(--muted);font-size:0.9rem;margin-bottom:2rem;display:flex;align-items:center;gap:8px;justify-content:center;}
+.bio::before{content:'>';color:var(--primary);font-weight:bold;font-size:1.2rem;}
+.section{margin-bottom:2rem;text-align:left;}
+.section-title{font-size:0.7rem;text-transform:uppercase;letter-spacing:3px;color:var(--primary);margin-bottom:1rem;font-weight:600;border-bottom:1px dashed var(--border);padding-bottom:0.4rem;display:flex;align-items:center;gap:8px;}
+.section-title::before{content:'//';color:var(--accent);font-weight:400;opacity:0.8;}
+.links{display:flex;flex-direction:column;gap:0.7rem;}
+.btn{display:flex;align-items:center;justify-content:flex-start;padding:0.8rem 1.2rem;background:transparent;color:var(--text);text-decoration:none;border-radius:2px;font-weight:400;font-size:0.9rem;transition:var(--transition);border:1px solid var(--border);position:relative;overflow:hidden;letter-spacing:0.3px;background:rgba(17,24,31,0.8);backdrop-filter:blur(4px);}
+.btn:hover{border-color:var(--primary);color:var(--primary);background:rgba(0,229,255,0.05);transform:translateX(6px);box-shadow:0 0 16px rgba(0,229,255,0.25),inset 0 0 8px rgba(0,229,255,0.1);}
+.btn .ico{margin-right:12px;width:18px;height:18px;flex-shrink:0;background-color:currentColor;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat;transition:var(--transition);}
+.btn:hover .ico{filter:drop-shadow(0 0 6px var(--primary));}
+.btn::after{content:'';position:absolute;right:12px;opacity:0;color:var(--primary);transition:var(--transition);font-size:1.1rem;}
+.btn:hover::after{content:'⏎';opacity:0.8;right:12px;}
+.ico-github{--icon:var(--icon-github);}
+.ico-atomgit{--icon:var(--icon-atomgit);}
+.ico-mail{--icon:var(--icon-mail);}
+.ico-globe{--icon:var(--icon-globe);}
+.ext-source{display:flex;align-items:center;gap:10px;padding:0.55rem 0.9rem;margin-top:0.9rem;border-left:2px solid var(--accent);background:rgba(0,229,255,0.025);font-size:0.78rem;color:var(--muted);text-decoration:none;transition:var(--transition);border-radius:0 2px 2px 0;letter-spacing:0.2px;}
+.ext-source:hover{color:var(--accent);background:rgba(0,229,255,0.06);border-left-color:var(--primary);box-shadow:0 0 12px rgba(0,229,255,0.12);}
+.ext-source .ico{width:14px;height:14px;flex-shrink:0;background-color:currentColor;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat;opacity:0.8;transition:var(--transition);}
+.ext-source:hover .ico{opacity:1;filter:drop-shadow(0 0 4px var(--accent));}
+.ext-source .arrow{margin-left:auto;opacity:0.4;transition:var(--transition);font-size:0.9rem;}
+.ext-source:hover .arrow{opacity:0.9;transform:translateX(3px);}
+.org-card{background:rgba(0,0,0,0.3);padding:1.2rem;border-radius:2px;border:1px solid var(--border);position:relative;}
+.org-card::before{content:'└─';position:absolute;left:-10px;top:0;color:var(--primary);font-family:monospace;font-size:0.9rem;opacity:0.5;}
+.org-name{font-weight:700;color:var(--accent);margin-bottom:0.2rem;display:block;font-size:1.1rem;letter-spacing:0.5px;}
+.org-desc{font-size:0.8rem;color:var(--muted);margin-bottom:1rem;border-left:2px solid var(--primary);padding-left:10px;font-style:italic;}
+.org-card .links{gap:0.6rem;}
+.org-card .btn{padding:0.6rem 1rem;font-size:0.8rem;}
+.footer{margin-top:2.5rem;font-size:0.7rem;color:var(--muted);text-align:center;border-top:1px solid var(--border);padding-top:1.2rem;letter-spacing:1px;opacity:0.6;font-family:monospace;}
+.footer::before{content:'/* ';opacity:0.4;}
+.footer::after{content:' */';opacity:0.4;}
+@media (max-width:520px){.container{padding:1.5rem;}h1{font-size:1.7rem;}.terminal-bar::after{display:none;}.btn{padding:0.7rem 1rem;font-size:0.85rem;}.btn::after{display:none;}}
+::selection{background:var(--primary);color:#000;}
+</style>
 </head>
 <body>
     <div class="container">
@@ -400,11 +71,11 @@
             <div class="section-title">Connect</div>
             <div class="links">
                 <a href="https://github.com/FengPwner" target="_blank" class="btn">
-                    <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    <i class="ico ico-github"></i>
                     GitHub
                 </a>
                 <a href="https://atomgit.com/FengPwner" target="_blank" class="btn">
-                    <svg viewBox="0 0 24 24"><path d="M9.4,16.6L4.8,12l4.6-4.6L8,6l-6,6l6,6L9.4,16.6z M14.6,16.6l4.6-4.6l-4.6-4.6L16,6l6,6l-6,6L14.6,16.6z"/></svg>
+                    <i class="ico ico-atomgit"></i>
                     AtomGit
                 </a>
             </div>
@@ -417,15 +88,15 @@
                     Eruda.M
                 </a>
                 <a href="https://microsoftedge.microsoft.com/addons/detail/nihmfcmmmkgmgjdmagikcdpmmkncfjhe" target="_blank" class="btn">
-                    file corruption
+                    File Corruption
                 </a>
                 <a href="https://microsoftedge.microsoft.com/addons/detail/fhicdddmkcahfdhdindjjppajonpobej" target="_blank" class="btn">
                     Text Converter
                 </a>
             </div>
             <a href="https://github.com/FengPwner/MyExtensionFile" target="_blank" class="ext-source">
-                <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                <span>extension source code</span>
+                <i class="ico ico-github"></i>
+                <span>Extension Source Code</span>
                 <span class="arrow">→</span>
             </a>
         </div>
@@ -434,11 +105,11 @@
             <div class="section-title">Contact</div>
             <div class="links">
                 <a href="mailto:lbfliubaofeng@dingtalk.com" class="btn">
-                    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    <i class="ico ico-mail"></i>
                     DingTalk Email
                 </a>
                 <a href="mailto:lbfliubaofeng@outlook.com" class="btn">
-                    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    <i class="ico ico-mail"></i>
                     Outlook Email
                 </a>
             </div>
@@ -451,11 +122,11 @@
                 <p class="org-desc">Make the World Full of Localization</p>
                 <div class="links">
                     <a href="https://github.com/MWFoL" target="_blank" class="btn">
-                        <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                        <i class="ico ico-github"></i>
                         Org GitHub
                     </a>
                     <a href="https://mwfol.dpdns.org" target="_blank" class="btn">
-                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                        <i class="ico ico-globe"></i>
                         Official Site
                     </a>
                 </div>
