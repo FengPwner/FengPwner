@@ -75,7 +75,7 @@
         var html = '';
         state.sections.forEach(function (sec) {
           var title = pick(sec.title, state.lang);
-          html += '<div class="section">';
+          html += '<div class="section" data-section-id="' + sec.id + '">';
           html += '<div class="section-title">' + title + '</div>';
           if (sec.extensions) {
             html += '<div class="links">';
