@@ -26,5 +26,14 @@
     "name_de": "Textverschlüsselungskonverter", "name_ko": "텍스트 암호화 변환기",
     "name_vi": "Bộ chuyển đổi văn bản mã hóa",
     "url": "https://microsoftedge.microsoft.com/addons/detail/fhicdddmkcahfdhdindjjppajonpobej"
+  },
+  {
+    "name": "Shell Panel",
+    "name_zh": "Shell 面板", "name_ja": "Shell パネル", "name_hi": "Shell पैनल",
+    "name_es": "Panel Shell", "name_ar": "لوحة Shell", "name_fr": "Panneau Shell",
+    "name_bn": "Shell প্যানেল", "name_pt": "Painel Shell", "name_id": "Panel Shell",
+    "name_ur": "Shell پینل", "name_ru": "Панель Shell", "name_de": "Shell-Panel",
+    "name_ko": "Shell 패널", "name_vi": "Bảng Shell",
+    "url": "https://microsoftedge.microsoft.com/addons/detail/ehnckilkihlplhmmkmaajkpkpoglkhcb"
   }
 ]
