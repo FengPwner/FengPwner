@@ -1,928 +1,323 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FengTeam · Peak Development Team</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      user-select: none;
-      -webkit-user-select: none;
-      -moz-user-select: none;
-      -ms-user-select: none;
-      -webkit-touch-callout: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    ::selection {
-      background: transparent;
-      color: inherit;
-    }
-
-    ::-moz-selection {
-      background: transparent;
-      color: inherit;
-    }
-
-    a, button, .captain-link, .btn-primary, .btn-outline, .project-card, .lang-btn {
-      -webkit-tap-highlight-color: transparent;
-      -webkit-touch-callout: none;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    body {
-      background: #0b0d17;
-      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
-      color: #eef5ff;
-      line-height: 1.5;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
-    }
-
-    .glow-bg {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -2;
-      background: radial-gradient(circle at 20% 30%, #1a2a6c, #0b0d17 70%);
-    }
-
-    .glow-bg::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: radial-gradient(circle at 80% 70%, #b21f1f30, transparent 50%);
-      filter: blur(70px);
-      opacity: 0.5;
-      animation: pulse 12s infinite alternate;
-    }
-
-    @keyframes pulse {
-      0% { opacity: 0.3; transform: scale(1); }
-      100% { opacity: 0.8; transform: scale(1.2); }
-    }
-
-    .noise {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -1;
-      opacity: 0.04;
-      pointer-events: none;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-    }
-
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 2rem 1.5rem;
-      width: 100%;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      margin-bottom: 4rem;
-    }
-
-    .logo-area {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .logo-symbol {
-      font-size: 2.8rem;
-      filter: drop-shadow(0 0 15px #3b82f6);
-      background: linear-gradient(135deg, #a0c0ff, #ffffff);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .logo-text h1 {
-      font-size: 1.8rem;
-      font-weight: 700;
-      background: linear-gradient(to right, #ffffff, #a0c0ff, #80b3ff);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      letter-spacing: -0.01em;
-    }
-
-    .logo-text p {
-      font-size: 0.9rem;
-      color: #7f8ea3;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      font-weight: 400;
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 2.5rem;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2.5rem;
-      font-weight: 500;
-    }
-
-    .nav-links a {
-      color: #cbd5e1;
-      text-decoration: none;
-      font-size: 1rem;
-      transition: 0.2s ease;
-      border-bottom: 2px solid transparent;
-      padding-bottom: 4px;
-    }
-
-    .nav-links a:hover {
-      color: white;
-      border-bottom-color: #3b82f6;
-      text-shadow: 0 0 8px #3b82f6;
-    }
-
-    .lang-switch {
-      display: flex;
-      gap: 0.3rem;
-      background: #1e293b;
-      border-radius: 40px;
-      padding: 0.3rem;
-      border: 1px solid #334155;
-    }
-
-    .lang-btn {
-      background: transparent;
-      border: none;
-      color: #94a3b8;
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 0.4rem 1rem;
-      border-radius: 30px;
-      cursor: pointer;
-      transition: 0.2s ease;
-      font-family: inherit;
-      letter-spacing: 0.5px;
-    }
-
-    .lang-btn.active {
-      background: #3b82f6;
-      color: white;
-      box-shadow: 0 0 12px #3b82f6;
-    }
-
-    .lang-btn:hover {
-      color: white;
-    }
-
-    .hero {
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 3rem;
-      margin-bottom: 6rem;
-    }
-
-    .hero-content {
-      flex: 1 1 400px;
-    }
-
-    .badge {
-      display: inline-block;
-      background: rgba(59, 130, 246, 0.15);
-      border: 1px solid rgba(59, 130, 246, 0.5);
-      padding: 0.4rem 1rem;
-      border-radius: 100px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.5px;
-      color: #a0c0ff;
-      margin-bottom: 1.5rem;
-      backdrop-filter: blur(4px);
-    }
-
-    .hero-content h2 {
-      font-size: 4.2rem;
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      margin-bottom: 1.5rem;
-    }
-
-    .hero-content h2 span {
-      background: linear-gradient(135deg, #60a5fa, #c084fc, #f472b6);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      display: inline-block;
-    }
-
-    .hero-description {
-      font-size: 1.2rem;
-      color: #a0b3cc;
-      max-width: 500px;
-      margin-bottom: 2.5rem;
-      border-left: 3px solid #3b82f6;
-      padding-left: 1.5rem;
-    }
-
-    .cta-buttons {
-      display: flex;
-      gap: 1.2rem;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      background: linear-gradient(145deg, #2563eb, #1e40af);
-      border: none;
-      padding: 0.9rem 2.2rem;
-      border-radius: 60px;
-      font-weight: 600;
-      font-size: 1rem;
-      color: white;
-      cursor: pointer;
-      transition: 0.25s ease;
-      box-shadow: 0 10px 25px -5px #1e3a8a80;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      border: 1px solid #3b82f650;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 20px 35px -8px #2563eb;
-      background: linear-gradient(145deg, #3b82f6, #2563eb);
-    }
-
-    .btn-outline {
-      background: transparent;
-      border: 1.5px solid #3b82f6;
-      padding: 0.9rem 2.2rem;
-      border-radius: 60px;
-      font-weight: 600;
-      font-size: 1rem;
-      color: #eef5ff;
-      cursor: pointer;
-      transition: 0.25s ease;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      backdrop-filter: blur(4px);
-    }
-
-    .btn-outline:hover {
-      background: #3b82f620;
-      border-color: #60a5fa;
-      transform: translateY(-3px);
-      box-shadow: 0 0 20px #3b82f680;
-    }
-
-    .hero-visual {
-      flex: 1 1 300px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      position: relative;
-    }
-
-    .cube-wrapper {
-      position: relative;
-      width: 280px;
-      height: 280px;
-      perspective: 1200px;
-    }
-
-    .cube {
-      position: relative;
-      width: 200px;
-      height: 200px;
-      transform-style: preserve-3d;
-      animation: rotateCube 18s infinite linear;
-      margin: 40px auto;
-    }
-
-    .face {
-      position: absolute;
-      width: 200px;
-      height: 200px;
-      background: rgba(20, 30, 55, 0.6);
-      border: 2px solid rgba(59, 130, 246, 0.7);
-      backdrop-filter: blur(8px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.5rem;
-      font-weight: 800;
-      color: #b0d0ff;
-      box-shadow: 0 0 40px rgba(59, 130, 246, 0.3) inset;
-      text-shadow: 0 0 20px #3b82f6;
-      border-radius: 16px;
-    }
-
-    .front { transform: translateZ(100px); background: rgba(30, 58, 138, 0.5); }
-    .back { transform: rotateY(180deg) translateZ(100px); background: rgba(30, 58, 138, 0.5); }
-    .right { transform: rotateY(90deg) translateZ(100px); background: rgba(30, 58, 138, 0.5); }
-    .left { transform: rotateY(-90deg) translateZ(100px); background: rgba(30, 58, 138, 0.5); }
-    .top { transform: rotateX(90deg) translateZ(100px); background: rgba(30, 58, 138, 0.5); }
-    .bottom { transform: rotateX(-90deg) translateZ(100px); background: rgba(30, 58, 138, 0.5); }
-
-    @keyframes rotateCube {
-      0% { transform: rotateX(0deg) rotateY(0deg); }
-      100% { transform: rotateX(360deg) rotateY(360deg); }
-    }
-
-    .section-title {
-      font-size: 2.5rem;
-      font-weight: 700;
-      margin-bottom: 2rem;
-      letter-spacing: -0.02em;
-      background: linear-gradient(to right, #ffffff, #b0c8ff);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      display: inline-block;
-      border-bottom: 3px solid #3b82f6;
-      padding-bottom: 0.5rem;
-    }
-
-    .captain-section {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 3rem;
-      align-items: center;
-      background: rgba(15, 25, 45, 0.6);
-      backdrop-filter: blur(8px);
-      border: 1px solid #2a3f60;
-      border-radius: 48px;
-      padding: 2.8rem;
-      margin-bottom: 4rem;
-      box-shadow: 0 25px 40px -15px #00000080;
-    }
-
-    .captain-avatar {
-      flex: 0 0 180px;
-      height: 180px;
-      background: linear-gradient(145deg, #1e2b4a, #0f172a);
-      border-radius: 50%;
-      overflow: hidden;
-      box-shadow: 0 0 50px #2563eb60, inset 0 0 30px #1e3a8a;
-      border: 2px solid #3b82f680;
-      transition: 0.3s ease;
-    }
-
-    .captain-avatar:hover {
-      transform: scale(1.02);
-      box-shadow: 0 0 70px #3b82f6;
-    }
-
-    .captain-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .captain-info {
-      flex: 1 1 300px;
-    }
-
-    .captain-info h3 {
-      font-size: 2.2rem;
-      font-weight: 700;
-      background: linear-gradient(135deg, #fff, #a0c0ff);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      margin-bottom: 0.5rem;
-    }
-
-    .captain-role {
-      color: #90a4c2;
-      font-size: 1.1rem;
-      margin-bottom: 1.8rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .captain-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.2rem;
-    }
-
-    .captain-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      background: #1e293b;
-      padding: 0.7rem 1.4rem;
-      border-radius: 60px;
-      text-decoration: none;
-      color: #e2e8f0;
-      font-weight: 500;
-      border: 1px solid #334155;
-      transition: 0.2s ease;
-      font-size: 0.95rem;
-    }
-
-    .captain-link:hover {
-      background: #2d3b52;
-      border-color: #3b82f6;
-      color: white;
-      box-shadow: 0 0 15px #3b82f680;
-      transform: translateY(-2px);
-    }
-
-    .captain-link svg {
-      width: 18px;
-      height: 18px;
-      fill: currentColor;
-    }
-
-    .project-showcase {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2rem;
-      margin-bottom: 4rem;
-    }
-
-    .project-card {
-      flex: 1 1 280px;
-      background: rgba(18, 28, 46, 0.7);
-      backdrop-filter: blur(6px);
-      border: 1px solid #263b5a;
-      border-radius: 28px;
-      padding: 2rem 1.8rem;
-      transition: 0.25s ease;
-      text-decoration: none;
-      color: inherit;
-      display: block;
-    }
-
-    .project-card:hover {
-      border-color: #3b82f6;
-      transform: translateY(-8px);
-      box-shadow: 0 20px 30px -10px #1e3a8a;
-      background: rgba(25, 40, 65, 0.8);
-    }
-
-    .project-icon {
-      font-size: 2.8rem;
-      margin-bottom: 1rem;
-      filter: drop-shadow(0 0 12px #3b82f6);
-    }
-
-    .project-card h4 {
-      font-size: 1.4rem;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-      color: #e0edff;
-    }
-
-    .project-card p {
-      color: #8fa3c0;
-      font-size: 0.95rem;
-      letter-spacing: 0.3px;
-      margin-bottom: 1.2rem;
-    }
-
-    .project-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      color: #60a5fa;
-      font-weight: 500;
-      font-size: 0.9rem;
-      transition: 0.2s ease;
-    }
-
-    .project-card:hover .project-link {
-      color: #a0c0ff;
-      gap: 0.8rem;
-    }
-
-    .contact-banner {
-      background: linear-gradient(135deg, #0f1a2e, #0a111f);
-      border: 1px solid #1e3a5f;
-      border-radius: 40px;
-      padding: 2.5rem 2.8rem;
-      margin-bottom: 3rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 2rem;
-      box-shadow: 0 20px 40px -15px #00000080;
-    }
-
-    .contact-banner h3 {
-      font-size: 1.8rem;
-      font-weight: 700;
-      background: linear-gradient(to right, #ffffff, #a0c0ff);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      margin-bottom: 0.4rem;
-    }
-
-    .contact-banner p {
-      color: #90a4c2;
-      font-size: 1.05rem;
-    }
-
-    .contact-actions {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .footer {
-      margin-top: auto;
-      border-top: 1px solid #1e2e44;
-      padding-top: 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      color: #6b7f9c;
-      font-size: 0.9rem;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 1.8rem;
-    }
-
-    .footer-links a {
-      color: #6b7f9c;
-      text-decoration: none;
-      transition: 0.2s ease;
-    }
-
-    .footer-links a:hover {
-      color: #3b82f6;
-      text-shadow: 0 0 8px #3b82f6;
-    }
-
-    @media (max-width: 800px) {
-      .hero-content h2 {
-        font-size: 3rem;
-      }
-      .captain-section {
-        padding: 2rem 1.5rem;
-        justify-content: center;
-        text-align: center;
-      }
-      .captain-links {
-        justify-content: center;
-      }
-      .captain-avatar {
-        flex: 0 0 140px;
-        height: 140px;
-      }
-      .section-title {
-        font-size: 2rem;
-      }
-      .nav-links {
-        gap: 1.2rem;
-      }
-      .contact-banner {
-        flex-direction: column;
-        text-align: center;
-        justify-content: center;
-      }
-      .header-right {
-        gap: 1.2rem;
-      }
-    }
-
-    @media (max-width: 500px) {
-      .hero-content h2 {
-        font-size: 2.4rem;
-      }
-      .logo-symbol {
-        font-size: 2rem;
-      }
-      .logo-text h1 {
-        font-size: 1.3rem;
-      }
-      .cube-wrapper {
-        width: 220px;
-        height: 220px;
-      }
-      .cube {
-        width: 160px;
-        height: 160px;
-      }
-      .face {
-        width: 160px;
-        height: 160px;
-        font-size: 1.8rem;
-      }
-      .front { transform: translateZ(80px); }
-      .back { transform: rotateY(180deg) translateZ(80px); }
-      .right { transform: rotateY(90deg) translateZ(80px); }
-      .left { transform: rotateY(-90deg) translateZ(80px); }
-      .top { transform: rotateX(90deg) translateZ(80px); }
-      .bottom { transform: rotateX(-90deg) translateZ(80px); }
-      .header-right {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.8rem;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>FengTeam · Peak Development Team</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{user-select:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+::selection{background:transparent;color:inherit}
+::-moz-selection{background:transparent;color:inherit}
+body{background:#0b0d17;font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;color:#eef5ff;line-height:1.5;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+.glow-bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 20% 30%,#1a2a6c,#0b0d17 70%)}
+.glow-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 80% 70%,#b21f1f30,transparent 50%);filter:blur(70px);opacity:.5;animation:pulse 12s infinite alternate}
+@keyframes pulse{0%{opacity:.3;transform:scale(1)}100%{opacity:.8;transform:scale(1.2)}}
+.noise{position:fixed;inset:0;z-index:-1;opacity:.04;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.container{max-width:1280px;margin:0 auto;padding:2rem 1.5rem;width:100%;flex:1;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem;margin-bottom:4rem}
+.logo-area{display:flex;align-items:center;gap:1rem}
+.logo-symbol{font-size:2.8rem;filter:drop-shadow(0 0 15px #3b82f6);background:linear-gradient(135deg,#a0c0ff,#fff);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800;letter-spacing:-.02em}
+.logo-text h1{font-size:1.8rem;font-weight:700;background:linear-gradient(to right,#fff,#a0c0ff,#80b3ff);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.01em}
+.logo-text p{font-size:.9rem;color:#7f8ea3;letter-spacing:2px;text-transform:uppercase;font-weight:400}
+.header-right{display:flex;align-items:center;gap:2.5rem}
+.nav-links{display:flex;gap:2.5rem;font-weight:500}
+.nav-links a{color:#cbd5e1;text-decoration:none;font-size:1rem;transition:.2s ease;border-bottom:2px solid transparent;padding-bottom:4px}
+.nav-links a:hover{color:#fff;border-bottom-color:#3b82f6;text-shadow:0 0 8px #3b82f6}
+.lang-switch{display:flex;gap:.3rem;background:#1e293b;border-radius:40px;padding:.3rem;border:1px solid #334155}
+.lang-btn{background:transparent;border:none;color:#94a3b8;font-size:.85rem;font-weight:600;padding:.4rem 1rem;border-radius:30px;cursor:pointer;transition:.2s ease;font-family:inherit;letter-spacing:.5px}
+.lang-btn.active{background:#3b82f6;color:#fff;box-shadow:0 0 12px #3b82f6}
+.lang-btn:hover{color:#fff}
+.hero{display:flex;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3rem;margin-bottom:6rem}
+.hero-content{flex:1 1 400px}
+.badge{display:inline-block;background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.5);padding:.4rem 1rem;border-radius:100px;font-size:.85rem;font-weight:500;letter-spacing:.5px;color:#a0c0ff;margin-bottom:1.5rem;backdrop-filter:blur(4px)}
+.hero-content h2{font-size:4.2rem;font-weight:800;line-height:1.1;letter-spacing:-.03em;margin-bottom:1.5rem}
+.hero-content h2 span{background:linear-gradient(135deg,#60a5fa,#c084fc,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.hero-description{font-size:1.2rem;color:#a0b3cc;max-width:500px;margin-bottom:2.5rem;border-left:3px solid #3b82f6;padding-left:1.5rem}
+.cta-buttons{display:flex;gap:1.2rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 2.2rem;border-radius:60px;font-weight:600;font-size:1rem;text-decoration:none;transition:.25s ease;cursor:pointer}
+.btn-primary{background:linear-gradient(145deg,#2563eb,#1e40af);color:#fff;border:1px solid #3b82f650;box-shadow:0 10px 25px -5px #1e3a8a80}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 20px 35px -8px #2563eb;background:linear-gradient(145deg,#3b82f6,#2563eb)}
+.btn-outline{background:transparent;border:1.5px solid #3b82f6;color:#eef5ff;backdrop-filter:blur(4px)}
+.btn-outline:hover{background:#3b82f620;border-color:#60a5fa;transform:translateY(-3px);box-shadow:0 0 20px #3b82f680}
+.hero-visual{flex:1 1 300px;display:flex;justify-content:center;align-items:center;position:relative}
+.cube-wrapper{position:relative;width:280px;height:280px;perspective:1200px}
+.cube{position:relative;width:200px;height:200px;transform-style:preserve-3d;animation:rotateCube 18s infinite linear;margin:40px auto}
+.face{position:absolute;width:200px;height:200px;background:rgba(30,58,138,.5);border:2px solid rgba(59,130,246,.7);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;font-size:2.5rem;font-weight:800;color:#b0d0ff;box-shadow:0 0 40px rgba(59,130,246,.3) inset;text-shadow:0 0 20px #3b82f6;border-radius:16px}
+.front{transform:translateZ(100px)}
+.back{transform:rotateY(180deg) translateZ(100px)}
+.right{transform:rotateY(90deg) translateZ(100px)}
+.left{transform:rotateY(-90deg) translateZ(100px)}
+.top{transform:rotateX(90deg) translateZ(100px)}
+.bottom{transform:rotateX(-90deg) translateZ(100px)}
+@keyframes rotateCube{0%{transform:rotateX(0) rotateY(0)}100%{transform:rotateX(360deg) rotateY(360deg)}}
+.section-title{font-size:2.5rem;font-weight:700;margin-bottom:2rem;letter-spacing:-.02em;background:linear-gradient(to right,#fff,#b0c8ff);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;border-bottom:3px solid #3b82f6;padding-bottom:.5rem}
+.captain-section{display:flex;flex-wrap:wrap;gap:3rem;align-items:center;background:rgba(15,25,45,.6);backdrop-filter:blur(8px);border:1px solid #2a3f60;border-radius:48px;padding:2.8rem;margin-bottom:4rem;box-shadow:0 25px 40px -15px #00000080}
+.captain-avatar{flex:0 0 180px;height:180px;border-radius:50%;overflow:hidden;box-shadow:0 0 50px #2563eb60,inset 0 0 30px #1e3a8a;border:2px solid #3b82f680;transition:.3s ease}
+.captain-avatar:hover{transform:scale(1.02);box-shadow:0 0 70px #3b82f6}
+.captain-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.captain-info{flex:1 1 300px}
+.captain-info h3{font-size:2.2rem;font-weight:700;background:linear-gradient(135deg,#fff,#a0c0ff);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:.5rem}
+.captain-role{color:#90a4c2;font-size:1.1rem;margin-bottom:1.8rem}
+.captain-links{display:flex;flex-wrap:wrap;gap:1.2rem}
+.captain-link{display:inline-flex;align-items:center;gap:.6rem;background:#1e293b;padding:.7rem 1.4rem;border-radius:60px;text-decoration:none;color:#e2e8f0;font-weight:500;border:1px solid #334155;transition:.2s ease;font-size:.95rem}
+.captain-link:hover{background:#2d3b52;border-color:#3b82f6;color:#fff;box-shadow:0 0 15px #3b82f680;transform:translateY(-2px)}
+.project-showcase{display:flex;flex-wrap:wrap;gap:2rem;margin-bottom:4rem}
+.project-card{flex:1 1 280px;background:rgba(18,28,46,.7);backdrop-filter:blur(6px);border:1px solid #263b5a;border-radius:28px;padding:2rem 1.8rem;transition:.25s ease;text-decoration:none;color:inherit;display:block}
+.project-card:hover{border-color:#3b82f6;transform:translateY(-8px);box-shadow:0 20px 30px -10px #1e3a8a;background:rgba(25,40,65,.8)}
+.project-icon{font-size:2.8rem;margin-bottom:1rem;filter:drop-shadow(0 0 12px #3b82f6)}
+.project-card h4{font-size:1.4rem;font-weight:600;margin-bottom:.5rem;color:#e0edff}
+.project-card p{color:#8fa3c0;font-size:.95rem;letter-spacing:.3px;margin-bottom:1.2rem}
+.project-link{display:inline-flex;align-items:center;gap:.4rem;color:#60a5fa;font-weight:500;font-size:.9rem;transition:.2s ease}
+.project-card:hover .project-link{color:#a0c0ff;gap:.8rem}
+.contact-banner{background:linear-gradient(135deg,#0f1a2e,#0a111f);border:1px solid #1e3a5f;border-radius:40px;padding:2.5rem 2.8rem;margin-bottom:3rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2rem;box-shadow:0 20px 40px -15px #00000080}
+.contact-banner h3{font-size:1.8rem;font-weight:700;background:linear-gradient(to right,#fff,#a0c0ff);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:.4rem}
+.contact-banner p{color:#90a4c2;font-size:1.05rem}
+.contact-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.footer{margin-top:auto;border-top:1px solid #1e2e44;padding-top:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;color:#6b7f9c;font-size:.9rem}
+.footer-links{display:flex;gap:1.8rem}
+.footer-links a{color:#6b7f9c;text-decoration:none;transition:.2s ease}
+.footer-links a:hover{color:#3b82f6;text-shadow:0 0 8px #3b82f6}
+@media(max-width:800px){
+.hero-content h2{font-size:3rem}
+.captain-section{padding:2rem 1.5rem;justify-content:center;text-align:center}
+.captain-links{justify-content:center}
+.captain-avatar{flex:0 0 140px;height:140px}
+.section-title{font-size:2rem}
+.nav-links{gap:1.2rem}
+.contact-banner{flex-direction:column;text-align:center;justify-content:center}
+.header-right{gap:1.2rem}
+}
+@media(max-width:500px){
+.hero-content h2{font-size:2.4rem}
+.logo-symbol{font-size:2rem}
+.logo-text h1{font-size:1.3rem}
+.cube-wrapper{width:220px;height:220px}
+.cube{width:160px;height:160px}
+.face{width:160px;height:160px;font-size:1.8rem}
+.front{transform:translateZ(80px)}
+.back{transform:rotateY(180deg) translateZ(80px)}
+.right{transform:rotateY(90deg) translateZ(80px)}
+.left{transform:rotateY(-90deg) translateZ(80px)}
+.top{transform:rotateX(90deg) translateZ(80px)}
+.bottom{transform:rotateX(-90deg) translateZ(80px)}
+.header-right{flex-direction:column;align-items:flex-start;gap:.8rem}
+}
+</style>
 </head>
 <body>
-  <div class="glow-bg"></div>
-  <div class="noise"></div>
-
-  <div class="container">
-    <header>
-      <div class="logo-area">
-        <div class="logo-symbol">FT</div>
-        <div class="logo-text">
-          <h1 data-i18n="teamName">FengTeam</h1>
-          <p data-i18n="teamSubtitle">PEAK DEVELOPMENT TEAM</p>
-        </div>
-      </div>
-      <div class="header-right">
-        <div class="nav-links">
-          <a href="#home" data-i18n="navHome">Home</a>
-          <a href="#captain" data-i18n="navCaptain">Captain</a>
-          <a href="#projects" data-i18n="navProjects">Projects</a>
-          <a href="#contact" data-i18n="navContact">Contact</a>
-        </div>
-        <div class="lang-switch">
-          <button class="lang-btn active" data-lang="en">EN</button>
-          <button class="lang-btn" data-lang="zh">中文</button>
-        </div>
-      </div>
-    </header>
-
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <div class="badge" data-i18n="heroBadge">CUTTING-EDGE TECH · EXTREME PERFORMANCE</div>
-        <h2>
-          <span data-i18n="heroTitleLine1">FengTeam</span><br>
-          <span data-i18n="heroTitleLine2">Development Team</span>
-        </h2>
-        <p class="hero-description" data-i18n="heroDesc">
-          Led by captain FengPwner, focused on open-source, efficient, and innovative tech solutions. The team is growing and welcomes like-minded developers.
-        </p>
-        <div class="cta-buttons">
-          <a href="https://github.com/FengPwner/" target="_blank" rel="noopener" class="btn-primary" data-i18n="heroBtnProjects">View Projects</a>
-          <a href="https://github.com/FengPwner/" target="_blank" rel="noopener" class="btn-outline" data-i18n="heroBtnContact">Contact Me</a>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <div class="cube-wrapper">
-          <div class="cube">
-            <div class="face front">F</div>
-            <div class="face back">T</div>
-            <div class="face right">F</div>
-            <div class="face left">T</div>
-            <div class="face top">F</div>
-            <div class="face bottom">T</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="captain">
-      <h2 class="section-title" data-i18n="sectionCaptain">TEAM CORE</h2>
-      <div class="captain-section">
-        <div class="captain-avatar">
-          <img src="https://github.com/FengPwner.png" alt="FengPwner">
-        </div>
-        <div class="captain-info">
-          <h3>
-            <span data-i18n="captainName">FengPwner</span>
-            <span style="font-size: 1.4rem; background: linear-gradient(135deg,#facc15,#fbbf24); -webkit-background-clip: text; background-clip: text; color: transparent; margin-left: 0.5rem;" data-i18n="captainTitle">CAPTAIN</span>
-          </h3>
-          <div class="captain-role" data-i18n="captainRole">Founder · Full-Stack Architect · Security Expert</div>
-          <div class="captain-links">
-            <a href="https://fengpwner.github.io/FengPwner/" class="captain-link" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.11.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23.66 1.11 1.71 1.395 2.28.84.105-.255.42-.84.75-1.275-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.15 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.62.24 2.85.12 3.15.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-              <span data-i18n="linkPersonalSite">Personal Site</span>
-            </a>
-            <a href="https://github.com/FengPwner/" class="captain-link" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.11.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23.66 1.11 1.71 1.395 2.28.84.105-.255.42-.84.75-1.275-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.15 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.62.24 2.85.12 3.15.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-              GitHub
-            </a>
-            <a href="https://atomgit.com/FengPwner/" class="captain-link" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.11.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23.66 1.11 1.71 1.395 2.28.84.105-.255.42-.84.75-1.275-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.15 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.62.24 2.85.12 3.15.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-              AtomGit
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects">
-      <h2 class="section-title" data-i18n="sectionProjects">PROJECTS & CONTACT</h2>
-      <div class="project-showcase">
-        <a href="https://github.com/FengPwner/" target="_blank" rel="noopener" class="project-card">
-          <div class="project-icon">GH</div>
-          <h4 data-i18n="projectGithubTitle">GitHub Homepage</h4>
-          <p data-i18n="projectGithubDesc">FengPwner's open-source projects, code repositories and tech sharing, continuously updated.</p>
-          <span class="project-link" data-i18n="projectGithubLink">Visit GitHub</span>
-        </a>
-        <a href="https://fengpwner.github.io/FengPwner/" target="_blank" rel="noopener" class="project-card">
-          <div class="project-icon">WEB</div>
-          <h4 data-i18n="projectSiteTitle">Personal Website</h4>
-          <p data-i18n="projectSiteDesc">Captain FengPwner's personal site with tech notes and portfolio.</p>
-          <span class="project-link" data-i18n="projectSiteLink">Visit Site</span>
-        </a>
-        <a href="https://atomgit.com/FengPwner/" target="_blank" rel="noopener" class="project-card">
-          <div class="project-icon">AG</div>
-          <h4 data-i18n="projectAtomTitle">AtomGit</h4>
-          <p data-i18n="projectAtomDesc">Code repositories on AtomGit, syncing open-source contributions and experimental projects.</p>
-          <span class="project-link" data-i18n="projectAtomLink">Visit AtomGit</span>
-        </a>
-      </div>
-    </section>
-
-    <div class="contact-banner" id="contact">
-      <div>
-        <h3 data-i18n="contactTitle">CONTACT CAPTAIN</h3>
-        <p data-i18n="contactDesc">For project collaboration, tech exchange or joining the team, reach out via GitHub.</p>
-      </div>
-      <div class="contact-actions">
-        <a href="https://github.com/FengPwner/" target="_blank" rel="noopener" class="btn-primary" data-i18n="contactBtnGithub">GitHub Homepage</a>
-        <a href="https://fengpwner.github.io/FengPwner/" target="_blank" rel="noopener" class="btn-outline" data-i18n="contactBtnSite">Personal Site</a>
-      </div>
-    </div>
-
-    <footer class="footer">
-      <div data-i18n="footerCopyright">© 2025 FengTeam · Peak Development Team</div>
-      <div class="footer-links">
-        <a href="https://fengpwner.github.io/FengPwner/" target="_blank">FengPwner</a>
-        <a href="https://github.com/FengPwner/" target="_blank">GitHub</a>
-        <a href="https://atomgit.com/FengPwner/" target="_blank">AtomGit</a>
-      </div>
-    </footer>
-  </div>
-
-  <script>
-    (function() {
-      document.addEventListener('selectstart', function(e) { e.preventDefault(); });
-      document.addEventListener('dragstart', function(e) { e.preventDefault(); });
-      document.addEventListener('copy', function(e) { e.preventDefault(); });
-      document.addEventListener('cut', function(e) { e.preventDefault(); });
-      document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
-
-      document.addEventListener('touchstart', function(e) {
-        if (e.touches.length > 1) {
-          e.preventDefault();
-        }
-      }, { passive: false });
-
-      document.addEventListener('touchend', function(e) {
-        e.preventDefault();
-      }, { passive: false });
-
-      document.addEventListener('longpress', function(e) {
-        e.preventDefault();
-      });
-
-      document.addEventListener('keydown', function(e) {
-        if ((e.ctrlKey || e.metaKey) && (e.key === 'c' || e.key === 'C' || e.key === 'x' || e.key === 'X' || e.key === 'a' || e.key === 'A' || e.key === 's' || e.key === 'S' || e.key === 'u' || e.key === 'U')) {
-          e.preventDefault();
-        }
-        if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c'))) {
-          e.preventDefault();
-        }
-      });
-
-      const translations = {
-        en: {
-          teamName: 'FengTeam',
-          teamSubtitle: 'PEAK DEVELOPMENT TEAM',
-          navHome: 'Home',
-          navCaptain: 'Captain',
-          navProjects: 'Projects',
-          navContact: 'Contact',
-          heroBadge: 'CUTTING-EDGE TECH · EXTREME PERFORMANCE',
-          heroTitleLine1: 'FengTeam',
-          heroTitleLine2: 'Development Team',
-          heroDesc: 'Led by captain FengPwner, focused on open-source, efficient, and innovative tech solutions. The team is growing and welcomes like-minded developers.',
-          heroBtnProjects: 'View Projects',
-          heroBtnContact: 'Contact Me',
-          sectionCaptain: 'TEAM CORE',
-          captainName: 'FengPwner',
-          captainTitle: 'CAPTAIN',
-          captainRole: 'Founder · Full-Stack Architect · Security Expert',
-          linkPersonalSite: 'Personal Site',
-          sectionProjects: 'PROJECTS & CONTACT',
-          projectGithubTitle: 'GitHub Homepage',
-          projectGithubDesc: 'FengPwner\'s open-source projects, code repositories and tech sharing, continuously updated.',
-          projectGithubLink: 'Visit GitHub',
-          projectSiteTitle: 'Personal Website',
-          projectSiteDesc: 'Captain FengPwner\'s personal site with tech notes and portfolio.',
-          projectSiteLink: 'Visit Site',
-          projectAtomTitle: 'AtomGit',
-          projectAtomDesc: 'Code repositories on AtomGit, syncing open-source contributions and experimental projects.',
-          projectAtomLink: 'Visit AtomGit',
-          contactTitle: 'CONTACT CAPTAIN',
-          contactDesc: 'For project collaboration, tech exchange or joining the team, reach out via GitHub.',
-          contactBtnGithub: 'GitHub Homepage',
-          contactBtnSite: 'Personal Site',
-          footerCopyright: '© 2025 FengTeam · Peak Development Team'
-        },
-        zh: {
-          teamName: '峰普尔开发团队',
-          teamSubtitle: '巅峰开发团队',
-          navHome: '首页',
-          navCaptain: '队长',
-          navProjects: '项目',
-          navContact: '联系',
-          heroBadge: '前沿技术 · 极致性能',
-          heroTitleLine1: '峰普尔',
-          heroTitleLine2: '开发团队',
-          heroDesc: '由队长 FengPwner 领衔，专注开源、高效、创新的技术解决方案。团队正在成长中，欢迎志同道合者加入。',
-          heroBtnProjects: '查看项目',
-          heroBtnContact: '联系我',
-          sectionCaptain: '团队核心',
-          captainName: 'FengPwner',
-          captainTitle: '队长',
-          captainRole: '创始人 · 全栈架构师 · 安全专家',
-          linkPersonalSite: '个人网站',
-          sectionProjects: '项目 & 联系',
-          projectGithubTitle: 'GitHub 主页',
-          projectGithubDesc: 'FengPwner 的开源项目、代码仓库与技术分享，持续更新中。',
-          projectGithubLink: '访问 GitHub',
-          projectSiteTitle: '个人网站',
-          projectSiteDesc: '队长 FengPwner 的个人站点，记录技术笔记与作品集。',
-          projectSiteLink: '访问网站',
-          projectAtomTitle: 'AtomGit',
-          projectAtomDesc: '在 AtomGit 上的代码仓库，同步开源贡献与实验项目。',
-          projectAtomLink: '访问 AtomGit',
-          contactTitle: '联系队长',
-          contactDesc: '项目合作、技术交流或加入团队，欢迎通过 GitHub 联系我。',
-          contactBtnGithub: 'GitHub 主页',
-          contactBtnSite: '个人网站',
-          footerCopyright: '© 2025 峰普尔开发团队 · FengTeam'
-        }
-      };
-
-      function setLanguage(lang) {
-        document.querySelectorAll('[data-i18n]').forEach(function(el) {
-          var key = el.getAttribute('data-i18n');
-          if (translations[lang] && translations[lang][key]) {
-            el.textContent = translations[lang][key];
-          }
-        });
-        document.querySelectorAll('.lang-btn').forEach(function(btn) {
-          btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
-        });
-        document.documentElement.lang = lang;
-        document.title = lang === 'zh' ? '峰普尔开发团队 · FengTeam' : 'FengTeam · Peak Development Team';
-      }
-
-      document.querySelectorAll('.lang-btn').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          setLanguage(this.getAttribute('data-lang'));
-        });
-      });
-
-      setLanguage('en');
-    })();
-  </script>
+<div class="glow-bg"></div>
+<div class="noise"></div>
+<div class="container">
+<header>
+<div class="logo-area">
+<div class="logo-symbol">FT</div>
+<div class="logo-text">
+<h1 data-i18n="teamName">FengTeam</h1>
+<p data-i18n="teamSubtitle">PEAK DEVELOPMENT TEAM</p>
+</div>
+</div>
+<div class="header-right">
+<div class="nav-links">
+<a href="#home" data-i18n="navHome">Home</a>
+<a href="#captain" data-i18n="navCaptain">Captain</a>
+<a href="#projects" data-i18n="navProjects">Projects</a>
+<a href="#contact" data-i18n="navContact">Contact</a>
+</div>
+<div class="lang-switch">
+<button class="lang-btn active" data-lang="en">EN</button>
+<button class="lang-btn" data-lang="zh">中文</button>
+</div>
+</div>
+</header>
+<section class="hero" id="home">
+<div class="hero-content">
+<div class="badge" data-i18n="heroBadge">CUTTING-EDGE TECH · EXTREME PERFORMANCE</div>
+<h2>
+<span data-i18n="heroTitleLine1">FengTeam</span><br>
+<span data-i18n="heroTitleLine2">Development Team</span>
+</h2>
+<p class="hero-description" data-i18n="heroDesc">Led by captain FengPwner, focused on open-source, efficient, and innovative tech solutions. The team is growing and welcomes like-minded developers.</p>
+<div class="cta-buttons">
+<a href="https://github.com/FengPwner/" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="heroBtnProjects">View Projects</a>
+<a href="https://github.com/FengPwner/" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="heroBtnContact">Contact Me</a>
+</div>
+</div>
+<div class="hero-visual">
+<div class="cube-wrapper">
+<div class="cube">
+<div class="face front">F</div>
+<div class="face back">T</div>
+<div class="face right">F</div>
+<div class="face left">T</div>
+<div class="face top">F</div>
+<div class="face bottom">T</div>
+</div>
+</div>
+</div>
+</section>
+<section id="captain">
+<h2 class="section-title" data-i18n="sectionCaptain">TEAM CORE</h2>
+<div class="captain-section">
+<div class="captain-avatar">
+<img src="https://github.com/FengPwner.png" alt="FengPwner">
+</div>
+<div class="captain-info">
+<h3>
+<span data-i18n="captainName">FengPwner</span>
+<span style="font-size:1.4rem;background:linear-gradient(135deg,#facc15,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent;margin-left:.5rem" data-i18n="captainTitle">CAPTAIN</span>
+</h3>
+<div class="captain-role" data-i18n="captainRole">Founder · Full-Stack Architect · Security Expert</div>
+<div class="captain-links">
+<a href="https://fengpwner.github.io/FengPwner/" class="captain-link" target="_blank" rel="noopener" data-i18n="linkPersonalSite">Personal Site</a>
+<a href="https://github.com/FengPwner/" class="captain-link" target="_blank" rel="noopener">GitHub</a>
+<a href="https://atomgit.com/FengPwner/" class="captain-link" target="_blank" rel="noopener">AtomGit</a>
+</div>
+</div>
+</div>
+</section>
+<section id="projects">
+<h2 class="section-title" data-i18n="sectionProjects">PROJECTS & CONTACT</h2>
+<div class="project-showcase">
+<a href="https://github.com/FengPwner/" target="_blank" rel="noopener" class="project-card">
+<div class="project-icon">GH</div>
+<h4 data-i18n="projectGithubTitle">GitHub Homepage</h4>
+<p data-i18n="projectGithubDesc">FengPwner's open-source projects, code repositories and tech sharing, continuously updated.</p>
+<span class="project-link" data-i18n="projectGithubLink">Visit GitHub</span>
+</a>
+<a href="https://fengpwner.github.io/FengPwner/" target="_blank" rel="noopener" class="project-card">
+<div class="project-icon">WEB</div>
+<h4 data-i18n="projectSiteTitle">Personal Website</h4>
+<p data-i18n="projectSiteDesc">Captain FengPwner's personal site with tech notes and portfolio.</p>
+<span class="project-link" data-i18n="projectSiteLink">Visit Site</span>
+</a>
+<a href="https://atomgit.com/FengPwner/" target="_blank" rel="noopener" class="project-card">
+<div class="project-icon">AG</div>
+<h4 data-i18n="projectAtomTitle">AtomGit</h4>
+<p data-i18n="projectAtomDesc">Code repositories on AtomGit, syncing open-source contributions and experimental projects.</p>
+<span class="project-link" data-i18n="projectAtomLink">Visit AtomGit</span>
+</a>
+</div>
+</section>
+<div class="contact-banner" id="contact">
+<div>
+<h3 data-i18n="contactTitle">CONTACT CAPTAIN</h3>
+<p data-i18n="contactDesc">For project collaboration, tech exchange or joining the team, reach out via GitHub.</p>
+</div>
+<div class="contact-actions">
+<a href="https://github.com/FengPwner/" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="contactBtnGithub">GitHub Homepage</a>
+<a href="https://fengpwner.github.io/FengPwner/" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="contactBtnSite">Personal Site</a>
+</div>
+</div>
+<footer class="footer">
+<div data-i18n="footerCopyright">© 2025 FengTeam · Peak Development Team</div>
+<div class="footer-links">
+<a href="https://fengpwner.github.io/FengPwner/" target="_blank">FengPwner</a>
+<a href="https://github.com/FengPwner/" target="_blank">GitHub</a>
+<a href="https://atomgit.com/FengPwner/" target="_blank">AtomGit</a>
+</div>
+</footer>
+</div>
+<script>
+(function(){
+document.addEventListener('selectstart',function(e){e.preventDefault()});
+document.addEventListener('dragstart',function(e){e.preventDefault()});
+document.addEventListener('copy',function(e){e.preventDefault()});
+document.addEventListener('cut',function(e){e.preventDefault()});
+document.addEventListener('contextmenu',function(e){e.preventDefault()});
+document.addEventListener('touchstart',function(e){if(e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener('touchend',function(e){e.preventDefault()},{passive:false});
+document.addEventListener('longpress',function(e){e.preventDefault()});
+document.addEventListener('keydown',function(e){
+if((e.ctrlKey||e.metaKey)&&['c','C','x','X','a','A','s','S','u','U'].includes(e.key))e.preventDefault();
+if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&['I','i','J','j','C','c'].includes(e.key)))e.preventDefault();
+});
+const t={
+en:{
+teamName:'FengTeam',
+teamSubtitle:'PEAK DEVELOPMENT TEAM',
+navHome:'Home',
+navCaptain:'Captain',
+navProjects:'Projects',
+navContact:'Contact',
+heroBadge:'CUTTING-EDGE TECH · EXTREME PERFORMANCE',
+heroTitleLine1:'FengTeam',
+heroTitleLine2:'Development Team',
+heroDesc:'Led by captain FengPwner, focused on open-source, efficient, and innovative tech solutions. The team is growing and welcomes like-minded developers.',
+heroBtnProjects:'View Projects',
+heroBtnContact:'Contact Me',
+sectionCaptain:'TEAM CORE',
+captainName:'FengPwner',
+captainTitle:'CAPTAIN',
+captainRole:'Founder · Full-Stack Architect · Security Expert',
+linkPersonalSite:'Personal Site',
+sectionProjects:'PROJECTS & CONTACT',
+projectGithubTitle:'GitHub Homepage',
+projectGithubDesc:"FengPwner's open-source projects, code repositories and tech sharing, continuously updated.",
+projectGithubLink:'Visit GitHub',
+projectSiteTitle:'Personal Website',
+projectSiteDesc:"Captain FengPwner's personal site with tech notes and portfolio.",
+projectSiteLink:'Visit Site',
+projectAtomTitle:'AtomGit',
+projectAtomDesc:'Code repositories on AtomGit, syncing open-source contributions and experimental projects.',
+projectAtomLink:'Visit AtomGit',
+contactTitle:'CONTACT CAPTAIN',
+contactDesc:'For project collaboration, tech exchange or joining the team, reach out via GitHub.',
+contactBtnGithub:'GitHub Homepage',
+contactBtnSite:'Personal Site',
+footerCopyright:'© 2025 FengTeam · Peak Development Team'
+},
+zh:{
+teamName:'峰普尔开发团队',
+teamSubtitle:'巅峰开发团队',
+navHome:'首页',
+navCaptain:'队长',
+navProjects:'项目',
+navContact:'联系',
+heroBadge:'前沿技术 · 极致性能',
+heroTitleLine1:'峰普尔',
+heroTitleLine2:'开发团队',
+heroDesc:'由队长 FengPwner 领衔，专注开源、高效、创新的技术解决方案。团队正在成长中，欢迎志同道合者加入。',
+heroBtnProjects:'查看项目',
+heroBtnContact:'联系我',
+sectionCaptain:'团队核心',
+captainName:'FengPwner',
+captainTitle:'队长',
+captainRole:'创始人 · 全栈架构师 · 安全专家',
+linkPersonalSite:'个人网站',
+sectionProjects:'项目 & 联系',
+projectGithubTitle:'GitHub 主页',
+projectGithubDesc:'FengPwner 的开源项目、代码仓库与技术分享，持续更新中。',
+projectGithubLink:'访问 GitHub',
+projectSiteTitle:'个人网站',
+projectSiteDesc:'队长 FengPwner 的个人站点，记录技术笔记与作品集。',
+projectSiteLink:'访问网站',
+projectAtomTitle:'AtomGit',
+projectAtomDesc:'在 AtomGit 上的代码仓库，同步开源贡献与实验项目。',
+projectAtomLink:'访问 AtomGit',
+contactTitle:'联系队长',
+contactDesc:'项目合作、技术交流或加入团队，欢迎通过 GitHub 联系我。',
+contactBtnGithub:'GitHub 主页',
+contactBtnSite:'个人网站',
+footerCopyright:'© 2025 峰普尔开发团队 · FengTeam'
+}
+};
+function setLanguage(lang){
+document.querySelectorAll('[data-i18n]').forEach(function(el){
+var k=el.getAttribute('data-i18n');
+if(t[lang]&&t[lang][k])el.textContent=t[lang][k];
+});
+document.querySelectorAll('.lang-btn').forEach(function(b){
+b.classList.toggle('active',b.getAttribute('data-lang')===lang);
+});
+document.documentElement.lang=lang;
+document.title=lang==='zh'?'峰普尔开发团队 · FengTeam':'FengTeam · Peak Development Team';
+}
+document.querySelectorAll('.lang-btn').forEach(function(b){
+b.addEventListener('click',function(){setLanguage(this.getAttribute('data-lang'))});
+});
+setLanguage('en');
+})();
+</script>
 </body>
 </html>
