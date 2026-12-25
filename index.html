@@ -70,6 +70,10 @@
         return '<a href="' + sec.sourceLink.url + '" target="_blank" class="ext-source"><i class="ico ico-' + sec.sourceLink.icon + '"></i><span>' + pick(sec.sourceLink.label, state.lang) + '</span><span class="arrow">→</span></a>';
       }
 
+      function renderOrgCard(org) {
+        return '<div class="org-card"><span class="org-name">' + org.name + '</span><p class="org-desc">' + pick(org.desc, state.lang) + '</p><div class="links">' + buildLinks(org.links) + '</div></div>';
+      }
+
       function renderSections() {
         var root = document.getElementById('sectionsRoot');
         var html = '';
@@ -87,7 +91,8 @@
             html += '</div>';
             html += buildSourceLink(sec);
           } else if (sec.org) {
-            html += '<div class="org-card"><span class="org-name">' + sec.org.name + '</span><p class="org-desc">' + pick(sec.org.desc, state.lang) + '</p><div class="links">' + buildLinks(sec.org.links) + '</div></div>';
+            var orgs = Array.isArray(sec.org) ? sec.org : [sec.org];
+            html += orgs.map(renderOrgCard).join('');
             html += buildSourceLink(sec);
           } else {
             html += '<div class="links">' + buildLinks(sec.links) + '</div>';
