@@ -50,5 +50,16 @@ h1{font-size:2rem;font-weight:600;letter-spacing:-0.5px;color:var(--primary);tex
 .footer{margin-top:2.5rem;font-size:0.7rem;color:var(--muted);text-align:center;border-top:1px solid var(--border);padding-top:1.2rem;letter-spacing:1px;opacity:0.6;font-family:monospace;}
 .footer::before{content:'/* ';opacity:0.4;}
 .footer::after{content:' */';opacity:0.4;}
+@media (min-width:720px){
+.container{max-width:960px;}
+.section[data-section-id="tools"] .links{display:grid;grid-template-columns:repeat(2,1fr);}
+.section[data-section-id="connect"] .links{display:grid;grid-template-columns:repeat(2,1fr);}
+.section[data-section-id="contact"] .links{display:grid;grid-template-columns:repeat(2,1fr);}
+.section[data-section-id="extensions"] .links{display:grid;grid-template-columns:repeat(2,1fr);}
+.section[data-section-id="org"] .org-card .links{display:grid;grid-template-columns:repeat(2,1fr);}
+}
+@media (min-width:1100px){
+.section[data-section-id="tools"] .links{grid-template-columns:repeat(3,1fr);}
+}
 @media (max-width:520px){.container{padding:1.5rem;max-height:none;overflow-y:visible;}h1{font-size:1.7rem;}.btn{padding:0.7rem 1rem;font-size:0.85rem;}.btn::after{display:none;}.lang-switch{top:0.6rem;right:0.6rem;}}
 ::selection{background:var(--primary);color:#000;}
