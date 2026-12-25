@@ -396,22 +396,23 @@
       flex: 0 0 180px;
       height: 180px;
       background: linear-gradient(145deg, #1e2b4a, #0f172a);
-      border-radius: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 4rem;
-      font-weight: 800;
-      color: #60a5fa;
+      border-radius: 50%;
+      overflow: hidden;
       box-shadow: 0 0 50px #2563eb60, inset 0 0 30px #1e3a8a;
       border: 2px solid #3b82f680;
-      transform: rotate(2deg);
       transition: 0.3s ease;
     }
 
     .captain-avatar:hover {
-      transform: rotate(0deg) scale(1.02);
+      transform: scale(1.02);
       box-shadow: 0 0 70px #3b82f6;
+    }
+
+    .captain-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .captain-info {
@@ -613,7 +614,6 @@
       .captain-avatar {
         flex: 0 0 140px;
         height: 140px;
-        font-size: 3rem;
       }
       .section-title {
         font-size: 2rem;
@@ -727,7 +727,9 @@
     <section id="captain">
       <h2 class="section-title" data-i18n="sectionCaptain">TEAM CORE</h2>
       <div class="captain-section">
-        <div class="captain-avatar">FP</div>
+        <div class="captain-avatar">
+          <img src="https://github.com/FengPwner.png" alt="FengPwner">
+        </div>
         <div class="captain-info">
           <h3>
             <span data-i18n="captainName">FengPwner</span>
