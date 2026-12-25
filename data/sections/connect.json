@@ -1,0 +1,8 @@
+{
+  "id": "connect",
+  "title": { "en": "Connect", "zh-CN": "联系我", "ja": "つながる", "hi": "जुड़ें", "es": "Conectar", "ar": "تواصل", "fr": "Connexion", "bn": "সংযোগ", "pt": "Conectar", "id": "Terhubung", "ur": "رابطہ", "ru": "Связь", "de": "Verbinden", "ko": "연결", "vi": "Kết nối" },
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/FengPwner", "icon": "github" },
+    { "label": "AtomGit", "url": "https://atomgit.com/FengPwner", "icon": "atomgit" }
+  ]
+}
