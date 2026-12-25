@@ -1,0 +1,10 @@
+{
+  "id": "extensions",
+  "title": { "en": "Microsoft Edge Addons", "zh-CN": "Microsoft Edge 扩展", "ja": "Microsoft Edge アドオン", "hi": "Microsoft Edge ऐड-ऑन", "es": "Complementos de Microsoft Edge", "ar": "إضافات Microsoft Edge", "fr": "Extensions Microsoft Edge", "bn": "Microsoft Edge অ্যাড-অন", "pt": "Complementos do Microsoft Edge", "id": "Add-on Microsoft Edge", "ur": "Microsoft Edge ایڈ آنز", "ru": "Расширения Microsoft Edge", "de": "Microsoft Edge Add-ons", "ko": "Microsoft Edge 추가 기능", "vi": "Tiện ích Microsoft Edge" },
+  "extensions": true,
+  "sourceLink": {
+    "label": { "en": "Extension Source Code", "zh-CN": "扩展源码", "ja": "拡張機能のソースコード", "hi": "एक्सटेंशन सोर्स कोड", "es": "Código fuente de extensiones", "ar": "شفرة مصدر الإضافة", "fr": "Code source de l'extension", "bn": "এক্সটেনশন সোর্স কোড", "pt": "Código-fonte da extensão", "id": "Kode Sumber Ekstensi", "ur": "ایکسٹینشن سورس کوڈ", "ru": "Исходный код расширения", "de": "Quellcode der Erweiterung", "ko": "확장 프로그램 소스 코드", "vi": "Mã nguồn tiện ích" },
+    "url": "https://github.com/FengPwner/MyExtensionFile",
+    "icon": "github"
+  }
+}
