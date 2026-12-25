@@ -118,10 +118,18 @@
         return DEFAULT;
       }
 
+      function loadSections() {
+        return loadJson('data/sections.json').then(function (files) {
+          return Promise.all(files.map(function (f) {
+            return loadJson('data/sections/' + f);
+          }));
+        });
+      }
+
       Promise.all([
         loadJson('data/languages.json'),
         loadJson('data/ui.json'),
-        loadJson('data/sections.json'),
+        loadSections(),
         loadJson('data/extensions.json')
       ]).then(function (res) {
         state.langs = res[0];
