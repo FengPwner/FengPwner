@@ -2,6 +2,7 @@
   "connect.json",
   "extensions.json",
   "tools.json",
+  "message.json",
   "contact.json",
   "org.json"
 ]
