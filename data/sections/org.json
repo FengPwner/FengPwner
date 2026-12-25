@@ -1,12 +1,21 @@
 {
   "id": "org",
   "title": { "en": "Organization", "zh-CN": "组织", "ja": "組織", "hi": "संगठन", "es": "Organización", "ar": "المنظمة", "fr": "Organisation", "bn": "সংগঠন", "pt": "Organização", "id": "Organisasi", "ur": "تنظیم", "ru": "Организация", "de": "Organisation", "ko": "조직", "vi": "Tổ chức" },
-  "org": {
-    "name": "MWFoL",
-    "desc": { "en": "Make the World Full of Localization", "zh-CN": "让世界充满本地化", "ja": "世界をローカライズで満たす", "hi": "दुनिया को लोकलाइज़ेशन से भरें", "es": "Hacer el mundo lleno de localización", "ar": "اجعل العالم مليئًا بالتعريب", "fr": "Rendre le monde plein de localisation", "bn": "বিশ্বকে লোকালাইজেশন দিয়ে ভরুন", "pt": "Tornar o mundo cheio de localização", "id": "Menjadikan dunia penuh lokalisasi", "ur": "دنیا کو لوکلائزیشن سے بھریں", "ru": "Наполнить мир локализацией", "de": "Die Welt mit Lokalisierung füllen", "ko": "세상을 현지화로 채우다", "vi": "Làm cho thế giới tràn đầy bản địa hóa" },
-    "links": [
-      { "label": { "en": "Org GitHub", "zh-CN": "组织 GitHub", "ja": "組織の GitHub", "hi": "संगठन GitHub", "es": "GitHub de la organización", "ar": "GitHub المنظمة", "fr": "GitHub de l'organisation", "bn": "সংগঠনের GitHub", "pt": "GitHub da organização", "id": "GitHub Organisasi", "ur": "تنظیم کا GitHub", "ru": "GitHub организации", "de": "Organisations-GitHub", "ko": "조직 GitHub", "vi": "GitHub tổ chức" }, "url": "https://github.com/MWFoL", "icon": "github" },
-      { "label": { "en": "Official Site", "zh-CN": "官方网站", "ja": "公式サイト", "hi": "आधिकारिक साइट", "es": "Sitio oficial", "ar": "الموقع الرسمي", "fr": "Site officiel", "bn": "অফিসিয়াল সাইট", "pt": "Site oficial", "id": "Situs Resmi", "ur": "سرکاری سائٹ", "ru": "Официальный сайт", "de": "Offizielle Website", "ko": "공식 사이트", "vi": "Trang web chính thức" }, "url": "https://mwfol.dpdns.org", "icon": "globe" }
-    ]
-  }
+  "org": [
+    {
+      "name": "MWFoL",
+      "desc": { "en": "Make the World Full of Localization", "zh-CN": "让世界充满本地化", "ja": "世界をローカライズで満たす", "hi": "दुनिया को लोकलाइज़ेशन से भरें", "es": "Hacer el mundo lleno de localización", "ar": "اجعل العالم مليئًا بالتعريب", "fr": "Rendre le monde plein de localisation", "bn": "বিশ্বকে লোকালাইজেশন দিয়ে ভরুন", "pt": "Tornar o mundo cheio de localização", "id": "Menjadikan dunia penuh lokalisasi", "ur": "دنیا کو لوکلائزیشن سے بھریں", "ru": "Наполнить мир локализацией", "de": "Die Welt mit Lokalisierung füllen", "ko": "세상을 현지화로 채우다", "vi": "Làm cho thế giới tràn đầy bản địa hóa" },
+      "links": [
+        { "label": { "en": "Org GitHub", "zh-CN": "组织 GitHub", "ja": "組織の GitHub", "hi": "संगठन GitHub", "es": "GitHub de la organización", "ar": "GitHub المنظمة", "fr": "GitHub de l'organisation", "bn": "সংগঠনের GitHub", "pt": "GitHub da organização", "id": "GitHub Organisasi", "ur": "تنظیم کا GitHub", "ru": "GitHub организации", "de": "Organisations-GitHub", "ko": "조직 GitHub", "vi": "GitHub tổ chức" }, "url": "https://github.com/MWFoL", "icon": "github" },
+        { "label": { "en": "Official Site", "zh-CN": "官方网站", "ja": "公式サイト", "hi": "आधिकारिक साइट", "es": "Sitio oficial", "ar": "الموقع الرسمي", "fr": "Site officiel", "bn": "অফিসিয়াল সাইট", "pt": "Site oficial", "id": "Situs Resmi", "ur": "سرکاری سائٹ", "ru": "Официальный сайт", "de": "Offizielle Website", "ko": "공식 사이트", "vi": "Trang web chính thức" }, "url": "https://mwfol.dpdns.org", "icon": "globe" }
+      ]
+    },
+    {
+      "name": "FengTeam",
+      "desc": { "en": "FengPwner Development Team", "zh-CN": "峰普尔开发团队", "ja": "FengPwner 開発チーム", "hi": "FengPwner विकास टीम", "es": "Equipo de desarrollo de FengPwner", "ar": "فريق تطوير FengPwner", "fr": "Équipe de développement FengPwner", "bn": "FengPwner ডেভেলপমেন্ট টিম", "pt": "Equipe de desenvolvimento FengPwner", "id": "Tim Pengembang FengPwner", "ur": "FengPwner ڈویلپمنٹ ٹیم", "ru": "Команда разработки FengPwner", "de": "FengPwner-Entwicklungsteam", "ko": "FengPwner 개발팀", "vi": "Đội phát triển FengPwner" },
+      "links": [
+        { "label": { "en": "Official Site", "zh-CN": "官方网站", "ja": "公式サイト", "hi": "आधिकारिक साइट", "es": "Sitio oficial", "ar": "الموقع الرسمي", "fr": "Site officiel", "bn": "অফিসিয়াল সাইট", "pt": "Site oficial", "id": "Situs Resmi", "ur": "سرکاری سائٹ", "ru": "Официальный сайт", "de": "Offizielle Website", "ko": "공식 사이트", "vi": "Trang web chính thức" }, "url": "https://fengpwner.github.io/FengPwner/FengTeam", "icon": "globe" }
+      ]
+    }
+  ]
 }
