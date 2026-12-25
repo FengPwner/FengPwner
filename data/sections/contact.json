@@ -1,0 +1,8 @@
+{
+  "id": "contact",
+  "title": { "en": "Contact", "zh-CN": "联系方式", "ja": "お問い合わせ", "hi": "संपर्क", "es": "Contacto", "ar": "اتصال", "fr": "Contact", "bn": "যোগাযোগ", "pt": "Contato", "id": "Kontak", "ur": "رابطہ کریں", "ru": "Контакты", "de": "Kontakt", "ko": "연락처", "vi": "Liên hệ" },
+  "links": [
+    { "label": { "en": "DingTalk Email", "zh-CN": "钉钉邮箱", "ja": "DingTalk メール", "hi": "DingTalk ईमेल", "es": "Correo DingTalk", "ar": "بريد DingTalk", "fr": "E-mail DingTalk", "bn": "DingTalk ইমেল", "pt": "E-mail DingTalk", "id": "Email DingTalk", "ur": "DingTalk ای میل", "ru": "Почта DingTalk", "de": "DingTalk-E-Mail", "ko": "DingTalk 이메일", "vi": "Email DingTalk" }, "url": "mailto:lbfliubaofeng@dingtalk.com", "icon": "mail" },
+    { "label": { "en": "Outlook Email", "zh-CN": "Outlook 邮箱", "ja": "Outlook メール", "hi": "Outlook ईमेल", "es": "Correo Outlook", "ar": "بريد Outlook", "fr": "E-mail Outlook", "bn": "Outlook ইমেল", "pt": "E-mail Outlook", "id": "Email Outlook", "ur": "Outlook ای میل", "ru": "Почта Outlook", "de": "Outlook-E-Mail", "ko": "Outlook 이메일", "vi": "Email Outlook" }, "url": "mailto:lbfliubaofeng@outlook.com", "icon": "mail" }
+  ]
+}
