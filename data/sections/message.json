@@ -38,6 +38,27 @@
       },
       "url": "https://fengpwner.github.io/Message/",
       "icon": "globe"
+    },
+    {
+      "label": {
+        "en": "Dev Log",
+        "zh-CN": "开发日志",
+        "ja": "開発ログ",
+        "hi": "डेव लॉग",
+        "es": "Registro de desarrollo",
+        "ar": "سجل التطوير",
+        "fr": "Journal de développement",
+        "bn": "ডেভ লগ",
+        "pt": "Registro de desenvolvimento",
+        "id": "Log Pengembangan",
+        "ur": "ڈیولپمنٹ لاگ",
+        "ru": "Журнал разработки",
+        "de": "Entwicklungsprotokoll",
+        "ko": "개발 로그",
+        "vi": "Nhật ký phát triển"
+      },
+      "url": "https://fengpwner.github.io/FengPwner/devlog",
+      "icon": "globe"
     }
   ]
 }
