@@ -1,6 +1,22 @@
 {
   "id": "message",
-  "title": { "en": "Message Board", "zh-CN": "留言板", "ja": "メッセージボード", "hi": "संदेश बोर्ड", "es": "Tablón de mensajes", "ar": "لوحة الرسائل", "fr": "Tableau des messages", "bn": "মেসেজ বোর্ড", "pt": "Quadro de mensagens", "id": "Papan Pesan", "ur": "پیغام بورڈ", "ru": "Доска сообщений", "de": "Nachrichtenbrett", "ko": "메시지 보드", "vi": "Bảng tin nhắn" },
+  "title": {
+    "en": "Other",
+    "zh-CN": "其它",
+    "ja": "その他",
+    "hi": "अन्य",
+    "es": "Otros",
+    "ar": "أخرى",
+    "fr": "Autres",
+    "bn": "অন্যান্য",
+    "pt": "Outros",
+    "id": "Lainnya",
+    "ur": "دیگر",
+    "ru": "Другое",
+    "de": "Andere",
+    "ko": "기타",
+    "vi": "Khác"
+  },
   "links": [
     {
       "label": {
