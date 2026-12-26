@@ -20,21 +20,21 @@
   "links": [
     {
       "label": {
-        "en": "Open Message Board",
-        "zh-CN": "打开留言板",
-        "ja": "メッセージボードを開く",
-        "hi": "संदेश बोर्ड खोलें",
-        "es": "Abrir tablón de mensajes",
-        "ar": "فتح لوحة الرسائل",
-        "fr": "Ouvrir le tableau des messages",
-        "bn": "মেসেজ বোর্ড খুলুন",
-        "pt": "Abrir quadro de mensagens",
-        "id": "Buka Papan Pesan",
-        "ur": "پیغام بورڈ کھولیں",
-        "ru": "Открыть доску сообщений",
-        "de": "Nachrichtenbrett öffnen",
-        "ko": "메시지 보드 열기",
-        "vi": "Mở bảng tin nhắn"
+        "en": "Message Board",
+        "zh-CN": "留言板",
+        "ja": "メッセージボード",
+        "hi": "संदेश बोर्ड",
+        "es": "Tablón de mensajes",
+        "ar": "لوحة الرسائل",
+        "fr": "Tableau des messages",
+        "bn": "মেসেজ বোর্ড",
+        "pt": "Quadro de mensagens",
+        "id": "Papan Pesan",
+        "ur": "پیغام بورڈ",
+        "ru": "Доска сообщений",
+        "de": "Nachrichtenbrett",
+        "ko": "메시지 보드",
+        "vi": "Bảng tin nhắn"
       },
       "url": "https://fengpwner.github.io/Message/",
       "icon": "globe"
