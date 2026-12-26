@@ -2,7 +2,7 @@
 
 ## 2026-12-26
 
-- Renamed the "Message Board" section to "Other" in `data/sections/message.json` (title only).
+- Renamed the "Message Board" section to "Other" in `data/sections/message.json` .
 - Added a "Dev Log" button to the "Other" section, linking to `https://fengpwner.github.io/FengPwner/devlog`.
 - Documented which files need to change when renaming or restructuring a section (`message.json`, `sections.json`, `style.css`).
 - Added `FengTeam` (峰普尔开发团队) as a second organization inside the existing Organization module by converting `org` to an array and updating `renderSections` in `index.html`.
